@@ -624,9 +624,11 @@ class Component extends DCLogic {
     const source = ['resolve-' + (this._trialSource || 'hero'), attr.for, attr.utm_source, attr.utm_campaign]
       .map(x => String(x || '').replace(/\|/g, '/')).join('|').replace(/\|+$/, '').slice(0, 32);
     const offerToken = (W().COEDIT_OFFER || {}).token || null;
+    // The partner link this visitor came through (site-attribution.js): the Cloud attributes them now.
+    const refToken = (W().COEDIT_REF || {}).token || null;
     const utm = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (attr[k]) utm[k] = attr[k]; });
     fetch(TRIAL_SIGNUP_API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, source, audience: attr.for || null, utm, offer_token: offerToken, page: 'resolve' }) })
+      body: JSON.stringify({ email, source, audience: attr.for || null, utm, offer_token: offerToken, ref_token: refToken, page: 'resolve' }) })
       .then(r => r.json().catch(() => ({})).then(j => {
         if (r.ok && TRIAL_MSG[j.status]) return done(j.status);
         const err = j && j.detail && j.detail.error;

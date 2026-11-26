@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>העמוד לא נמצא · COEDIT</title>
 <meta name="robots" content="noindex">
-<script>location.replace("/store.dc.html#404");</script>
+<script>
+// A partner link, getcoedit.com/ref/<slug>, has no page of its own: send it to the home page with
+// ?ref=<slug> (and any utm_* it carried), where site-attribution.js records the partner.
+(function () {
+  var m = /^\/ref\/([A-Za-z0-9-]{1,40})\/?$/.exec(location.pathname);
+  if (m) {
+    var q = new URLSearchParams(location.search);
+    q.set('ref', m[1].toLowerCase());
+    location.replace('/?' + q.toString());
+  } else {
+    location.replace("/store.dc.html#404");
+  }
+})();
+</script>
 <style>html,body{background:#121212;color:#ececec;font-family:sans-serif}a{color:#e2504a}</style>
 </head>
 <body><a href="/">COEDIT</a></body>
