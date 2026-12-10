@@ -434,6 +434,10 @@ const LOGIN_MSG = {
   // After a cancellation or refund that ended the key at once (it no longer signs in).
   ended: ['המנוי בוטל והמפתח הפסיק לעבוד. אם ביקשתם החזר, הוא יגיע לאמצעי התשלום שבו שילמתם.', '#e8c46a'],
 };
+// Yearly = 12 months less 20%, rounded down to the agora: exactly what COEDIT Cloud charges
+// (cloud/app/billing/plans.py Plan.price_agorot). Amounts in agorot; ils() shows agorot only when there are any.
+const yearAg = m => { const g = Math.round(m * 100) * 12; return g - Math.floor(g * 20 / 100); };
+const ils = ag => (ag / 100).toLocaleString('he-IL', ag % 100 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {});
 const ORDER_STATUS = { paid: ['שולם', '#5fd068'], processing: ['בטיפול', '#e8c46a'], review: ['בבדיקה', '#e8c46a'], ended: ['הסתיים', '#888'] };
 class Component extends DCLogic {
   state = { view: 'cart', plan: 'PRO', yearly: false, packs: [], loggedIn: false, cat: DEFAULT_CAT };
@@ -595,11 +599,11 @@ class Component extends DCLogic {
     this._after();
     const s = this.state, v = s.view, fmt = n => n.toLocaleString('he-IL');
     const plan = PLANS.find(x => x.name === s.plan) || null;
-    const mo = p => s.yearly ? Math.round(p.m * 0.8) : p.m;
-    const planDue = plan ? (s.yearly ? mo(plan) * 12 : plan.m) : 0;
+    const mo = p => ils(s.yearly ? Math.round(yearAg(p.m) / 12) : p.m * 100);
+    const planDue = plan ? (s.yearly ? yearAg(plan.m) : plan.m * 100) : 0;
     const packsTotal = s.packs.reduce((a, k) => a + packPrice(k), 0);
     const lines = [];
-    if (plan) lines.push({ label: 'COEDIT ' + plan.name, sub: s.yearly ? 'שנתי · ₪' + mo(plan) + ' לחודש' : 'חודשי', amount: '₪' + fmt(planDue) + (s.yearly ? ' לשנה' : ' לחודש'), c: '#fff', removable: true, remove: () => this.setState({ plan: null }) });
+    if (plan) lines.push({ label: 'COEDIT ' + plan.name, sub: s.yearly ? 'שנתי · ₪' + mo(plan) + ' לחודש' : 'חודשי', amount: '₪' + ils(planDue) + (s.yearly ? ' לשנה' : ' לחודש'), c: '#fff', removable: true, remove: () => this.setState({ plan: null }) });
     // The COFRAMES gift, until THIS visitor's own deadline (site-offer.js); the wording from site-config.js.
     const offer = (W().COEDIT_CONFIG || {}).offer || {}, gift = W().COEDIT_OFFER || {};
     const giftOn = !!(offer.text && gift.active);
@@ -618,7 +622,7 @@ class Component extends DCLogic {
       czC: s.cat === 'cz' ? on : off, czBg: s.cat === 'cz' ? onBg : 'transparent', cutsC: s.cat === 'cuts' ? on : off, cutsBg: s.cat === 'cuts' ? onBg : 'transparent',
       catNote: 'כל קרדיט שווה לדקה אחת של אודיו שעובד, ונספר רק בקטגוריה שבחרתם. החבילות שתבחרו עכשיו ישמשו ' + CAT_ONLY[s.cat] + '.',
       packCards: (PACKS[s.cat] || []).map(([n, price]) => { const key = packKey(n, s.cat); const sel = s.packs.includes(key); return { n: fmt(n), price, key, on: sel ? 'true' : 'false', catLabel: CATS[s.cat], check: sel ? '✓' : '', toggle: () => this.setState(st => ({ packs: sel ? st.packs.filter(x => x !== key) : [...st.packs, key] })), bg: sel ? '#1f1414' : '#141414', bd: sel ? '#d93a35' : '#2a2a2a', ring: sel ? '#d93a35' : '#444', dot: sel ? '#d93a35' : 'transparent' }; }),
-      lines, total: fmt(planDue + packsTotal)
+      lines, total: ils(planDue + packsTotal * 100)
     };
   }
 }

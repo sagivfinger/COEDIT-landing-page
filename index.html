@@ -681,6 +681,11 @@ const HERO_VIDEO = /^[\w-]{6,20}$/.test(AUD.heroVideo || '') ? AUD.heroVideo : '
 // The plans and their prices: site-config.js plans (the same list the store and the cart read).
 const SITE_PLANS = (CFG.plans || []).map(p => ({ name: p.name, who: p.who, m: p.monthly, cap: p.captions, cuts: (n => Number(n).toLocaleString('en-US'))(p.cuts) }));
 const PLAN_PRICE = Object.fromEntries(SITE_PLANS.map(p => [p.name, p.m]));
+// Yearly = 12 months less 20%, rounded down to the agora: exactly what COEDIT Cloud charges
+// (cloud/app/billing/plans.py Plan.price_agorot). Amounts in agorot; ils() shows agorot only when there are any.
+const yearAg = m => { const g = Math.round(m * 100) * 12; return g - Math.floor(g * 20 / 100); };
+const ils = ag => (ag / 100).toLocaleString('he-IL', ag % 100 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {});
+
 const REC_PLAN = SITE_PLANS.some(p => p.name === AUD.recommendedPlan) ? AUD.recommendedPlan
   : ((CFG.plans || []).find(p => p.recommended) || {}).name || 'PRO';
 const SP = CFG.socialProof || {};
@@ -878,9 +883,9 @@ class Component extends DCLogic {
     const recNote = total > 1000 ? 'יותר מ1,000 דקות בחודש? HACKER + חבילת קרדיטים.' : 'לפי דקות חומר גלם לחיתוך בחודש. הערכה: 10 דקות עבודה לסרטון עם COEDIT.';
     const hours = Math.max(0, s.videos * (s.manual - 10) / 60);
     const base = SITE_PLANS;
-    const tiers = base.map((t, i) => ({ ...t, rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#cart?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), shown: s.anim ? s.anim[t.name] : (s.yearly ? Math.round(t.m * 0.8) : t.m), delay: (1 + i * 0.25) + 's', match: false, showSave: s.yearly, save: Math.round(t.m * 0.2 * 12).toLocaleString(),
-      price: s.yearly ? Math.round(t.m * 0.8) : t.m, strike: s.yearly ? '₪' + t.m : '',
-      billNote: s.yearly ? 'מחויב שנתית · ₪' + Math.round(t.m * 0.8 * 12).toLocaleString() + ' לשנה' : 'מחויב חודשית',
+    const tiers = base.map((t, i) => ({ ...t, rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#cart?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), shown: s.anim ? s.anim[t.name] : (s.yearly ? ils(Math.round(yearAg(t.m) / 12)) : t.m), delay: (1 + i * 0.25) + 's', match: false, showSave: s.yearly, save: ils(Math.round(t.m * 100) * 12 - yearAg(t.m)),
+      price: s.yearly ? ils(Math.round(yearAg(t.m) / 12)) : t.m, strike: s.yearly ? '₪' + t.m : '',
+      billNote: s.yearly ? 'מחויב שנתית · ₪' + ils(yearAg(t.m)) + ' לשנה' : 'מחויב חודשית',
       bg: t.name === REC_PLAN ? '#1f1414' : '#1a1a1a', bd: t.name === REC_PLAN ? '#8a2c28' : '#2a2a2a', sh: t.name === REC_PLAN ? '0 0 60px rgba(217,58,53,.18)' : 'none',
       btnBg: t.name === REC_PLAN ? 'linear-gradient(180deg,#e2504a,#c42e2a)' : '#232323', btnBd: t.name === REC_PLAN ? '#c42e2a' : '#333', btnSh: t.name === REC_PLAN ? '0 0 24px rgba(220,60,55,.4)' : 'none' }));
     // Credits belong to ONE usage category (Terms §8); the chosen category goes to the store with the pack.

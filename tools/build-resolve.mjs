@@ -171,7 +171,7 @@ S("{ t: 'ייצוא MOGRT או SRT', c: '#bbb' }", "{ t: 'כתוביות שני�
       ['זה עובד בגרסה החינמית?', rFaq('free')],
       ['באיזו גרסה של דווינצ\\'י זה עובד?', rFaq('versions')],
       ['איך מתקינים?', rFaq('install')],
-      ['עובד באפל?', 'עדיין לא. כרגע COEDIT עובד ב-Windows בלבד, וגרסת Mac תגיע בעדכון בהמשך.'],
+      ['עובד באפל?', 'הגרסה ל-DaVinci Resolve עובדת כרגע ב-Windows בלבד, וגרסת Mac שלה תגיע בהמשך. COEDIT ל-Premiere Pro ול-After Effects כבר עובד גם ב-Mac.'],
       ['יש לי כבר מנוי לפרימייר, זה עובד גם בדווינצ\\'י?', 'כן. מנוי COEDIT אחד עובד ב-Premiere Pro, ב-After Effects וב-DaVinci Resolve, עם אותו מפתח. לא צריך מנוי נוסף.'],
       // ✏️ Draft for review, for Studio users. Sources: Blackmagic, DaVinci Resolve 20 New Features
       // Guide: "Improved Transcription Quality and Support for Additional Languages (Studio Version
@@ -192,7 +192,7 @@ ${keep('מה זה COFRAMES?')}
 ` + script.slice(fb);
 }
 S("const source = [this._trialSource || 'hero',", "const source = ['resolve-' + (this._trialSource || 'hero'),", 'the signup source');
-S('JSON.stringify({ email, source, audience: attr.for || null, utm, offer_token: offerToken })', "JSON.stringify({ email, source, audience: attr.for || null, utm, offer_token: offerToken, page: 'resolve' })", 'the signup body');
+S('JSON.stringify({ email, source, audience: attr.for || null, utm, offer_token: offerToken, ref_token: refToken })', "JSON.stringify({ email, source, audience: attr.for || null, utm, offer_token: offerToken, ref_token: refToken, page: 'resolve' })", 'the signup body');
 script = script.split("'wZPgfeMTX3k'").join("''").split("'assets/hero-poster.jpg'").join("''");
 
 const out = head + '<body>\n' + page + script;

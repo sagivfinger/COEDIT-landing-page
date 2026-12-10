@@ -88,6 +88,10 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
+// Yearly = 12 months less 20%, rounded down to the agora: exactly what COEDIT Cloud charges
+// (cloud/app/billing/plans.py Plan.price_agorot). Amounts in agorot; ils() shows agorot only when there are any.
+const yearAg = m => { const g = Math.round(m * 100) * 12; return g - Math.floor(g * 20 / 100); };
+const ils = ag => (ag / 100).toLocaleString('he-IL', ag % 100 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {});
 const W = () => document.defaultView || window;
 // The plans and their prices: site-config.js plans (the same list the home page and the store read).
 const PLANS = Object.fromEntries((((W().COEDIT_CONFIG || {}).plans) || []).map(p => [p.name, { m: p.monthly, cap: p.captions, cuts: (n => Number(n).toLocaleString('en-US'))(p.cuts) }]));
@@ -137,14 +141,14 @@ class Component extends DCLogic {
   renderVals() {
     this._after();
     const s = this.state, c = s.cart, plan = c.plan ? PLANS[c.plan] : null, n = this.count(c), fmt = x => x.toLocaleString('he-IL');
-    const mo = plan ? (c.yearly ? Math.round(plan.m * 0.8) : plan.m) : 0;
+    const moAg = plan ? (c.yearly ? Math.round(yearAg(plan.m) / 12) : plan.m * 100) : 0;
     const packsTotal = c.packs.reduce((a, k) => { const p = parsePack(k); return a + (p ? packPrice(p.n, p.cat) : 0); }, 0);
     const items = [];
-    if (plan) items.push({ icon: 'CO', iconBg: 'linear-gradient(180deg,#e2504a,#c42e2a)', name: 'COEDIT ' + c.plan, sub: (c.yearly ? 'שנתי' : 'חודשי') + ' · ' + plan.cap + "/" + plan.cuts + " דק'", price: '₪' + mo + ' / חודש', priceC: '#fff', bd: '#5a2220', removable: true, remove: () => this.save({ ...c, plan: null }) });
+    if (plan) items.push({ icon: 'CO', iconBg: 'linear-gradient(180deg,#e2504a,#c42e2a)', name: 'COEDIT ' + c.plan, sub: (c.yearly ? 'שנתי' : 'חודשי') + ' · ' + plan.cap + "/" + plan.cuts + " דק'", price: '₪' + ils(moAg) + ' / חודש', priceC: '#fff', bd: '#5a2220', removable: true, remove: () => this.save({ ...c, plan: null }) });
     const gift = offerNow();
     if (plan && gift) items.push({ icon: '◆', iconBg: '#14231a', name: 'COFRAMES', sub: 'החלקת קיפריימים · ' + (OFFER.short || 'מתנה').replace('{deadline}', deadlineText(gift.deadline)), price: 'מתנה', priceC: '#5fd068', bd: '#2a2a2a', removable: false, remove: null });
     [...new Set(c.packs)].forEach(k => { const p = parsePack(k); if (!p) return; const q = c.packs.filter(z => z === k).length; items.push({ icon: '⚡', iconBg: '#2a1716', name: fmt(p.n) + ' קרדיטים · ' + CATS[p.cat] + (q > 1 ? ' ×' + q : ''), sub: 'חבילה חד פעמית · ' + (p.cat === 'cz' ? 'לכתוביות ולזומים בלבד' : 'לחיתוכים בלבד'), price: '₪' + fmt(packPrice(p.n, p.cat) * q), priceC: '#fff', bd: '#2a2a2a', removable: true, remove: () => this.save({ ...c, packs: c.packs.filter(x => x !== k) }) }); });
-    const planDue = plan ? (c.yearly ? mo * 12 : plan.m) : 0;
+    const planDueAg = plan ? (c.yearly ? yearAg(plan.m) : plan.m * 100) : 0;
     const open = s.drawer, dy = s.dragging ? s.dragY : 0;
     const initials = 'ש';
     const off = offerNow(), left = off ? off.deadline - (s.now || Date.now()) : 0;
@@ -167,7 +171,7 @@ class Component extends DCLogic {
       dragStart: e => { this._y0 = e.clientY; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this.setState({ dragging: true, dragY: 0 }); },
       dragMove: e => { if (!s.dragging) return; this.setState({ dragY: Math.max(0, e.clientY - this._y0) }); },
       dragEnd: () => { if (!s.dragging) return; const close = s.dragY > 110; this.setState({ dragging: false, dragY: 0, drawer: close ? false : s.drawer }); },
-      items, packsTotal: fmt(packsTotal), planDue: fmt(planDue), planDueLabel: plan ? (c.yearly ? 'מנוי (לשנה)' : 'מנוי (לחודש)') : 'מנוי', total: fmt(planDue + packsTotal),
+      items, packsTotal: fmt(packsTotal), planDue: ils(planDueAg), planDueLabel: plan ? (c.yearly ? 'מנוי (לשנה)' : 'מנוי (לחודש)') : 'מנוי', total: ils(planDueAg + packsTotal * 100),
       coLabel: 'לסיכום ההזמנה', coO: n ? 1 : 0.4, coPE: n ? 'auto' : 'none',
       goCheckout: () => this.setState({ drawer: false })
     };
