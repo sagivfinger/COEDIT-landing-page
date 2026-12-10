@@ -1,12 +1,12 @@
 {
   "product": "coedit-resolve",
-  "version": "0.1.3",
-  "notes": "תיקון: ציר זמן חדש עם אותו שם (למשל Timeline 1) כבר לא נחתך לפי סרטון ישן",
+  "version": "0.1.4",
+  "notes": "התצוגה החיה נפתחת על הכתובית שמתחת לסמן, והרשימה מסמנת אותה בזמן העריכה · העברת מילה אחת בין כתוביות סמוכות (מילה ↑ / מילה ↓)",
   "installer": {
     "windows": {
-      "url": "https://getcoedit.com/download/COEDIT_Resolve_Setup_0.1.3.exe",
-      "sha256": "f0a5ec653bfc258e9e0cce6aeb4ee04748596f1c8387e09bc1d1f64201e83fd0",
-      "bytes": 28290560
+      "url": "https://getcoedit.com/download/COEDIT_Resolve_Setup_0.1.4.exe",
+      "sha256": "3812a46f157a8c0d6f753b7aea0643116b03f0414c5eaa7964965cda0a72117d",
+      "bytes": 28291072
     }
   }
 }
