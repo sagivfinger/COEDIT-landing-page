@@ -113,7 +113,7 @@ T('alt="פלאגין COEDIT בתוך Premiere Pro"', 'alt="פאנל COEDIT"', 't
 T('אורך הרצף: ', 'אורך הטיימליין: ', 'the timeline demo label');
 T('מוכנות לייצוא כקובץ MOGRT או SRT.', 'מוכנות לטיימליין של דווינצ\'י, וגם כקובץ SRT.', 'the captions feature line');
 T('ישירות בתוך תוכנת העריכה', 'ישירות בתוך DaVinci Resolve', 'the "why" card title');
-T('Premiere, After Effects ו-DaVinci. בלי לייצא ולייבא קבצים.', 'בלי לייצא ולייבא קבצים. הכל על הטיימליין שלכם.', 'the "why" card text');
+// (The "why" card text names no editor since 2026-12-10, so it stays as is.)
 // (The editable-captions card was removed from the home page on 2026-12-10: keep it minimal.)
 T('עובד בתוך Premiere Pro, After Effects ו-DaVinci Resolve</span>', 'עובד ב-DaVinci Resolve, ב-Premiere Pro וב-After Effects</span>', 'the plan card line');
 // The trial popup: the requirements line.
