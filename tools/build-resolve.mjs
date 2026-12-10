@@ -112,10 +112,9 @@ T('alt="פלאגין COEDIT בתוך Premiere Pro"', 'alt="פאנל COEDIT"', 't
 // Premiere's words for things, in Resolve's.
 T('אורך הרצף: ', 'אורך הטיימליין: ', 'the timeline demo label');
 T('מוכנות לייצוא כקובץ MOGRT או SRT.', 'מוכנות לטיימליין של דווינצ\'י, וגם כקובץ SRT.', 'the captions feature line');
-T('ישירות בתוך Premiere ו-After Effects', 'ישירות בתוך DaVinci Resolve', 'the "why" card title');
-T('על הרצף או הקומפוזיציה שלכם.', 'על הטיימליין שלכם.', 'the "why" card text');
-T('בפרמייר MOGRT לעריכה ב-Essential Graphics, באפטר שכבת טקסט עם אותן תבניות, ותמיד גם SRT סטנדרטי.',
-  'הכתוביות נכנסות לטיימליין של דווינצ\'י וניתנות לעריכה, ותמיד גם SRT סטנדרטי.', 'the editable captions card');
+T('ישירות בתוך תוכנת העריכה', 'ישירות בתוך DaVinci Resolve', 'the "why" card title');
+T('Premiere, After Effects ו-DaVinci. בלי לייצא ולייבא קבצים.', 'בלי לייצא ולייבא קבצים. הכל על הטיימליין שלכם.', 'the "why" card text');
+// (The editable-captions card was removed from the home page on 2026-12-10: keep it minimal.)
 T('עובד בתוך Premiere Pro, After Effects ו-DaVinci Resolve</span>', 'עובד ב-DaVinci Resolve, ב-Premiere Pro וב-After Effects</span>', 'the plan card line');
 // The trial popup: the requirements line.
 {
@@ -152,7 +151,7 @@ class Component extends DCLogic {
   }`, 'the Component class');
 S('      tiers, packs, faqs,\n', '      tiers, packs, faqs,\n      ...this.resolveVals(),\n', 'the page values');
 // Premiere's words in the page logic.
-S("נכנסים ישר לרצף.", "נכנסים ישר לטיימליין.", 'the how-it-works step');
+// (The how-it-works steps say "טיימליין" on the home page too since 2026-12-10.)
 S("{ t: 'ייצוא MOGRT או SRT', c: '#bbb' }", "{ t: 'כתוביות שניתנות לעריכה + SRT', c: '#bbb' }", 'the plan includes');
 // The FAQ: the Resolve questions first, then the main page's general ones.
 {

@@ -12,7 +12,8 @@ window.COEDIT_CONFIG = {
   // Approved options:  א 'כתוביות בעברית, מימין לשמאל, מתוזמנות מילה במילה'
   //                    ב 'עברית אמיתית: כתוביות מימין לשמאל, עם תזמון לכל מילה'
   //                    ג 'כל מילה בזמן שלה. כתוביות בעברית, מימין לשמאל'
-  heroCaptionsLine: 'כתוביות בעברית, מימין לשמאל, מתוזמנות מילה במילה',
+  // Empty: no chip under the hero subtitle (owner, 2026-12-10: keep the landing page minimal).
+  heroCaptionsLine: '',
 
   // ── Hero: social proof (replaces the old star rating) ─────────────────────────────────────
   socialProof: {
