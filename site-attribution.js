@@ -1,6 +1,6 @@
 // Where this visitor came from, kept for the whole visit (this tab, every page of the site):
 // ?for=<audience> and the utm_* tags of the link they arrived by. A later link that carries its
-// own tags replaces them. The pages read window.COEDIT_ATTR to tag Plausible events and the
+// own tags replaces them. The pages read window.COEDIT_ATTR to tag analytics events (Umami) and the
 // free-trial signup, so each signup shows which audience and campaign brought it.
 (function () {
   var KEYS = ['for', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
@@ -18,7 +18,7 @@
     sessionStorage.setItem('coedit-attr', JSON.stringify(saved));
   } catch (e) {}
   window.COEDIT_ATTR = saved;
-  // The same, as Plausible custom properties (each page passes them to plausible.init, so every
+  // The same, as analytics properties (the Umami bridge on each page attaches them, so every
   // pageview and event carries them). Only the ones that are set.
   var props = {}, map = { audience: 'for', campaign: 'utm_campaign', campaign_source: 'utm_source' };
   for (var p in map) if (saved[map[p]]) props[p] = saved[map[p]];

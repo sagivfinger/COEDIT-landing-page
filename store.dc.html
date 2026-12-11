@@ -30,12 +30,39 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <script src="./site-attribution.js"></script>
 <script src="./site-offer.js"></script>
 <script src="./support.js"></script>
-<!-- Privacy-friendly analytics by Plausible -->
-<script async src="https://plausible.io/js/pa-hw61AMuMfcT7n7xry4d3u.js"></script>
+<!-- Privacy-friendly analytics by Umami (cookieless) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5a8f7f2a-367d-4ee1-94f5-d19cf92098a5"></script>
 <script>
-  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-  // Audience and campaign (site-attribution.js) ride along on every pageview and event.
-  plausible.init({ customProperties: window.COEDIT_ATTR_PROPS || {} })
+  // Bridge: the pages call window.plausible(name, { props }) (product, cart and signup events).
+  // Plausible was replaced by Umami, so that one interface is kept and every call is sent to
+  // Umami instead. Calls made before Umami's script has loaded wait in a queue, in order.
+  (function () {
+    var queue = [], identified = false;
+    function ready() { return window.umami && typeof window.umami.track === 'function'; }
+    function attr() { return window.COEDIT_ATTR_PROPS || {}; }
+    function flush() {
+      // Audience and campaign (site-attribution.js) are attached to the visit once, as session data.
+      if (!identified && typeof window.umami.identify === 'function' && Object.keys(attr()).length) {
+        try { window.umami.identify(attr()); } catch (e) {}
+      }
+      identified = true;
+      while (queue.length) { var e = queue.shift(); send(e[0], e[1]); }
+    }
+    function send(name, props) {
+      // ...and ride along on every event, as before.
+      var all = Object.assign({}, attr(), props || {});
+      try { if (Object.keys(all).length) window.umami.track(name, all); else window.umami.track(name); } catch (e) {}
+    }
+    window.plausible = function (name, opts) {
+      var props = opts && opts.props;
+      if (ready()) { if (!identified) flush(); send(name, props); } else queue.push([name, props]);
+    };
+    window.plausible.init = function () {};
+    var tries = 0, timer = setInterval(function () {
+      if (ready()) { clearInterval(timer); flush(); }
+      else if (++tries > 75) clearInterval(timer); // blocked by the visitor: drop quietly
+    }, 200);
+  })();
 </script>
 <script>
 (function () {
