@@ -55,10 +55,10 @@ window.COEDIT_CONFIG = {
   // ── The DaVinci Resolve page: getcoedit.com/resolve (resolve.dc.html) ──────────────────────
   // THE MAIN PAGE with its copy adapted to DaVinci Resolve: same sections, reviews, gallery, pricing
   // and trial popup. Built by tools/build-resolve.mjs (run it again after any change to index.html).
-  // A HIDDEN DRAFT until launched: noindex, linked from nowhere, and a "טיוטה" strip on top; while
-  // launched is false the empty slots below show a marked ✏️ placeholder.
+  // LAUNCHED 2026-12-12 (owner). While launched was false the page carried a "טיוטה" strip and the empty
+  // slots below showed a marked ✏️ placeholder; the page's indexing is set in tools/build-resolve.mjs.
   resolve: {
-    launched: false,                    // ✏️ launching is a separate approval
+    launched: true,                     // owner, 2026-12-12: on air
     // ✏️ The hero video: the new demo INSIDE DaVinci Resolve. A YouTube id, or an mp4 under assets/.
     heroVideo: { youtube: '2lXLFJN4fFc', src: '', poster: '' },
     // ✏️ System requirements (supported editions, versions, Windows/Mac), shown right under the hero's

@@ -38,22 +38,22 @@ const R_CAPTIONS_ANSWER = 'ב-DaVinci Resolve Studio יש תמלול וכתוב�
 let head = main.slice(0, main.indexOf('<body>'));
 head = head.replace(/<title>[\s\S]*?<meta name="twitter:image"[^>]*>\n/, () =>
 `<title>COEDIT ל-DaVinci Resolve | חיתוך, כתוביות בעברית וזומים</title>
-<!-- A hidden draft until launch: not linked from anywhere, not in any sitemap, and never indexed. -->
-<meta name="robots" content="noindex, nofollow">
+<!-- Launched 2026-12-12 (owner: "I want the DaVinci version of the landing site to be on air"): indexed and in the sitemap. -->
+<meta name="robots" content="index, follow">
 <meta name="description" content="חיתוך טייקים ושתיקות, כתוביות מעוצבות בעברית וזומים אוטומטיים, ישר בתוך DaVinci Resolve.">
-<link rel="canonical" href="https://getcoedit.com/resolve">
+<link rel="canonical" href="https://getcoedit.com/resolve.dc.html">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="COEDIT">
 <meta property="og:locale" content="he_IL">
-<meta property="og:url" content="https://getcoedit.com/resolve">
+<meta property="og:url" content="https://getcoedit.com/resolve.dc.html">
 <meta property="og:title" content="הפלאגין שעורכי דווינצ'י חיכו לו | COEDIT">
 <meta property="og:description" content="חיתוך טייקים ושתיקות, כתוביות מעוצבות בעברית וזומים אוטומטיים, ישר בתוך DaVinci Resolve.">
 <!-- ✏️ og:image: a Resolve share image (not the main page's, which shows Premiere). -->
 <meta name="twitter:card" content="summary_large_image">
 `);
-if (!head.includes('noindex')) throw new Error('index.html changed: the head block was not replaced');
+if (!head.includes('index, follow')) throw new Error('index.html changed: the head block was not replaced');
 head = head.replace(/<script>\n\/\/ The COEDIT panel's "buy minutes"[\s\S]*?<\/script>\n/, '');
 head = head.replace(/<!-- FAQ-JSONLD:START[\s\S]*?<!-- FAQ-JSONLD:END -->\n/, '');
 // This page is "resolve" (set before site-attribution.js, which keeps it for the visit): the nav's
