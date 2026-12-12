@@ -5,35 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>הורדת COFRAMES</title>
-<!-- A fixed link to the newest COFRAMES, for the purchase email: the file it downloads is whatever
-     coframes/latest.json names (the same file COFRAMES's own update check reads). -->
+<!-- The fixed link to COFRAMES for Premiere Pro / After Effects, in the purchase email and the account
+     page. COFRAMES comes with a paid COEDIT plan that includes it, so the file is not on this site:
+     the customer enters their COEDIT key and COEDIT Cloud (POST /coframes/download) hands over the
+     .zxp only for a key that includes it. The key goes in the request body, never in a URL, and is
+     not stored. On localhost, localStorage 'coedit-dev-api' points the page at a local Cloud. -->
 <style>
 html,body{margin:0;background:#121212;color:#ececec;font-family:Heebo,'Segoe UI',-apple-system,Roboto,Arial,sans-serif}
-main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;box-sizing:border-box}
+form{display:flex;flex-direction:column;gap:12px;width:100%;max-width:380px}
+input{direction:ltr;text-align:left;font:15px/1.2 Consolas,Menlo,monospace;padding:13px 14px;border-radius:10px;border:1px solid #333;background:#1b1b1b;color:#fff;outline:none}
+input:focus{border-color:#e5403a}
 a{color:#e2504a}
-.btn{display:inline-block;background:#e5403a;color:#fff;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:10px}
-.muted{color:#8a8a8a;font-size:14px}
+.btn{display:inline-block;background:#e5403a;color:#fff;font:inherit;font-weight:700;font-size:16px;text-decoration:none;padding:14px 26px;border-radius:10px;border:none;cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:default}
+.ghost{background:transparent;border:1px solid #3a3a3a}
+.muted{color:#8a8a8a;font-size:14px;margin:0}
+#status{min-height:1.4em;margin:0;font-size:15px}
+#status.err{color:#f47174}
+#status.ok{color:#4ade80}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-  <h1 style="margin:0;font-size:24px">ההורדה של COFRAMES מתחילה…</h1>
-  <p class="muted" id="status">אם ההורדה לא מתחילה תוך כמה שניות, לחצו על הכפתור.</p>
-  <a class="btn" id="dl" href="https://getcoedit.com/coframes/COFRAMES-v1.1.1.zxp">הורדת COFRAMES</a>
-  <p class="muted">אחרי ההורדה: <a href="https://getcoedit.com/#install">מדריך ההתקנה</a></p>
+  <h1 style="margin:0;font-size:24px">הורדת COFRAMES</h1>
+  <p class="muted">COFRAMES ל-Premiere Pro ו-After Effects מגיע עם מנוי COEDIT בתשלום שכולל אותו.<br>הזינו את מפתח ה-COEDIT מהמייל שקיבלתם, וההורדה תתחיל.</p>
+  <form id="f" autocomplete="off">
+    <input id="key" name="key" type="text" spellcheck="false" placeholder="COEDIT-XXXX-XXXX-XXXX-XXXX-XXXX" aria-label="מפתח COEDIT" required>
+    <button class="btn" id="go" type="submit">הורדת COFRAMES</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <a class="btn ghost" id="buy" href="https://getcoedit.com/#pricing" hidden>למנויי COEDIT</a>
+  <p class="muted">אחרי ההורדה: <a href="https://getcoedit.com/#install">מדריך ההתקנה</a> · בפעם הראשונה COFRAMES יבקש את אותו מפתח.</p>
 </main>
 <script>
 (function () {
-  var dl = document.getElementById('dl'), status = document.getElementById('status');
-  fetch('../latest.json', { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-    .then(function (j) {
-      if (!j || !/^\d+\.\d+\.\d+$/.test(j.version) || typeof j.url !== 'string' || j.url.indexOf('https://getcoedit.com/') !== 0) throw new Error('bad latest.json');
-      dl.href = j.url;
-      dl.textContent = 'הורדת COFRAMES ' + j.version;
-      window.location.href = j.url;
-    })
-    .catch(function () { status.textContent = 'לא הצלחנו למצוא את הגרסה האחרונה. אפשר להוריד דרך הכפתור.'; });
+  var API = (function () {
+    try {
+      if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+        var d = localStorage.getItem('coedit-dev-api'); if (d) return d;
+      }
+    } catch (e) {}
+    return 'https://coedit-cloud.fly.dev/api/v1';
+  })();
+  var f = document.getElementById('f'), key = document.getElementById('key'), go = document.getElementById('go'),
+      status = document.getElementById('status'), buy = document.getElementById('buy');
+  var MESSAGES = {
+    free_plan: 'COFRAMES מגיע עם מנוי COEDIT בתשלום. מפתח ניסיון לא כולל אותו.',
+    not_included: 'מפתח ה-COEDIT הזה לא כולל את COFRAMES.',
+    invalid_license: 'המפתח לא תקין, או שהוא כבר לא פעיל. בדקו שהעתקתם אותו במלואו.',
+    rate_limited: 'יותר מדי ניסיונות. נסו שוב בעוד שעה.',
+    unavailable: 'ההורדה לא זמינה כרגע. נסו שוב בעוד כמה דקות.',
+    network: 'אין חיבור לשרת של COEDIT. בדקו את החיבור לאינטרנט ונסו שוב.'
+  };
+  function say(text, cls) { status.textContent = text; status.className = cls || ''; }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var k = key.value.replace(/\s+/g, '');
+    if (k.length < 8) { say(MESSAGES.invalid_license, 'err'); return; }
+    go.disabled = true; buy.hidden = true; say('בודקים את המפתח…');
+    fetch(API + '/coframes/download', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ license_key: k }), cache: 'no-store'
+    }).then(function (r) {
+      if (r.ok) {
+        var version = r.headers.get('X-Coframes-Version') || '';
+        return r.blob().then(function (b) {
+          var name = /^\d+\.\d+\.\d+$/.test(version) ? 'COFRAMES-v' + version + '.zxp' : 'COFRAMES.zxp';
+          var url = URL.createObjectURL(b), a = document.createElement('a');
+          a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+          key.value = '';
+          say('ההורדה התחילה: ' + name, 'ok');
+        });
+      }
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        var d = (j && j.detail) || {}, reason = MESSAGES[d.error] ? d.error : (r.status === 429 ? 'rate_limited' : 'unavailable');
+        say(MESSAGES[reason], 'err');
+        if (reason === 'free_plan' || reason === 'not_included') {
+          if (typeof d.buy_url === 'string' && d.buy_url.indexOf('https://getcoedit.com/') === 0) buy.href = d.buy_url;
+          buy.hidden = false;
+        }
+      });
+    }).catch(function () { say(MESSAGES.network, 'err'); })
+      .then(function () { go.disabled = false; });
+  });
 })();
 </script>
 </body>
