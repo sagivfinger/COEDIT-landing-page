@@ -5,7 +5,7 @@
   "installer": {
     "windows": {
       "url": "https://getcoedit.com/download/COEDIT_Resolve_Setup_0.1.4.exe",
-      "sha256": "3812a46f157a8c0d6f753b7aea0643116b03f0414c5eaa7964965cda0a72117d",
+      "sha256": "4becceb94798b72e580a0248bb8605b157eaefec7c98f5d6e5518e6a30eb8133",
       "bytes": 28291072
     }
   }
