@@ -1,7 +1,7 @@
 {
-  "version": "0.1.13",
-  "url": "https://getcoedit.com/download/COEDIT-v0.1.13.zxp",
-  "sha256": "1ffc0ff5408797623d81c705a6f0331bd3cd17907679e9815fcf93c330b5303c",
-  "bytes": 19388886,
-  "notes": "התצוגה החיה נפתחת על הכתובית שמתחת לסמן · העברת מילה בין כתוביות סמוכות"
+  "version": "0.1.14",
+  "url": "https://getcoedit.com/download/COEDIT-v0.1.14.zxp",
+  "sha256": "ef064b168e34417c463dd90d305a7f912058bfb6b40cb2cca3c6a14b13a2a57a",
+  "bytes": 19389752,
+  "notes": "תיקון באגים: עריכת כתובית לא מקפיצה יותר את הרשימה לכתובית הראשונה"
 }
