@@ -47,43 +47,12 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <script src="./site-config.js"></script>
 <script>window.COEDIT_PAGE = 'resolve';</script>
 <script src="./site-attribution.js"></script>
+<script src="./meta-pixel.js"></script>
 <script>(window.COEDIT_ATTR_PROPS = window.COEDIT_ATTR_PROPS || {}).page = 'resolve';</script>
 <script src="./site-offer.js"></script>
 <script src="./support.js"></script>
-<!-- Privacy-friendly analytics by Umami (cookieless) -->
-<script defer src="https://cloud.umami.is/script.js" data-website-id="5a8f7f2a-367d-4ee1-94f5-d19cf92098a5"></script>
-<script>
-  // Bridge: the pages call window.plausible(name, { props }) (product, cart and signup events).
-  // Plausible was replaced by Umami, so that one interface is kept and every call is sent to
-  // Umami instead. Calls made before Umami's script has loaded wait in a queue, in order.
-  (function () {
-    var queue = [], identified = false;
-    function ready() { return window.umami && typeof window.umami.track === 'function'; }
-    function attr() { return window.COEDIT_ATTR_PROPS || {}; }
-    function flush() {
-      // Audience and campaign (site-attribution.js) are attached to the visit once, as session data.
-      if (!identified && typeof window.umami.identify === 'function' && Object.keys(attr()).length) {
-        try { window.umami.identify(attr()); } catch (e) {}
-      }
-      identified = true;
-      while (queue.length) { var e = queue.shift(); send(e[0], e[1]); }
-    }
-    function send(name, props) {
-      // ...and ride along on every event, as before.
-      var all = Object.assign({}, attr(), props || {});
-      try { if (Object.keys(all).length) window.umami.track(name, all); else window.umami.track(name); } catch (e) {}
-    }
-    window.plausible = function (name, opts) {
-      var props = opts && opts.props;
-      if (ready()) { if (!identified) flush(); send(name, props); } else queue.push([name, props]);
-    };
-    window.plausible.init = function () {};
-    var tries = 0, timer = setInterval(function () {
-      if (ready()) { clearInterval(timer); flush(); }
-      else if (++tries > 75) clearInterval(timer); // blocked by the visitor: drop quietly
-    }, 200);
-  })();
-</script>
+<!-- Analytics by PostHog (project CoEdit, US Cloud), only after cookie consent. Key and notice: site-analytics.js -->
+<script src="./site-analytics.js"></script>
 <script>
 (function () {
   // The pricing section is the only place on this site where plans and credit packs are
@@ -645,7 +614,9 @@ class Component extends DCLogic {
     const email = ((input && input.value) || '').trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s.]+$/.test(email)) { this.setState({ trialSend: 'invalid' }); return; }
     this.setState({ trialSend: 'sending', trialTo: email });
-    const done = result => { this.setState({ trialSend: result }); this.track('trial_email', { result }); };
+    const done = result => { this.setState({ trialSend: result }); this.track('trial_email', { result });
+      // A key was emailed: tell the Meta Pixel (meta-pixel.js) a sign-up happened. No email goes to Meta.
+      if (result === 'sent') { try { W().coeditMetaLead(); } catch (e) {} } };
     // Which button, audience (?for=) and campaign (utm_*) brought this signup. COEDIT Cloud stores
     // `source` (32 characters), so all four are packed into it: "button|audience|utm_source|utm_campaign".
     // audience and utm also go as their own fields; the Cloud ignores them until it stores them.
