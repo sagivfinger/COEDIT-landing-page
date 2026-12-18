@@ -30,14 +30,14 @@ const PLACEHOLDER = 'border:2px dashed #6b5a1e;border-radius:10px;background:#1c
 const DV_BADGE = '<img src="assets/davinci-resolve.png" alt="" aria-hidden="true" width="20" height="20" style="width:20px;height:20px;flex:none;border-radius:22%;display:inline-block">';
 
 // ✏️ The answer for Studio users: a draft, factual, every claim from the Blackmagic guide cited below.
-const R_CAPTIONS_ANSWER = 'ב-DaVinci Resolve Studio יש תמלול וכתוביות אוטומטיות, ומגרסה 20 גם עברית, דרך חבילת שפות שלפי Blackmagic חלק מהשפות בה עדיין בבטא. '
-  + 'COEDIT בא מכיוון אחר: התמלול שלו מכוון לעברית מההתחלה, הכתוביות יוצאות בעיצובים מוכנים מימין לשמאל, ואתם בודקים ומאשרים אותן לפני שהן נכנסות לטיימליין. '
-  + 'הוא גם מזהה לבד טייקים חוזרים ומשאיר את הטוב, בלי תסריט מראש, וחותך שתיקות ומוסיף זומים, הכל מאותו פאנל.';
+const R_CAPTIONS_ANSWER = 'בDaVinci Resolve Studio יש תמלול וכתוביות אוטומטיות, ומגרסה 20 גם עברית, דרך חבילת שפות שלפי Blackmagic חלק מהשפות בה עדיין בבטא. '
+  + 'COEDIT בנוי אחרת. התמלול שלו כוון לעברית מההתחלה, הכתוביות יוצאות בעיצובים מוכנים מימין לשמאל, ואתם בודקים ומאשרים אותן לפני שהן נכנסות לטיימליין. '
+  + 'הוא גם מזהה לבד טייקים חוזרים ומשאיר את הטוב, בלי שתצטרכו תסריט, חותך שתיקות ומוסיף זומים. הכל מאותו פאנל.';
 
 // ── head ──
 let head = main.slice(0, main.indexOf('<body>'));
 head = head.replace(/<title>[\s\S]*?<meta name="twitter:image"[^>]*>\n/, () =>
-`<title>COEDIT ל-DaVinci Resolve | חיתוך, כתוביות בעברית וזומים</title>
+`<title>COEDIT לDaVinci Resolve | חיתוך, כתוביות בעברית וזומים</title>
 <!-- Launched 2026-12-12 (owner: "I want the DaVinci version of the landing site to be on air"): indexed and in the sitemap. -->
 <meta name="robots" content="index, follow">
 <meta name="description" content="חיתוך טייקים ושתיקות, כתוביות מעוצבות בעברית וזומים אוטומטיים, ישר בתוך DaVinci Resolve.">
@@ -48,7 +48,7 @@ head = head.replace(/<title>[\s\S]*?<meta name="twitter:image"[^>]*>\n/, () =>
 <meta property="og:site_name" content="COEDIT">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://getcoedit.com/resolve.dc.html">
-<meta property="og:title" content="הפלאגין שעורכי דווינצ'י חיכו לו | COEDIT">
+<meta property="og:title" content="COEDIT לדווינצ'י: חיתוך, כתוביות בעברית וזומים">
 <meta property="og:description" content="חיתוך טייקים ושתיקות, כתוביות מעוצבות בעברית וזומים אוטומטיים, ישר בתוך DaVinci Resolve.">
 <!-- ✏️ og:image: a Resolve share image (not the main page's, which shows Premiere). -->
 <meta name="twitter:card" content="summary_large_image">
@@ -76,7 +76,7 @@ T('<dc-import name="SiteNav" style="position:relative;z-index:40;display:block" 
 `, 'the nav');
 // Hero: the headline, the subheadline, the button, the compatibility line, and the requirements box.
 T('letter-spacing:-.02em"><span style="display:block;font-size:clamp(15px,1.7vw,20px);font-weight:700;letter-spacing:0;line-height:1.4;color:#bdbdbd;margin-bottom:14px">פלאגין לפרימייר, אפטר אפקטס ודווינצ\'י ריזולב</span>{{ h1a }}<br><span style="color:#e2504a">{{ h1b }}</span></h1>',
-  'letter-spacing:-.02em">הפלאגין שעורכי <span style="color:#e2504a">דווינצ\'י</span> חיכו לו</h1>', 'the headline');
+  'letter-spacing:-.02em">חיתוך, כתוביות וזומים<br><span style="color:#e2504a">ישר בתוך דווינצ\'י.</span></h1>', 'the headline');
 T('text-wrap:pretty">{{ heroSub }}</p>',
   'text-wrap:pretty">חיתוך טייקים ושתיקות, כתוביות מעוצבות בעברית וזומים אוטומטיים, ישר בתוך DaVinci Resolve.</p>', 'the subheadline');
 {
@@ -86,7 +86,7 @@ T('text-wrap:pretty">{{ heroSub }}</p>',
   page = page.slice(0, a) + '>התחילו בחינם</a>' + page.slice(a + '>נסו בחינם עכשיו!</a>'.length);
   // The hero checkmark stays the main page's: the Premiere Pro, After Effects and DaVinci logos
   // (owner, 2026-11-17: "like in the actual site"). It must still be there, logos only.
-  if (!page.slice(h).includes('תואם Premiere Pro, After Effects ו-DaVinci Resolve</span>'))
+  if (!page.slice(h).includes('תואם Premiere Pro, After Effects וDaVinci Resolve</span>'))
     throw new Error('index.html changed: the hero compatibility line');
 }
 T('\n\n    </div>\n    <div data-px="-0.08" onClick="{{ heroVideoPlay }}"',
@@ -100,7 +100,7 @@ T('\n\n    </div>\n    <div data-px="-0.08" onClick="{{ heroVideoPlay }}"',
 {
   const [a, b] = between(page, '<sc-if value="{{ heroVideoOn }}"', '</iframe></sc-if>', 'the hero video');
   page = page.slice(0, a)
-    + '<sc-if value="{{ rHeroYt }}" hint-placeholder-val="{{ false }}"><iframe src="{{ rHeroYtSrc }}" title="COEDIT ב-DaVinci Resolve" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" frameborder="0" tabindex="-1" style="position:absolute;top:50%;left:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.02);border:0;pointer-events:none"></iframe></sc-if>'
+    + '<sc-if value="{{ rHeroYt }}" hint-placeholder-val="{{ false }}"><iframe src="{{ rHeroYtSrc }}" title="COEDIT בDaVinci Resolve" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" frameborder="0" tabindex="-1" style="position:absolute;top:50%;left:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.02);border:0;pointer-events:none"></iframe></sc-if>'
     + '<sc-if value="{{ rHeroMp4 }}" hint-placeholder-val="{{ false }}"><video src="{{ rHeroSrc }}" poster="{{ rHeroPoster }}" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></sc-if>'
     + '<sc-if value="{{ rHeroPh }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:14px;' + PLACEHOLDER + '">✏️ סרטון דמו חדש של COEDIT בתוך DaVinci Resolve</div></sc-if>'
     + page.slice(b);
@@ -111,19 +111,19 @@ T(' {{ heroPosterBg }}', '', 'the hero still');
 T('alt="פלאגין COEDIT בתוך Premiere Pro"', 'alt="פאנל COEDIT"', 'the panel screenshot');
 // Premiere's words for things, in Resolve's.
 T('אורך הרצף: ', 'אורך הטיימליין: ', 'the timeline demo label');
-T('מוכנות לייצוא כקובץ MOGRT או SRT.', 'מוכנות לטיימליין של דווינצ\'י, וגם כקובץ SRT.', 'the captions feature line');
-T('ישירות בתוך תוכנת העריכה', 'ישירות בתוך DaVinci Resolve', 'the "why" card title');
+T('אפשר לייצא אותן כMOGRT או כSRT.', 'הן נכנסות ישר לטיימליין של דווינצ\'י, ואפשר גם לייצא כSRT.', 'the captions feature line');
+T('עובד בתוך תוכנת העריכה', 'עובד בתוך DaVinci Resolve', 'the "why" card title');
 // (The "why" card text names no editor since 2026-12-10, so it stays as is.)
 // (The editable-captions card was removed from the home page on 2026-12-10: keep it minimal.)
-T('עובד בתוך Premiere Pro, After Effects ו-DaVinci Resolve</span>', 'עובד ב-DaVinci Resolve, ב-Premiere Pro וב-After Effects</span>', 'the plan card line');
+T('עובד בתוך Premiere Pro, After Effects וDaVinci Resolve</span>', 'עובד בDaVinci Resolve, בPremiere Pro ובAfter Effects</span>', 'the plan card line');
 // The trial popup: the requirements line.
 {
   const m = page.indexOf('id="trial-modal"');
   if (m < 0) throw new Error('index.html changed: the trial popup');
   // From the Pr badge to the end of the Ae one (both start with the same span).
   const a = page.indexOf('<span style="display:inline-flex;align-items:center;gap:7px"><span aria-hidden="true"', m);
-  const tail = 'DaVinci Resolve ב-Windows</span></span>', b = page.indexOf(tail, a) + tail.length;
-  if (a < 0 || b < tail.length || page.indexOf(tail, b) >= 0 || !page.slice(a, b).includes('Premiere Pro ב-Windows'))
+  const tail = 'DaVinci Resolve בWindows</span></span>', b = page.indexOf(tail, a) + tail.length;
+  if (a < 0 || b < tail.length || page.indexOf(tail, b) >= 0 || !page.slice(a, b).includes('Premiere Pro בWindows'))
     throw new Error('index.html changed: the popup requirements');
   page = page.slice(0, a) + '<span style="display:inline-flex;align-items:center;gap:7px">' + DV_BADGE + '<span style="color:{{ rReqColor }}">{{ rReqShort }}</span></span>' + page.slice(b);
   // No install guide here: it was removed from the landing pages on 2026-11-16 (the emails carry it).
@@ -170,8 +170,8 @@ S("{ t: 'ייצוא MOGRT או SRT', c: '#bbb' }", "{ t: 'כתוביות שני�
       ['זה עובד בגרסה החינמית?', rFaq('free')],
       ['באיזו גרסה של דווינצ\\'י זה עובד?', rFaq('versions')],
       ['איך מתקינים?', rFaq('install')],
-      ['עובד באפל?', 'הגרסה ל-DaVinci Resolve עובדת כרגע ב-Windows בלבד, וגרסת Mac שלה תגיע בהמשך. COEDIT ל-Premiere Pro ול-After Effects כבר עובד גם ב-Mac.'],
-      ['יש לי כבר מנוי לפרימייר, זה עובד גם בדווינצ\\'י?', 'כן. מנוי COEDIT אחד עובד ב-Premiere Pro, ב-After Effects וב-DaVinci Resolve, עם אותו מפתח. לא צריך מנוי נוסף.'],
+      ['עובד באפל?', 'הגרסה לDaVinci Resolve עובדת כרגע בWindows בלבד, וגרסת Mac שלה תגיע בהמשך. COEDIT לPremiere Pro ולAfter Effects כבר עובד גם בMac.'],
+      ['יש לי כבר מנוי לפרימייר, זה עובד גם בדווינצ\\'י?', 'כן. מנוי COEDIT אחד עובד בPremiere Pro, בAfter Effects ובDaVinci Resolve, עם אותו מפתח. לא צריך מנוי נוסף.'],
       // ✏️ Draft for review, for Studio users. Sources: Blackmagic, DaVinci Resolve 20 New Features
       // Guide: "Improved Transcription Quality and Support for Additional Languages (Studio Version
       // Only)", the extended language download lists Hebrew and says "some of these languages are
@@ -181,7 +181,7 @@ S("{ t: 'ייצוא MOGRT או SRT', c: '#bbb' }", "{ t: 'כתוביות שני�
       // these are Studio only, nor whether Hebrew is still beta: ✏️ verify both on 21.
       ['מה ההבדל מהכתוביות האוטומטיות של דווינצ\\'י עצמו?', ${JSON.stringify(R_CAPTIONS_ANSWER)}],
 ${keep('זה מתאים גם למי שרק מתחיל לערוך?')}
-${keep('האם החיתוכים מתבצעים בלי שאראה אותם?')}
+${keep('COEDIT חותך משהו בלי שאראה?')}
 ${keep('זה עובד בעברית?')}
 ${keep('מה ההבדל בין כתוביות וזומים לבין Smart Cuts?')}
 ${keep('אפשר לבטל?')}

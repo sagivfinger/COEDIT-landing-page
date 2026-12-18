@@ -67,12 +67,12 @@ window.COEDIT_CONFIG = {
     // Windows only for now (2026-11-15 decision: launch Windows first, Mac later). The free edition is
     // The owner confirmed on 2026-11-16 that it works on the free edition too.
     requirements: { placement: 'hero',
-      text: 'מחשב Windows 10 או 11 (64 ביט) ו-DaVinci Resolve 20 ומעלה, גם בגרסה החינמית. גרסת Mac תגיע בהמשך.',
+      text: 'מחשב Windows 10 או 11 (64 ביט) וDaVinci Resolve 20 ומעלה, גם בגרסה החינמית. גרסת Mac תגיע בהמשך.',
       short: 'Windows · DaVinci Resolve 20 ומעלה' },
     // ✏️ FAQ answers that depend on the launch version (the others are in the page). "free" stays a
     // "free": confirmed by the owner on 2026-11-16.
-    faq: { free: 'כן. COEDIT עובד גם בגרסה החינמית של DaVinci Resolve, וגם ב-Studio.',
-      versions: 'DaVinci Resolve 20 ומעלה, ב-Windows 10 ו-11. גרסת Mac תגיע בהמשך.',
+    faq: { free: 'כן. COEDIT עובד גם בגרסה החינמית של DaVinci Resolve, וגם בStudio.',
+      versions: 'DaVinci Resolve 20 ומעלה, בWindows 10 או 11. גרסת Mac תגיע בהמשך.',
       install: 'מורידים את קובץ ההתקנה מהמייל, פותחים אותו ומדביקים את המפתח בחלון שנפתח. שימו לב ❤️: בגלל שהפלאגין חדש, הוא עלול להקפיץ אזהרה של ווינדוס. זה תקין: לוחצים "מידע נוסף" ואז "הפעל בכל זאת".' },
     // The COFRAMES gift shows here as on the main page (note: COFRAMES works in Premiere Pro and
     // After Effects, not in DaVinci Resolve). false hides it on this page only.

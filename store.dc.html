@@ -33,6 +33,7 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <script src="./support.js"></script>
 <!-- Analytics by PostHog (project CoEdit, US Cloud), only after cookie consent. Key and notice: site-analytics.js -->
 <script src="./site-analytics.js"></script>
+<script src="./site-motion.js"></script>
 <script>
 (function () {
   var KEY = 'ocedit-cart';
@@ -190,7 +191,7 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
         <sc-for list="{{ packCards }}" as="k" hint-placeholder-count="3">
           <button type="button" onClick="{{ k.toggle }}" aria-pressed="{{ k.on }}" data-pack="{{ k.key }}" style="position:relative;display:flex;flex-direction:column;gap:6px;text-align:right;cursor:pointer;padding:14px;border-radius:10px;background:{{ k.bg }};border:1px solid {{ k.bd }};color:#fff">
-            <span style="position:absolute;top:12px;left:12px;width:18px;height:18px;border-radius:5px;border:1px solid {{ k.ring }};background:{{ k.dot }};font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center">{{ k.check }}</span>
+            <span class="cm-box" style="position:absolute;top:12px;left:12px;width:18px;height:18px;border-radius:5px;border:1px solid {{ k.ring }};background:{{ k.dot }};font-size:12px;color:#fff;display:flex;align-items:center;justify-content:center"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></span>
             <b dir="ltr" style="font-size:22px;font-weight:900;text-align:right">{{ k.n }}</b>
             <span style="font-size:12px;color:#888">קרדיטים · {{ k.catLabel }}</span>
             <b style="font-size:16px">₪{{ k.price }}</b>
@@ -249,7 +250,7 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
   <div style="background:#161616;border:1px solid #262626;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
     <button type="button" onClick="{{ toggleHelp }}" aria-expanded="{{ helpExpanded }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#ddd">איפה המפתח שלי?<span aria-hidden="true" style="color:#e2504a;font-size:18px">{{ helpSign }}</span></button>
     <sc-if value="{{ helpOpen }}" hint-placeholder-val="{{ false }}">
-      <p style="margin:0;font-size:14px;color:#aaa;line-height:1.7">המפתח נשלח אליכם במייל כשנרשמתם לניסיון או כשרכשתם מנוי, בנושא "הנה המפתח שלכם". הוא מתחיל ב-<span dir="ltr">COEDIT-</span>. לא מוצאים אותו? כתבו לנו מהכתובת שנרשמתם איתה ל-<a href="mailto:{{ contact }}" dir="ltr" style="overflow-wrap:anywhere">{{ contact }}</a> ונשלח לכם אותו שוב.</p>
+      <p style="margin:0;font-size:14px;color:#aaa;line-height:1.7">המפתח נשלח אליכם במייל כשנרשמתם לניסיון או כשרכשתם מנוי, בנושא "הנה המפתח שלכם". הוא מתחיל ב<span dir="ltr">COEDIT-</span>. לא מוצאים אותו? כתבו לנו מהכתובת שנרשמתם איתה אל <a href="mailto:{{ contact }}" dir="ltr" style="overflow-wrap:anywhere">{{ contact }}</a> ונשלח לכם אותו שוב.</p>
     </sc-if>
   </div>
   <p style="margin:0;text-align:center;font-size:15px;color:#999">עוד אין לכם מפתח? <a href="/#trial" style="font-weight:700">התחילו ניסיון חינם</a></p>
@@ -326,8 +327,8 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
 
     <section aria-labelledby="acct-dl" style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:clamp(18px,4.5vw,24px);display:flex;flex-direction:column;gap:12px">
       <span id="acct-dl" style="font-size:14px;font-weight:700;color:#bbb">הורדות</span>
-      <a href="{{ coeditUrl }}" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#141414;border:1px solid #2e2e2e;border-radius:10px;padding:13px 15px;color:#fff" style-hover="border-color:#d93a35"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">COEDIT ל-Premiere Pro ו-After Effects</b><span style="font-size:12px;color:#888">קובץ ‎.zxp‎ · Windows</span></span><span aria-hidden="true" style="color:#e2504a;font-weight:800">⬇</span></a>
-      <a href="/resolve/download/latest/" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#141414;border:1px solid #2e2e2e;border-radius:10px;padding:13px 15px;color:#fff" style-hover="border-color:#d93a35"><span style="display:flex;align-items:center;gap:10px"><img src="/assets/davinci-resolve.png" alt="" aria-hidden="true" width="24" height="24" style="width:24px;height:24px;border-radius:22%;flex:none"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">COEDIT ל-DaVinci Resolve</b><span style="font-size:12px;color:#888">קובץ התקנה ‎.exe‎ · Windows 10 ו-11 · DaVinci Resolve 20 ומעלה</span></span></span><span aria-hidden="true" style="color:#e2504a;font-weight:800">⬇</span></a>
+      <a href="{{ coeditUrl }}" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#141414;border:1px solid #2e2e2e;border-radius:10px;padding:13px 15px;color:#fff" style-hover="border-color:#d93a35"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">COEDIT לPremiere Pro וAfter Effects</b><span style="font-size:12px;color:#888">קובץ ‎.zxp‎ · Windows</span></span><span aria-hidden="true" style="color:#e2504a;font-weight:800">⬇</span></a>
+      <a href="/resolve/download/latest/" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#141414;border:1px solid #2e2e2e;border-radius:10px;padding:13px 15px;color:#fff" style-hover="border-color:#d93a35"><span style="display:flex;align-items:center;gap:10px"><img src="/assets/davinci-resolve.png" alt="" aria-hidden="true" width="24" height="24" style="width:24px;height:24px;border-radius:22%;flex:none"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">COEDIT לDaVinci Resolve</b><span style="font-size:12px;color:#888">קובץ התקנה ‎.exe‎ · Windows 10 או 11 · DaVinci Resolve 20 ומעלה</span></span></span><span aria-hidden="true" style="color:#e2504a;font-weight:800">⬇</span></a>
       <p style="margin:0;font-size:13px;line-height:1.6;color:#f3c1be">שימו לב ❤️: בגלל שהפלאגין חדש, הוא עלול להקפיץ אזהרה של ווינדוס. זה תקין: לוחצים "מידע נוסף" ואז "הפעל בכל זאת".</p>
       <sc-if value="{{ hasCoframes }}" hint-placeholder-val="{{ false }}"><a href="{{ coframesUrl }}" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#141414;border:1px solid #2e2e2e;border-radius:10px;padding:13px 15px;color:#fff" style-hover="border-color:#d93a35"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">COFRAMES</b><span style="font-size:12px;color:#888">החלקת קיפריימים · כלול במנוי שלכם</span></span><span aria-hidden="true" style="color:#e2504a;font-weight:800">⬇</span></a></sc-if>
     </section>
@@ -354,7 +355,7 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
     </section>
 
   </div>
-  <p style="margin:0;text-align:center;font-size:14px;color:#888">שאלה על החשבון? כתבו לנו ל-<a href="mailto:{{ contact }}" dir="ltr" style="overflow-wrap:anywhere">{{ contact }}</a></p>
+  <p style="margin:0;text-align:center;font-size:14px;color:#888">שאלה על החשבון? כתבו לנו לכתובת <a href="mailto:{{ contact }}" dir="ltr" style="overflow-wrap:anywhere">{{ contact }}</a></p>
   </sc-if>
 </div>
 </sc-if>
@@ -498,7 +499,7 @@ class Component extends DCLogic {
         this.setState({ cxBusy: false });
         if (r.ok) { track('account_' + path.replace(/\W+/g, '_').replace(/^_/, ''), {}); after && after(j); return; }
         if (r.status === 401) { writeSession(null); this.setState({ acct: null, lg: 'expired' }); this.go('login'); return; }
-        this.setState({ acctMsg: 'לא הצלחנו לבצע את הפעולה. נסו שוב, או כתבו לנו ל-' + CONTACT });
+        this.setState({ acctMsg: 'לא הצלחנו לבצע את הפעולה. נסו שוב, או כתבו לנו לכתובת ' + CONTACT });
       }))
       .catch(() => this.setState({ cxBusy: false, acctMsg: 'לא הצלחנו לבצע את הפעולה. נסו שוב בעוד רגע.' }));
   }
@@ -546,9 +547,9 @@ class Component extends DCLogic {
     else if (kind === 'owner') { badge = 'ללא הגבלה'; }
     else if (kind === 'free') { planName = 'חינם'; badge = 'ללא דקות'; tone = 'off'; planLine = 'למפתח הזה אין דקות כלולות. בחרו מסלול כדי לעבוד עם COEDIT.'; }
     else if (PL.subscription_ended) { badge = 'המנוי הסתיים'; tone = 'off'; planLine = 'המנוי הסתיים. אפשר לחדש אותו בכל עת.'; }
-    else { planLine = 'מנוי ' + (yearly ? 'שנתי' : 'חודשי') + (kind === 'fixed' ? ' · הקצאה מיוחדת' : '') + (period && period.renews_at ? ' · מתחדש ב-' + date(period.renews_at) : ''); }
+    else { planLine = 'מנוי ' + (yearly ? 'שנתי' : 'חודשי') + (kind === 'fixed' ? ' · הקצאה מיוחדת' : '') + (period && period.renews_at ? ' · מתחדש בתאריך ' + date(period.renews_at) : ''); }
     if (!L.activated && kind !== 'trial' && !PL.subscription_ended) { badge = 'מוכן להפעלה'; tone = 'wait'; }
-    if (PL.cancel) { badge = 'מסתיים ב-' + date(PL.cancel.effective_at); tone = 'wait'; planLine = 'מנוי ' + (yearly ? 'שנתי' : 'חודשי') + ' · בוטל, לא יתחדש'; }
+    if (PL.cancel) { badge = 'מסתיים בתאריך ' + date(PL.cancel.effective_at); tone = 'wait'; planLine = 'מנוי ' + (yearly ? 'שנתי' : 'חודשי') + ' · בוטל, לא יתחדש'; }
     const TONE = { ok: ['#5fd068', '#14231a', '#24462e'], wait: ['#e8c46a', '#221d10', '#4a3c17'], off: ['#bbb', '#1d1d1d', '#3a3a3a'] }[tone];
     const paidActive = kind === 'paid' || kind === 'fixed';
     const buyable = paidActive && !PL.subscription_ended && !PL.unlimited;
@@ -586,7 +587,7 @@ class Component extends DCLogic {
       acctMsgShown: !!s.acctMsg, acctMsg: s.acctMsg || '', acctMsgColor: '#ff8a84',
       upLabel: needsPlan ? 'לבחירת מסלול' : 'שדרוג מסלול', upBg: needsPlan ? 'linear-gradient(180deg,#e2504a,#c42e2a)' : '#1d1d1d', upBd: needsPlan ? 'transparent' : '#333', upW: needsPlan ? '800' : '700',
       usageTitle: U ? (period && period.kind === 'subscription' ? 'השימוש בתקופה הנוכחית' : 'השימוש שלכם') : 'מה כלול במפתח',
-      hasRenew: !!(period && period.renews_at), renewLine: PL.cancel ? 'המנוי מסתיים ב-' + date(PL.cancel.effective_at) : period && period.renews_at ? 'הדקות מתחדשות ב-' + date(period.renews_at) : '',
+      hasRenew: !!(period && period.renews_at), renewLine: PL.cancel ? 'המנוי מסתיים בתאריך ' + date(PL.cancel.effective_at) : period && period.renews_at ? 'הדקות מתחדשות בתאריך ' + date(period.renews_at) : '',
       usageRows: rows, orders, noOrders: !orders.length,
       coeditUrl: (A.downloads || {}).coedit || '/download/latest/', coframesUrl: (A.downloads || {}).coframes || '#', hasCoframes: !!(A.downloads || {}).coframes,
     });

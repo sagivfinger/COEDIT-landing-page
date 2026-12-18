@@ -26,11 +26,12 @@ a{color:#e2504a}
 #status.ok{color:#4ade80}
 [hidden]{display:none!important}
 </style>
+<script src="/site-motion.js"></script>
 </head>
 <body>
 <main>
   <h1 style="margin:0;font-size:24px">הורדת COFRAMES</h1>
-  <p class="muted">COFRAMES ל-Premiere Pro ו-After Effects מגיע עם מנוי COEDIT בתשלום שכולל אותו.<br>הזינו את מפתח ה-COEDIT מהמייל שקיבלתם, וההורדה תתחיל.</p>
+  <p class="muted">COFRAMES לPremiere Pro וAfter Effects מגיע עם מנוי COEDIT בתשלום שכולל אותו.<br>הזינו את מפתח COEDIT מהמייל שקיבלתם, וההורדה תתחיל.</p>
   <form id="f" autocomplete="off">
     <input id="key" name="key" type="text" spellcheck="false" placeholder="COEDIT-XXXX-XXXX-XXXX-XXXX-XXXX" aria-label="מפתח COEDIT" required>
     <button class="btn" id="go" type="submit">הורדת COFRAMES</button>
@@ -53,7 +54,7 @@ a{color:#e2504a}
       status = document.getElementById('status'), buy = document.getElementById('buy');
   var MESSAGES = {
     free_plan: 'COFRAMES מגיע עם מנוי COEDIT בתשלום. מפתח ניסיון לא כולל אותו.',
-    not_included: 'מפתח ה-COEDIT הזה לא כולל את COFRAMES.',
+    not_included: 'מפתח COEDIT הזה לא כולל את COFRAMES.',
     invalid_license: 'המפתח לא תקין, או שהוא כבר לא פעיל. בדקו שהעתקתם אותו במלואו.',
     rate_limited: 'יותר מדי ניסיונות. נסו שוב בעוד שעה.',
     unavailable: 'ההורדה לא זמינה כרגע. נסו שוב בעוד כמה דקות.',
