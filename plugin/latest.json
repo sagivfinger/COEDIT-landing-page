@@ -1,7 +1,7 @@
 {
-  "version": "0.1.14",
-  "url": "https://getcoedit.com/download/COEDIT-v0.1.14.zxp",
-  "sha256": "ef064b168e34417c463dd90d305a7f912058bfb6b40cb2cca3c6a14b13a2a57a",
-  "bytes": 19389752,
-  "notes": "תיקון באגים: עריכת כתובית לא מקפיצה יותר את הרשימה לכתובית הראשונה"
+  "version": "0.1.15",
+  "url": "https://getcoedit.com/download/COEDIT-v0.1.15.zxp",
+  "sha256": "196754e6ddb1eea276f598ddf026a1abed5b36697ee40e0d4bc5e029651dbb06",
+  "bytes": 19463051,
+  "notes": "ניסוח חדש לכל הטקסטים בפאנל: קצר, ברור ובגובה העיניים"
 }
