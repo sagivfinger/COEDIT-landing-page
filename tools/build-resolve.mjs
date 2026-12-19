@@ -78,12 +78,12 @@ T('<dc-import name="SiteNav" style="position:relative;z-index:40;display:block" 
 T('letter-spacing:-.02em"><span style="display:block;font-size:clamp(15px,1.7vw,20px);font-weight:700;letter-spacing:0;line-height:1.4;color:#bdbdbd;margin-bottom:14px">פלאגין לפרימייר, אפטר אפקטס ודווינצ\'י ריזולב</span>{{ h1a }}<br><span style="color:#e2504a">{{ h1b }}</span></h1>',
   'letter-spacing:-.02em">חיתוך, כתוביות וזומים<br><span style="color:#e2504a">ישר בתוך דווינצ\'י.</span></h1>', 'the headline');
 T('text-wrap:pretty">{{ heroSub }}</p>',
-  'text-wrap:pretty">חיתוך טייקים ושתיקות, כתוביות מעוצבות בעברית וזומים אוטומטיים, ישר בתוך DaVinci Resolve.</p>', 'the subheadline');
+  'text-wrap:pretty">חותכים שתיקות וטייקים שלא יצאו, מוסיפים כתוביות בעברית וזומים עם סאונד, והכל בלי לצאת מדווינצ\'י.</p>', 'the subheadline');
 {
   const h = page.indexOf('<header'), end = page.indexOf('</header>');
   const a = page.indexOf('>נסו בחינם עכשיו!</a>', h);
   if (a < 0 || a > end) throw new Error('index.html changed: the hero button');
-  page = page.slice(0, a) + '>התחילו בחינם</a>' + page.slice(a + '>נסו בחינם עכשיו!</a>'.length);
+  // The hero button keeps the main page's words (owner, 2026-12-19: same pages, different audiences).
   // The hero checkmark stays the main page's: the Premiere Pro, After Effects and DaVinci logos
   // (owner, 2026-11-17: "like in the actual site"). It must still be there, logos only.
   if (!page.slice(h).includes('תואם Premiere Pro, After Effects וDaVinci Resolve</span>'))
