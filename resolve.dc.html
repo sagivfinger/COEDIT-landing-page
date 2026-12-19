@@ -294,7 +294,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
   <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:44px">
     <div data-px="0.08" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
       <span style="font-family:Heebo,sans-serif;font-size:12px;letter-spacing:.3em;color:#d93a35">למה COEDIT</span>
-      <h2 style="margin:0;font-size:clamp(30px,4vw,50px);font-weight:900;line-height:1.12;text-wrap:balance;max-width:760px">נבנה בשביל עורכים&nbsp;<span style="color: rgb(226, 80, 74);">שרוצים לסיים מוקדם.</span></h2>
+      <h2 style="margin:0;font-size:clamp(30px,4vw,50px);font-weight:900;line-height:1.12;text-wrap:balance;max-width:760px">בניתי אותו בשביל עורכים&nbsp;<span style="color: rgb(226, 80, 74);">שרוצים לסיים מוקדם.</span></h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(calc((100% - 48px) / 4),calc((920px - 100%) * 1000),clamp(calc((100% - 16px) / 2),calc((520px - 100%) * 1000),100%)),1fr));gap:16px">
       <div style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:10px;min-height:150px;justify-content:center;text-align:center;align-items:center"><b style="font-size:19px">עובד בתוך DaVinci Resolve</b><p style="margin:0;font-size:15px;line-height:1.6;color:#999;text-wrap:pretty">הכל קורה בפאנל. לא מייצאים ולא מייבאים כלום.</p></div>
@@ -443,7 +443,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
     </div>
     </sc-if>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:15px;font-weight:600;color:#ccc">
-      <span style="display:flex;align-items:center;gap:8px"><i style="width:22px;height:22px;border-radius:50%;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:12px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></i>בלי התחייבות, מבטלים חידוש בכל עת</span>
+      <span style="display:flex;align-items:center;gap:8px"><i style="width:22px;height:22px;border-radius:50%;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:12px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></i>בלי התחייבות, מבטלים את החידוש מתי שרוצים</span>
       <span style="display:flex;align-items:center;gap:8px"><i style="width:22px;height:22px;border-radius:50%;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:12px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></i>אפשר לבקש החזר תוך 14 יום מהרכישה</span>
       <span style="display:flex;align-items:center;gap:8px"><i style="width:22px;height:22px;border-radius:50%;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:12px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></i>מפתח רישיון ומדריך התקנה נשלחים במייל</span>
     </div>
@@ -798,9 +798,9 @@ class Component extends DCLogic {
       ['מה ההבדל מהכתוביות האוטומטיות של דווינצ\'י עצמו?', "בDaVinci Resolve Studio יש תמלול וכתוביות אוטומטיות, ומגרסה 20 גם עברית, דרך חבילת שפות שלפי Blackmagic חלק מהשפות בה עדיין בבטא. COEDIT בנוי אחרת. התמלול שלו כוון לעברית מההתחלה, הכתוביות יוצאות בעיצובים מוכנים מימין לשמאל, ואתם בודקים ומאשרים אותן לפני שהן נכנסות לטיימליין. הוא גם מזהה לבד טייקים חוזרים ומשאיר את הטוב, בלי שתצטרכו תסריט, חותך שתיקות ומוסיף זומים. הכל מאותו פאנל."],
       ['זה מתאים גם למי שרק מתחיל לערוך?', 'כן. ברירות המחדל כבר מכוונות, אז אפשר לפתוח את הפאנל, לאשר ולהמשיך. מסלול NOOB נועד בדיוק לזה.'],
       ['COEDIT חותך משהו בלי שאראה?', 'לא. לפני כל שינוי תראו תצוגה מקדימה, ציר זמן עם החיתוכים או תמליל עם המילים שסומנו. אפשר לבטל סימון, לשנות הגדרות, ולאשר רק כשזה נראה לכם נכון.'],
-      ['זה עובד בעברית?', 'כן, COEDIT נבנה קודם כל לעברית. התמלול מזהה את השפה לבד, והכתוביות נכתבות מימין לשמאל.'],
+      ['זה עובד בעברית?', 'כן. בניתי את COEDIT קודם כל לעברית. התמלול מזהה את השפה לבד, והכתוביות נכתבות מימין לשמאל.'],
       ['מה ההבדל בין כתוביות וזומים לבין Smart Cuts?', 'לכל מסלול שתי מכסות דקות: אחת לכתוביות וזומים, ואחת לחיתוך שתיקות וטייקים חכמים. הדקות נספרות לפי אורך החומר שעובד.'],
-      ['אפשר לבטל?', 'כן. מבטלים בכל עת, והביטול עוצר את החידושים והחיובים הבאים. הגישה נמשכת עד סוף התקופה שכבר שולמה. אפשר גם לבקש החזר תוך 14 יום מהרכישה. הפרטים בתנאי השימוש.'],
+      ['אפשר לבטל?', 'כן. מבטלים מתי שרוצים, והביטול עוצר את החידושים והחיובים הבאים. הגישה נמשכת עד סוף התקופה שכבר שולמה. אפשר גם לבקש החזר תוך 14 יום מהרכישה. הפרטים בתנאי השימוש.'],
       ['מה קורה כשנגמרות לי הדקות?', 'אפשר לקנות חבילת קרדיטים חד פעמית בכל רגע, לקטגוריה שבה נגמרו הדקות (כתוביות וזומים, או חיתוכים), או לשדרג מסלול.'],
       ['מה זה COFRAMES?', 'תוסף נוסף לPremiere Pro ולAfter Effects שמחליק Keyframes בלחיצה אחת, עם חמש רמות החלקה ועורך עקומה מדויק. ' + (OFFER_LINE ? OFFER_LINE + '. ' : '') + 'קישור ההורדה שלו נשלח במייל הרכישה.'],
     ].filter(([, a]) => a);
