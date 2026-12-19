@@ -50,8 +50,12 @@ head = head.replace(/<title>[\s\S]*?<meta name="twitter:image"[^>]*>\n/, () =>
 <meta property="og:url" content="https://getcoedit.com/resolve.dc.html">
 <meta property="og:title" content="COEDIT לדווינצ'י: חיתוך, כתוביות בעברית וזומים">
 <meta property="og:description" content="חיתוך טייקים ושתיקות, כתוביות מעוצבות בעברית וזומים אוטומטיים, ישר בתוך DaVinci Resolve.">
-<!-- ✏️ og:image: a Resolve share image (not the main page's, which shows Premiere). -->
+<meta property="og:image" content="https://getcoedit.com/assets/og/coedit-resolve-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="COEDIT, פלאגין עריכה לDaVinci Resolve">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://getcoedit.com/assets/og/coedit-resolve-og.jpg">
 `);
 if (!head.includes('index, follow')) throw new Error('index.html changed: the head block was not replaced');
 head = head.replace(/<script>\n\/\/ The COEDIT panel's "buy minutes"[\s\S]*?<\/script>\n/, '');
