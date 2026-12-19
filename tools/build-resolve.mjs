@@ -101,7 +101,7 @@ T('\n\n    </div>\n    <div data-px="-0.08" onClick="{{ heroVideoPlay }}"',
   const [a, b] = between(page, '<sc-if value="{{ heroVideoOn }}"', '</iframe></sc-if>', 'the hero video');
   page = page.slice(0, a)
     + '<sc-if value="{{ rHeroYt }}" hint-placeholder-val="{{ false }}"><iframe src="{{ rHeroYtSrc }}" title="COEDIT בDaVinci Resolve" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" frameborder="0" tabindex="-1" style="position:absolute;top:50%;left:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.02);border:0;pointer-events:none"></iframe></sc-if>'
-    + '<sc-if value="{{ rHeroMp4 }}" hint-placeholder-val="{{ false }}"><video src="{{ rHeroSrc }}" poster="{{ rHeroPoster }}" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></sc-if>'
+    + '<sc-if value="{{ rHeroMp4 }}" hint-placeholder-val="{{ false }}"><video src="{{ rHeroSrc }}" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></sc-if>'
     + '<sc-if value="{{ rHeroPh }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:14px;' + PLACEHOLDER + '">✏️ סרטון דמו חדש של COEDIT בתוך DaVinci Resolve</div></sc-if>'
     + page.slice(b);
 }
@@ -191,7 +191,7 @@ ${keep('מה זה COFRAMES?')}
 ` + script.slice(fb);
 }
 S("const source = [this._trialSource || 'hero',", "const source = ['resolve-' + (this._trialSource || 'hero'),", 'the signup source');
-S('JSON.stringify({ email, source, audience: attr.for || null, utm, offer_token: offerToken, ref_token: refToken })', "JSON.stringify({ email, source, audience: attr.for || null, utm, offer_token: offerToken, ref_token: refToken, page: 'resolve' })", 'the signup body');
+S("marketing: !!(document.getElementById('trial-offers') || {}).checked })", "marketing: !!(document.getElementById('trial-offers') || {}).checked, page: 'resolve' })", 'the signup body');
 script = script.split("'wZPgfeMTX3k'").join("''").split("'assets/hero-poster.jpg'").join("''");
 
 const out = head + '<body>\n' + page + script;
