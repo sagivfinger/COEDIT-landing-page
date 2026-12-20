@@ -516,7 +516,7 @@ const PAY_ERR = { invalid_email: 'email', invalid_phone: 'phone', no_account: 'n
 const CP_MSG = {
   ok: ['הקופון הופעל.', '#5fd068'],
   empty: ['הקלידו קוד קופון.', '#e8c46a'],
-  cart: ['הוסיפו לסל חבילת קרדיטים, ואז הזינו את הקופון.', '#e8c46a'],
+  cart: ['הוסיפו לסל מסלול או חבילת דקות, ואז הזינו את הקופון.', '#e8c46a'],
   invalid_coupon: ['הקוד הזה לא קיים. בדקו שהקלדתם אותו נכון.', '#ff8a84'],
   coupon_expired: ['תוקף הקופון הזה פג.', '#ff8a84'],
   coupon_used_up: ['הקופון הזה כבר נוצל עד הסוף.', '#ff8a84'],
@@ -651,7 +651,7 @@ class Component extends DCLogic {
     const el = document.getElementById('pay-coupon');
     const code = again ? (s.coupon || {}).code : ((el && el.value) || '').replace(/\s+/g, '').toUpperCase();
     if (!code) return this.setState({ cp: 'empty' });
-    if (!(s.packs || []).length) return this.setState({ cp: 'cart', coupon: null });
+    if (!s.plan && !(s.packs || []).length) return this.setState({ cp: 'cart', coupon: null });
     const key = this.cartKey(s), email = ((document.getElementById('pay-email') || {}).value || '').trim();
     this.setState({ cpBusy: true, cp: null });
     fetch(ACCOUNT_API + '/store/coupon', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
