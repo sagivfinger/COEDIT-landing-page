@@ -529,6 +529,25 @@ input[type=range]{accent-color:#d93a35;width:100%}
   </div>
 </section>
 
+<!-- A ready cart for beginners: the smallest plan plus one small pack. It is OUR suggestion and says so. -->
+<section id="starter" style="padding:0 24px clamp(56px,8vw,96px)">
+  <div style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,48px);align-items:center">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span style="font-family:Heebo,sans-serif;font-size:12px;letter-spacing:.3em;color:#d93a35">ההמלצה שלי למתחילים</span>
+      <h2 style="margin:0;font-size:clamp(28px,3.6vw,44px);font-weight:900;line-height:1.15;text-wrap:balance">מתחילים בקטן, <span style="color:#e2504a">מוסיפים דקות רק כשצריך.</span></h2>
+      <p style="margin:0;font-size:17px;line-height:1.7;color:#a5a5a5;text-wrap:pretty">לא בטוחים איזה מסלול? ככה הייתי מתחיל. NOOB נותן {{ sugg.cap }} דקות כתוביות וזומים ו{{ sugg.cuts }} דקות חיתוכים בכל חודש. בחודש עמוס מוסיפים חבילת דקות חד פעמית, ובחודש רגיל משלמים רק על המנוי.</p>
+    </div>
+    <div style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:8px 24px 24px;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #2a2a2a"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:16px">COEDIT NOOB</b><span style="font-size:13px;color:#888">מנוי חודשי</span></span><b dir="ltr" style="font-size:16px;white-space:nowrap">₪{{ sugg.plan }}</b></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #2a2a2a"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:16px">{{ sugg.packN }} קרדיטים · כתוביות וזומים</b><span style="font-size:13px;color:#888">חד פעמי, רק בחודש שצריך</span></span><b dir="ltr" style="font-size:16px;white-space:nowrap">₪{{ sugg.pack }}</b></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #2a2a2a"><b style="font-size:16px">COFRAMES</b><b style="font-size:15px;color:#5fd068">מתנה</b></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:16px 0 4px"><span style="font-size:15px;font-weight:700;color:#ddd">החודש הראשון</span><b dir="ltr" style="font-size:30px;font-weight:900">₪{{ sugg.total }}</b></div>
+      <span style="font-size:13px;color:#888;padding-bottom:16px">אחר כך ₪{{ sugg.plan }} לחודש. כולל מע"מ.</span>
+      <a href="{{ sugg.href }}" onClick="{{ sugg.click }}" style="display:block;text-align:center;font-weight:800;font-size:18px;padding:15px;border-radius:12px;color:#fff;background:linear-gradient(180deg,#e2504a,#c42e2a);box-shadow:0 0 24px rgba(220,60,55,.4);transition:transform .2s ease" style-hover="transform:translateY(-2px)">לתשלום עם הסל הזה</a>
+    </div>
+  </div>
+</section>
+
 <section id="faq" style="padding:clamp(64px,10vw,110px) 24px">
   <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:30px">
     <h2 style="margin:0;font-size:clamp(30px,4vw,50px);font-weight:900;line-height:1.12;text-wrap:balance;text-align:center">שאלות נפוצות</h2>
@@ -839,6 +858,8 @@ class Component extends DCLogic {
     // ₪ per credit is rounded to 2 decimals; the largest pack of the category is "הכי משתלם".
     const catPacks = ((CFG.creditPacks || {})[cat] || []);
     const packs = catPacks.map(([n, p], i) => ({ click: () => this.track('cta_click', { cta: 'pack', pack: n + ':' + cat }), cartHref: 'store.dc.html#pay?pack=' + n + '&cat=' + cat, n: n.toLocaleString(), price: p, per: (Math.round(p / n * 100 + 1e-9) / 100).toFixed(2), best: i === catPacks.length - 1, bg: i === catPacks.length - 1 ? '#1f1414' : '#1a1a1a', bd: i === catPacks.length - 1 ? '#8a2c28' : '#2a2a2a' }));
+    const sgP = SITE_PLANS.find(t => t.name === 'NOOB') || SITE_PLANS[0], sgK = ((CFG.creditPacks || {}).cz || [])[0] || [0, 0];
+    const sugg = { cap: sgP.cap, cuts: sgP.cuts, plan: sgP.m, packN: sgK[0], pack: sgK[1], total: sgP.m + sgK[1], href: 'store.dc.html#pay?plan=' + sgP.name + '&yearly=0&pack=' + sgK[0] + '&cat=cz', click: () => this.track('cta_click', { cta: 'starter_cart' }) };
     const faqData = [
       ['זה מתאים גם למי שרק מתחיל לערוך?', 'כן. ברירות המחדל כבר מכוונות, אז אפשר לפתוח את הפאנל, לאשר ולהמשיך. מסלול NOOB נועד בדיוק לזה.'],
       ['COEDIT חותך משהו בלי שאראה?', 'לא. לפני כל שינוי תראו תצוגה מקדימה, ציר זמן עם החיתוכים או תמליל עם המילים שסומנו. אפשר לבטל סימון, לשנות הגדרות, ולאשר רק כשזה נראה לכם נכון.'],
@@ -904,6 +925,7 @@ class Component extends DCLogic {
       dragStart: e => { this._dx = e.clientX; }, dragCancel: () => { this._dx = null; },
       dragEnd: e => { if (this._dx == null) return; const d = e.clientX - this._dx; this._dx = null; if (Math.abs(d) > 40) { this._vidOn = false; this.setState({ slide: (cur + (d < 0 ? 1 : -1) + N) % N }); } },
       tiers, packs, faqs,
+      sugg,
       hasOffer: !!OFFER_LINE, offerText: OFFER_LINE, offerShort: OFFER_LINE ? (OFFER.short || '').replace('{deadline}', offerDeadline()) : '', offerSentence: OFFER_LINE ? OFFER_LINE + '.' : '', offerCardTitle: OFFER_LINE || 'COFRAMES',
       trialOpen: !!s.trialOpen, emailMode: true,
       trialSentOk: s.trialSend === 'sent', showGuide: () => this.showGuide(), openTrial: () => this.openTrial('hero'), ctaPlans: () => this.track('cta_click', { cta: 'plans' }), ctaTrial: e => { e.preventDefault(); const t = e.currentTarget, sec = t && t.closest && t.closest('section,header'); this.openTrial(sec ? (sec.id || (sec.tagName === 'HEADER' ? 'hero' : 'section')) : 'bar'); }, closeTrial: () => this.closeTrial(),
