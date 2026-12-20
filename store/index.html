@@ -6,8 +6,10 @@
 <meta name="robots" content="noindex">
 <title>COEDIT</title>
 <link rel="canonical" href="https://getcoedit.com/store">
-<meta http-equiv="refresh" content="0; url=../store.dc.html">
-<script>location.replace("../store.dc.html");</script>
+<!-- Keeps the address's ?query and #hash: Invoice4U sends a buyer back to /store/?checkout=…&t=…,
+     and the store needs both to show the thank-you page. -->
+<script>location.replace("../store.dc.html" + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=../store.dc.html"></noscript>
 <style>html,body{background:#121212;color:#ececec;font-family:sans-serif}a{color:#e2504a}</style>
 </head>
 <body><a href="../store.dc.html">COEDIT</a></body>
