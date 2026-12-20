@@ -79,7 +79,7 @@ T('<dc-import name="SiteNav" style="position:relative;z-index:40;display:block" 
 </sc-if>
 `, 'the nav');
 // Hero: the headline, the subheadline, the button, the compatibility line, and the requirements box.
-T('letter-spacing:-.02em"><span style="display:block;font-size:clamp(15px,1.7vw,20px);font-weight:700;letter-spacing:0;line-height:1.4;color:#bdbdbd;margin-bottom:14px">פלאגין לפרימייר, אפטר אפקטס ודווינצ\'י ריזולב</span>{{ h1a }}<br><span style="color:#e2504a">{{ h1b }}</span></h1>',
+T('letter-spacing:-.02em">{{ h1a }}<br><span style="color:#e2504a">{{ h1b }}</span></h1>',
   'letter-spacing:-.02em">חיתוך, כתוביות וזומים<br><span style="color:#e2504a">ישר בתוך דווינצ\'י.</span></h1>', 'the headline');
 T('text-wrap:pretty">{{ heroSub }}</p>',
   'text-wrap:pretty">חיתוך טייקים ושתיקות, כתוביות מעוצבות בעברית וזומים אוטומטיים, ישר בתוך DaVinci Resolve.</p>', 'the subheadline');
