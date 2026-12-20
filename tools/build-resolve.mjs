@@ -37,10 +37,10 @@ const R_CAPTIONS_ANSWER = 'בDaVinci Resolve Studio יש תמלול וכתובי
 // ── head ──
 let head = main.slice(0, main.indexOf('<body>'));
 head = head.replace(/<title>[\s\S]*?<meta name="twitter:image"[^>]*>\n/, () =>
-`<title>COEDIT לDaVinci Resolve | חיתוך, כתוביות בעברית וזומים</title>
+`<title>פלאגין לדווינצ'י ריזולב: כתוביות בעברית, חיתוך וזומים | COEDIT</title>
 <!-- Launched 2026-12-12 (owner: "I want the DaVinci version of the landing site to be on air"): indexed and in the sitemap. -->
 <meta name="robots" content="index, follow">
-<meta name="description" content="חיתוך טייקים ושתיקות, כתוביות מעוצבות בעברית וזומים אוטומטיים, ישר בתוך DaVinci Resolve.">
+<meta name="description" content="COEDIT הוא פלאגין לדווינצ'י ריזולב: כתוביות בעברית, חיתוך טייקים ושתיקות וזומים אוטומטיים, ישר בתוך DaVinci Resolve. נסו בחינם.">
 <link rel="canonical" href="https://getcoedit.com/resolve.dc.html">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
