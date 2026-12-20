@@ -166,12 +166,11 @@ input[type=range]{accent-color:#d93a35;width:100%}
       <sc-if value="{{ hasCapLine }}" hint-placeholder-val="{{ true }}"><div style="display:inline-flex;align-items:center;gap:10px;align-self:flex-start;max-width:100%;background:#1f1414;border:1px solid #5a2220;border-radius:999px;padding:6px 8px 6px 16px;font-size:15px;line-height:1.35;font-weight:700;color:#fff"><span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 9px;border-radius:999px;background:#d93a35;font-size:12px;font-weight:800">עב</span>{{ capLine }}</div></sc-if>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
         <a href="#trial" onClick="{{ ctaTrial }}" style="background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:18px;padding:17px 38px;border-radius:9px;box-shadow:0 0 34px rgba(220,60,55,.4);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 36px rgba(220,60,55,.6)">התחילו בחינם</a>
-        <a href="#pricing" onClick="{{ ctaPlans }}" style="background:rgba(255,255,255,.04);border:1px solid #3a3a3a;color:#fff;font-weight:800;font-size:18px;padding:16px 30px;border-radius:9px;transition:transform .2s ease,border-color .2s ease" style-hover="transform:translateY(-2px);border-color:#d93a35;color:#fff">מחירים ומסלולים</a>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px 20px;font-size:15px;color:#cfcfcf;align-items:center"><span style="display:inline-flex;align-items:center;gap:7px"><span style="color:#e2504a;font-weight:800"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></span><span style="display:inline-flex;gap:4px"><span aria-hidden="true" style="width:20px;height:20px;flex:none;border-radius:5px;background:#00005b;border:1.5px solid #9999ff;color:#9999ff;font-size:10px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center">Pr</span><span aria-hidden="true" style="width:20px;height:20px;flex:none;border-radius:5px;background:#00005b;border:1.5px solid #9999ff;color:#9999ff;font-size:10px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center">Ae</span><img src="assets/davinci-resolve.png" alt="" aria-hidden="true" width="20" height="20" style="width:20px;height:20px;flex:none;border-radius:22%;display:inline-block"></span><span style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">תואם Premiere Pro, After Effects וDaVinci Resolve</span></span><span style="display:inline-flex;align-items:center;gap:6px"><span style="color:#e2504a;font-weight:800"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></span>ניסיון חינם</span><sc-if value="{{ hasOffer }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:6px"><span style="color:#e2504a;font-weight:800"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></span>{{ offerText }}</span></sc-if></div>
 
     </div>
-    <div data-px="-0.08" onClick="{{ heroVideoPlay }}" style="position:relative;flex:1.6 1 560px;min-width:0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid #3a2222;background:#0c0c0c;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(217,58,53,.12);cursor:{{ heroCursor }}"><sc-if value="{{ rHeroYt }}" hint-placeholder-val="{{ false }}"><iframe src="{{ rHeroYtSrc }}" title="COEDIT בDaVinci Resolve" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" frameborder="0" tabindex="-1" style="position:absolute;top:50%;left:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.02);border:0;pointer-events:none"></iframe></sc-if><sc-if value="{{ rHeroMp4 }}" hint-placeholder-val="{{ false }}"><video src="{{ rHeroSrc }}" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></sc-if><sc-if value="{{ rHeroPh }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:14px;border:2px dashed #6b5a1e;border-radius:10px;background:#1c1a10;color:#e8d27a;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:16px;line-height:1.6">✏️ סרטון דמו חדש של COEDIT בתוך DaVinci Resolve</div></sc-if></div>
+    <div data-px="-0.08" onClick="{{ heroVideoPlay }}" style="position:relative;flex:1.6 1 560px;min-width:0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid #3a2222;background:#0c0c0c {{ rHeroPosterBg }};box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(217,58,53,.12);cursor:{{ heroCursor }}"><sc-if value="{{ rHeroYt }}" hint-placeholder-val="{{ false }}"><iframe src="{{ rHeroYtSrc }}" title="COEDIT בDaVinci Resolve" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" frameborder="0" tabindex="-1" style="position:absolute;top:50%;left:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.02);border:0;pointer-events:none"></iframe></sc-if><sc-if value="{{ rHeroMp4 }}" hint-placeholder-val="{{ false }}"><video src="{{ rHeroSrc }}" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></sc-if><sc-if value="{{ rHeroPh }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:14px;border:2px dashed #6b5a1e;border-radius:10px;background:#1c1a10;color:#e8d27a;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:16px;line-height:1.6">✏️ סרטון דמו חדש של COEDIT בתוך DaVinci Resolve</div></sc-if><sc-if value="{{ heroPlayShown }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="הפעלת הסרטון" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);box-shadow:0 0 34px rgba(220,60,55,.55);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button></sc-if></div>
   </div>
 </header>
 
@@ -267,7 +266,6 @@ input[type=range]{accent-color:#d93a35;width:100%}
     </div>
     <div data-rv style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center">
       <a href="#trial" onClick="{{ ctaTrial }}" style="background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:18px;padding:17px 38px;border-radius:9px;box-shadow:0 0 34px rgba(220,60,55,.4);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 36px rgba(220,60,55,.6)">נסו בחינם עכשיו!</a>
-      <a href="#pricing" onClick="{{ ctaPlans }}" style="background:rgba(255,255,255,.04);border:1px solid #3a3a3a;color:#fff;font-weight:800;font-size:18px;padding:16px 30px;border-radius:9px;transition:transform .2s ease,border-color .2s ease" style-hover="transform:translateY(-2px);border-color:#d93a35;color:#fff">מחירים ומסלולים</a>
     </div>
   </div>
 </section>
@@ -322,7 +320,6 @@ input[type=range]{accent-color:#d93a35;width:100%}
     </div>
     <div data-rv style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center">
       <a href="#trial" onClick="{{ ctaTrial }}" style="background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:18px;padding:17px 38px;border-radius:9px;box-shadow:0 0 34px rgba(220,60,55,.4);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 36px rgba(220,60,55,.6)">נסו בחינם עכשיו!</a>
-      <a href="#pricing" onClick="{{ ctaPlans }}" style="background:rgba(255,255,255,.04);border:1px solid #3a3a3a;color:#fff;font-weight:800;font-size:18px;padding:16px 30px;border-radius:9px;transition:transform .2s ease,border-color .2s ease" style-hover="transform:translateY(-2px);border-color:#d93a35;color:#fff">מחירים ומסלולים</a>
     </div>
   </div>
 </section>
@@ -361,6 +358,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
           </div>
           <div style="padding:22px 28px 28px;display:flex;flex-direction:column;gap:0;flex:1">
             <a href="{{ t.cartHref }}" onClick="{{ t.click }}" style="display:block;text-align:center;font-weight:800;font-size:19px;padding:16px;border-radius:12px;color:#fff;background:{{ t.btnBg }};border:1px solid {{ t.btnBd }};box-shadow:{{ t.btnSh }}">בחירת {{ t.name }} ולתשלום</a>
+            <sc-if value="{{ t.isNoob }}" hint-placeholder-val="{{ false }}"><a href="{{ sugg.href }}" onClick="{{ sugg.click }}" style="display:block;text-align:center;margin-top:10px;padding:11px 12px;border-radius:10px;border:1px dashed #5a2220;background:#1f1414;color:#ddd;font-size:14px;font-weight:700;line-height:1.5;transition:border-color .2s ease" style-hover="border-color:#d93a35;color:#fff"><span style="color:#ff6b64">הבחירה למתחילים:</span> NOOB + {{ sugg.packN }} דקות נוספות, ₪{{ sugg.total }} בחודש הראשון</a></sc-if>
             <div style="display:flex;flex-direction:column;gap:12px;padding:22px 0">
               <div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#2a1716;border:1px solid #5a2220;color:#e2504a;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center">Aa</span><span style="font-size:15px;font-weight:700;color:#ddd"><b dir="ltr" style="color:#fff">{{ t.cap }}</b> דק' כתוביות וזומים</span></div>
               <div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#2a1716;border:1px solid #5a2220;color:#e2504a;font-size:14px;display:flex;align-items:center;justify-content:center">✂</span><span style="font-size:15px;font-weight:700;color:#ddd"><b dir="ltr" style="color:#fff">{{ t.cuts }}</b> דק' Smart Cuts + חיתוך רגיל</span></div>
@@ -403,25 +401,6 @@ input[type=range]{accent-color:#d93a35;width:100%}
       <span style="display:flex;align-items:center;gap:8px"><i style="width:22px;height:22px;border-radius:50%;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:12px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></i>מפתח רישיון ומדריך התקנה נשלחים במייל</span>
     </div>
     <div data-vat-note style="text-align:center;font-size:13px;color:#888">כל המחירים כוללים מע"מ · <a href="terms/" style="color:#888;text-decoration:underline">תנאי ביטול והחזרים</a></div>
-  </div>
-</section>
-
-<!-- A ready cart for beginners: the smallest plan plus one small pack. It is OUR suggestion and says so. -->
-<section id="starter" style="padding:0 24px clamp(56px,8vw,96px)">
-  <div style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,48px);align-items:center">
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <span style="font-family:Assistant,sans-serif;font-size:12px;letter-spacing:.3em;color:#ee6a64">הבחירה למתחילים</span>
-      <h2 style="margin:0;font-size:clamp(28px,3.6vw,44px);font-weight:900;line-height:1.15;text-wrap:balance">מתחילים בקטן, <span style="color:#e2504a">מוסיפים דקות רק כשצריך.</span></h2>
-      <p style="margin:0;font-size:17px;line-height:1.7;color:#a5a5a5;text-wrap:pretty">זאת החבילה שהכי מתאימה להתחלה. ואם זה לא מספיק, תמיד אפשר לשדרג.</p>
-    </div>
-    <div style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:8px 24px 24px;display:flex;flex-direction:column">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #2a2a2a"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:16px">COEDIT NOOB</b><span style="font-size:13px;color:#888">מנוי חודשי</span></span><b dir="ltr" style="font-size:16px;white-space:nowrap">₪{{ sugg.plan }}</b></div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #2a2a2a"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:16px">{{ sugg.packN }} קרדיטים · כתוביות וזומים</b><span style="font-size:13px;color:#888">חד פעמי, רק בחודש שצריך</span></span><b dir="ltr" style="font-size:16px;white-space:nowrap">₪{{ sugg.pack }}</b></div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #2a2a2a"><b style="font-size:16px">COFRAMES</b><b style="font-size:15px;color:#5fd068">מתנה</b></div>
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:16px 0 4px"><span style="font-size:15px;font-weight:700;color:#ddd">החודש הראשון</span><b dir="ltr" style="font-size:30px;font-weight:900">₪{{ sugg.total }}</b></div>
-      <span style="font-size:13px;color:#888;padding-bottom:16px">אחר כך ₪{{ sugg.plan }} לחודש. כולל מע"מ.</span>
-      <a href="{{ sugg.href }}" onClick="{{ sugg.click }}" style="display:block;text-align:center;font-weight:800;font-size:18px;padding:15px;border-radius:12px;color:#fff;background:linear-gradient(180deg,#e2504a,#c42e2a);box-shadow:0 0 24px rgba(220,60,55,.4);transition:transform .2s ease" style-hover="transform:translateY(-2px)">לתשלום עם הסל הזה</a>
-    </div>
   </div>
 </section>
 
@@ -589,7 +568,7 @@ class Component extends DCLogic {
       rDraft: R_DRAFT,
       rReqHero: !!reqText && (req.placement || 'hero') === 'hero', rReqText: reqText, rReqColor: req.text ? '#cfcfcf' : '#e8d27a',
       rReqShort: req.short || (R_DRAFT ? '✏️ גרסאות DaVinci Resolve נתמכות' : 'DaVinci Resolve'),
-      rHeroYt: !!yt, rHeroYtSrc: yt ? 'https://www.youtube-nocookie.com/embed/' + yt + '?enablejsapi=0&autoplay=1&mute=1&loop=1&playlist=' + yt + '&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&iv_load_policy=3' : '',
+      rHeroYt: !!yt && !!this.state.heroVideoOn, rHeroPosterBg: yt ? 'center/cover no-repeat url(https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg)' : '', rHeroYtSrc: yt ? 'https://www.youtube-nocookie.com/embed/' + yt + '?enablejsapi=0&autoplay=1&mute=1&loop=1&playlist=' + yt + '&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&iv_load_policy=3' : '',
       rHeroMp4: !yt && !!hv.src, rHeroSrc: hv.src || '', rHeroPoster: hv.poster || '', rHeroPh: !yt && !hv.src,
     };
   }
@@ -697,7 +676,7 @@ class Component extends DCLogic {
     // loaded. With Data Saver on, it waits for a tap.
     const saveData = !!(w.navigator.connection && w.navigator.connection.saveData);
     // The gallery's video (several MB) waits until the visitor scrolls (see frame) or a few seconds after load.
-    const startHero = () => { if (!saveData) this._t.push(w.setTimeout(() => this.setState({ heroVideoOn: true }), 800)); this._t.push(w.setTimeout(() => this.setState({ galleryOn: true }), 6000)); };
+    const startHero = () => { if (!saveData && w.innerWidth >= 700) this._t.push(w.setTimeout(() => this.setState({ heroVideoOn: true }), 800)); this._t.push(w.setTimeout(() => this.setState({ galleryOn: true }), 6000)); };
     if (document.readyState === 'complete') startHero(); else w.addEventListener('load', startHero, { once: true });
     if (reduce) this.setState({ czStep: 3 }); else { let k = 0; this._cz = w.setInterval(() => { if (document.hidden) return; k = (k + 1) % 6; this.setState({ czStep: [0, 1, 2, 3, 3, 3][k] }); }, 1300); }
     if (!reduce) this._tl = w.setInterval(() => { if (document.hidden || Date.now() < (this._tlHold || 0)) return; this.setState(st => ({ tlAfter: !st.tlAfter })); }, 3600);
@@ -754,7 +733,7 @@ class Component extends DCLogic {
     const recNote = total > 1000 ? 'יותר מ1,000 דקות בחודש? HACKER + חבילת קרדיטים.' : 'לפי דקות חומר גלם לחיתוך בחודש. הערכה: 10 דקות עבודה לסרטון עם COEDIT.';
     const hours = Math.max(0, s.videos * (s.manual - 10) / 60);
     const base = SITE_PLANS;
-    const tiers = base.map((t, i) => ({ ...t, rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#pay?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), shown: s.anim ? s.anim[t.name] : (s.yearly ? ils(Math.round(yearAg(t.m) / 12)) : t.m), delay: (0.1 + i * 0.05) + 's', match: false, showSave: s.yearly, save: ils(Math.round(t.m * 100) * 12 - yearAg(t.m)),
+    const tiers = base.map((t, i) => ({ ...t, isNoob: t.name === 'NOOB', rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#pay?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), shown: s.anim ? s.anim[t.name] : (s.yearly ? ils(Math.round(yearAg(t.m) / 12)) : t.m), delay: (0.1 + i * 0.05) + 's', match: false, showSave: s.yearly, save: ils(Math.round(t.m * 100) * 12 - yearAg(t.m)),
       price: s.yearly ? ils(Math.round(yearAg(t.m) / 12)) : t.m, strike: s.yearly ? '₪' + t.m : '',
       billNote: s.yearly ? 'מחויב שנתית · ₪' + ils(yearAg(t.m)) + ' לשנה' : 'מחויב חודשית',
       bg: t.name === REC_PLAN ? '#1f1414' : '#1a1a1a', bd: t.name === REC_PLAN ? '#8a2c28' : '#2a2a2a', sh: t.name === REC_PLAN ? '0 0 60px rgba(217,58,53,.18)' : 'none',
@@ -824,7 +803,7 @@ class Component extends DCLogic {
       h1a: (AUD.h1 && AUD.h1[0]) || 'את העבודה השחורה', h1b: (AUD.h1 && AUD.h1[1]) || 'משאירים לCOEDIT.',
       heroSub: AUD.sub || 'חותכים שתיקות וטייקים שלא יצאו, מוסיפים כתוביות בעברית וזומים עם סאונד, והכל בלי לצאת מתוכנת העריכה.',
       hasCapLine: !!CFG.heroCaptionsLine, capLine: CFG.heroCaptionsLine || '',
-      heroVideoOn: !!s.heroVideoOn, heroCursor: s.heroVideoOn ? 'default' : 'pointer', heroVideoPlay: () => { if (!s.heroVideoOn) this.setState({ heroVideoOn: true }); },
+      heroVideoOn: !!s.heroVideoOn, heroPlayShown: !s.heroVideoOn && W().innerWidth < 700, heroCursor: s.heroVideoOn ? 'default' : 'pointer', heroVideoPlay: () => { if (!s.heroVideoOn) this.setState({ heroVideoOn: true }); },
       heroPosterBg: 'center/cover no-repeat url(' + (AUD.heroVideo && HERO_VIDEO === AUD.heroVideo ? 'https://i.ytimg.com/vi/' + HERO_VIDEO + '/hqdefault.jpg' : '') + ')',
       heroVideoSrc: 'https://www.youtube-nocookie.com/embed/' + HERO_VIDEO + '?enablejsapi=0&autoplay=1&mute=1&loop=1&playlist=' + HERO_VIDEO + '&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&iv_load_policy=3',
       // Social proof: a real user count, and/or the real reviewers' photos. Neither → hidden.

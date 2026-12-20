@@ -102,7 +102,7 @@ T('text-wrap:pretty">{{ heroSub }}</p>',
     + '<sc-if value="{{ rHeroPh }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:14px;' + PLACEHOLDER + '">✏️ סרטון דמו חדש של COEDIT בתוך DaVinci Resolve</div></sc-if>'
     + page.slice(b);
 }
-T(' {{ heroPosterBg }}', '', 'the hero still');
+T(' {{ heroPosterBg }}', ' {{ rHeroPosterBg }}', 'the hero still');
 // The panel screenshot: the COEDIT panel looks the same in DaVinci Resolve as in Premiere Pro, so the
 // main page's image stays; only its description names the app.
 // (The panel screenshot section left the home page on 2026-12-20.)
@@ -130,7 +130,7 @@ class Component extends DCLogic {
       rDraft: R_DRAFT,
       rReqHero: !!reqText && (req.placement || 'hero') === 'hero', rReqText: reqText, rReqColor: req.text ? '#cfcfcf' : '#e8d27a',
       rReqShort: req.short || (R_DRAFT ? '✏️ גרסאות DaVinci Resolve נתמכות' : 'DaVinci Resolve'),
-      rHeroYt: !!yt, rHeroYtSrc: yt ? 'https://www.youtube-nocookie.com/embed/' + yt + '?enablejsapi=0&autoplay=1&mute=1&loop=1&playlist=' + yt + '&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&iv_load_policy=3' : '',
+      rHeroYt: !!yt && !!this.state.heroVideoOn, rHeroPosterBg: yt ? 'center/cover no-repeat url(https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg)' : '', rHeroYtSrc: yt ? 'https://www.youtube-nocookie.com/embed/' + yt + '?enablejsapi=0&autoplay=1&mute=1&loop=1&playlist=' + yt + '&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&iv_load_policy=3' : '',
       rHeroMp4: !yt && !!hv.src, rHeroSrc: hv.src || '', rHeroPoster: hv.poster || '', rHeroPh: !yt && !hv.src,
     };
   }`, 'the Component class');
