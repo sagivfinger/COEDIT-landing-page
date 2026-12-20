@@ -93,14 +93,7 @@ T('text-wrap:pretty">{{ heroSub }}</p>',
   if (!page.slice(h).includes('תואם Premiere Pro, After Effects וDaVinci Resolve</span>'))
     throw new Error('index.html changed: the hero compatibility line');
 }
-T('\n\n    </div>\n    <div data-px="-0.08" onClick="{{ heroVideoPlay }}"',
-  `
-      <!-- Requirements, right under the button (site-config.js resolve.requirements, placement 'hero'). -->
-      <sc-if value="{{ rReqHero }}" hint-placeholder-val="{{ true }}">
-        <div style="align-self:stretch;max-width:560px;background:#1a1a1a;border:1px solid #3a2a2a;border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start"><span aria-hidden="true" style="flex:none;font-size:18px">ⓘ</span><div style="display:flex;flex-direction:column;gap:4px"><b style="font-size:15px;color:#fff">דרישות מערכת</b><span style="font-size:14px;line-height:1.6;color:{{ rReqColor }}">{{ rReqText }}</span><span style="font-size:14px;line-height:1.6;color:#f3c1be">שימו לב ❤️: בגלל שהפלאגין חדש, הוא עלול להקפיץ אזהרה של ווינדוס. זה תקין: לוחצים "מידע נוסף" ואז "הפעל בכל זאת".</span></div></div>
-      </sc-if>
-    </div>
-    <div data-px="-0.08" onClick="{{ heroVideoPlay }}"`, 'the hero layout');
+// (The requirements box under the hero button was removed on 2026-12-20, owner's request.)
 {
   const [a, b] = between(page, '<sc-if value="{{ heroVideoOn }}"', '</iframe></sc-if>', 'the hero video');
   page = page.slice(0, a)
@@ -119,19 +112,7 @@ T('אפשר לייצא אותן כMOGRT או כSRT.', 'הן נכנסות ישר 
 // (The "why" cards left the home page on 2026-12-20.)
 // (The "why" card text names no editor since 2026-12-10, so it stays as is.)
 // (The editable-captions card was removed from the home page on 2026-12-10: keep it minimal.)
-T('עובד בתוך Premiere Pro, After Effects וDaVinci Resolve</span>', 'עובד בDaVinci Resolve, בPremiere Pro ובAfter Effects</span>', 'the plan card line');
-// The trial popup: the requirements line.
-{
-  const m = page.indexOf('id="trial-modal"');
-  if (m < 0) throw new Error('index.html changed: the trial popup');
-  // From the Pr badge to the end of the Ae one (both start with the same span).
-  const a = page.indexOf('<span style="display:inline-flex;align-items:center;gap:7px"><span aria-hidden="true"', m);
-  const tail = 'DaVinci Resolve בWindows</span></span>', b = page.indexOf(tail, a) + tail.length;
-  if (a < 0 || b < tail.length || page.indexOf(tail, b) >= 0 || !page.slice(a, b).includes('Premiere Pro בWindows'))
-    throw new Error('index.html changed: the popup requirements');
-  page = page.slice(0, a) + '<span style="display:inline-flex;align-items:center;gap:7px">' + DV_BADGE + '<span style="color:{{ rReqColor }}">{{ rReqShort }}</span></span>' + page.slice(b);
-  // No install guide here: it was removed from the landing pages on 2026-11-16 (the emails carry it).
-}
+// (The trial popup's requirements row was removed on 2026-12-20, owner's request.)
 
 // ── the page logic: the main page's, with the Resolve parts ──
 let script = main.slice(main.indexOf('<script type="text/x-dc" data-dc-script>'));
