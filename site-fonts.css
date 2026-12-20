@@ -1,0 +1,5 @@
+/* The site's type (owner, 2026-12-20): Assistant SemiBold for text, Ploni Black for the heavy lines.
+   The pages set their weights inline, so the heavy ones (800, 900 and the headings) are picked out here. */
+@font-face { font-family: Ploni; src: url(/assets/fonts/PloniBlack.otf) format('opentype'); font-weight: 800 900; font-style: normal; font-display: swap; }
+body { font-weight: 600; }
+h1, h2, h3, [style*="font-weight:900"], [style*="font-weight:800"], [style*="font-weight: 900"], [style*="font-weight: 800"] { font-family: Ploni, Assistant, sans-serif !important; }

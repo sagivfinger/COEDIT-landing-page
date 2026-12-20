@@ -26,8 +26,8 @@
         t.parentNode.insertBefore(e,t)}();
 </script>
 <style>
-/* Omnisend has no Hebrew fonts, so its popups take the site's Heebo (loaded below). */
-html body [class*="omnisend-form-"], html body [class*="omnisend-form-"] *, html body [class*="omnisend-form-"] input::placeholder { font-family: Heebo, Arial, sans-serif !important; }
+/* Omnisend has no Hebrew fonts, so its popups take the site's Assistant (loaded below). */
+html body [class*="omnisend-form-"], html body [class*="omnisend-form-"] *, html body [class*="omnisend-form-"] input::placeholder { font-family: Assistant, Arial, sans-serif !important; }
 html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 </style>
 <!-- Site settings (text, offer, audiences) and where the visitor came from; both before support.js. -->
@@ -39,17 +39,18 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <!-- Analytics by PostHog (project CoEdit, US Cloud), only after cookie consent. Key and notice: site-analytics.js -->
 <script src="./site-analytics.js"></script>
 <script src="./site-motion.js"></script>
+<link rel="stylesheet" href="/site-fonts.css">
 </head>
 <body>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;background:#121212;color:#ececec;font-family:Heebo,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:#121212;color:#ececec;font-family:Assistant,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#e2504a;text-decoration:none}a:hover{color:#ff6b64}
 *{box-sizing:border-box}
-input,textarea,select{font-family:Heebo,sans-serif}
+input,textarea,select{font-family:Assistant,sans-serif}
 </style>
 </helmet>
 <div dir="rtl" style="min-height:100vh;background:#121212;display:flex;flex-direction:column">
@@ -78,8 +79,8 @@ input,textarea,select{font-family:Heebo,sans-serif}
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px;padding:12px 16px;border-radius:12px;background:#1a1a1a;border:1px solid #2a2a2a">
   <span style="font-size:13px;color:#999">{{ langNote }}</span>
   <div style="display:flex;padding:4px;gap:4px;border-radius:999px;background:#141414;border:1px solid #2e2e2e">
-    <button onClick="{{ setHe }}" style="border:none;cursor:pointer;font-family:Heebo;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;color:{{ heC }};background:{{ heBg }}">עברית</button>
-    <button onClick="{{ setEn }}" style="border:none;cursor:pointer;font-family:Heebo;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;color:{{ enC }};background:{{ enBg }}">English</button>
+    <button onClick="{{ setHe }}" style="border:none;cursor:pointer;font-family:Assistant;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;color:{{ heC }};background:{{ heBg }}">עברית</button>
+    <button onClick="{{ setEn }}" style="border:none;cursor:pointer;font-family:Assistant;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;color:{{ enC }};background:{{ enBg }}">English</button>
   </div>
 </div>
 </sc-if>

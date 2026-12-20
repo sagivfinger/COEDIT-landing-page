@@ -101,7 +101,7 @@
   var STYLE =
     '#coedit-cookies{position:fixed;inset:auto 16px 16px 16px;z-index:2147483000;max-width:560px;margin:0 auto;' +
     'background:#1c1c1c;color:#ececec;border:1px solid #333;border-radius:14px;padding:16px 18px;' +
-    'box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.6 Heebo,Assistant,system-ui,sans-serif;direction:rtl;text-align:right}' +
+    'box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.6 Assistant,Assistant,system-ui,sans-serif;direction:rtl;text-align:right}' +
     '#coedit-cookies p{margin:0 0 12px}' +
     '#coedit-cookies a{color:#bbb;text-decoration:underline}' +
     '#coedit-cookies .cc-row{display:flex;gap:10px;flex-wrap:wrap}' +

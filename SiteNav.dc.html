@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<link rel="stylesheet" href="/site-fonts.css">
 </head>
 <body>
 <x-dc>
-<div data-sitenav="1" dir="rtl" style="position:relative;font-family:Heebo,sans-serif;overflow-x:clip">
+<div data-sitenav="1" dir="rtl" style="position:relative;font-family:Assistant,sans-serif;overflow-x:clip">
 <sc-if value="{{ offerOn }}" hint-placeholder-val="{{ true }}">
 <!-- Only the offer bar stays on screen while scrolling: it is fixed to the top of the window, and an
      invisible copy of it holds its place in the page so nothing below jumps up under it. -->
@@ -81,7 +82,7 @@
   </div>
   <div style="flex:none;border-top:1px solid #262626">
     <div style="max-width:480px;margin:0 auto;padding:12px 20px max(18px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <button onClick="{{ closeDrawer }}" style="height:48px;background:#1d1d1d;border:1px solid #333;border-radius:10px;color:#eee;font-family:Heebo;font-size:15px;font-weight:700;cursor:pointer;transition:border-color .2s" style-hover="border-color:#d93a35">המשך בקנייה</button>
+      <button onClick="{{ closeDrawer }}" style="height:48px;background:#1d1d1d;border:1px solid #333;border-radius:10px;color:#eee;font-family:Assistant;font-size:15px;font-weight:700;cursor:pointer;transition:border-color .2s" style-hover="border-color:#d93a35">המשך בקנייה</button>
       <a href="store.dc.html#cart" onClick="{{ goCheckout }}" style="height:48px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#e2504a,#c42e2a);border-radius:10px;color:#fff;font-size:15px;font-weight:800;box-shadow:0 0 22px rgba(220,60,55,.4);opacity:{{ coO }};pointer-events:{{ coPE }};transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-2px);box-shadow:0 0 32px rgba(220,60,55,.6)">{{ coLabel }}</a>
     </div>
   </div>

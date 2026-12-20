@@ -21,8 +21,8 @@
         t.parentNode.insertBefore(e,t)}();
 </script>
 <style>
-/* Omnisend has no Hebrew fonts, so its popups take the site's Heebo (loaded below). */
-html body [class*="omnisend-form-"], html body [class*="omnisend-form-"] *, html body [class*="omnisend-form-"] input::placeholder { font-family: Heebo, Arial, sans-serif !important; }
+/* Omnisend has no Hebrew fonts, so its popups take the site's Assistant (loaded below). */
+html body [class*="omnisend-form-"], html body [class*="omnisend-form-"] *, html body [class*="omnisend-form-"] input::placeholder { font-family: Assistant, Arial, sans-serif !important; }
 html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 </style>
 <!-- Site settings (text, offer, audiences) and where the visitor came from; both before support.js. -->
@@ -132,17 +132,18 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
   window.addEventListener('hashchange', view);
 })();
 </script>
+<link rel="stylesheet" href="/site-fonts.css">
 </head>
 <body>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;background:#121212;color:#ececec;font-family:Heebo,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:#121212;color:#ececec;font-family:Assistant,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#e2504a;text-decoration:none}a:hover{color:#ff6b64}
 *{box-sizing:border-box}
-input,textarea,select,button{font-family:Heebo,sans-serif}
+input,textarea,select,button{font-family:Assistant,sans-serif}
 </style>
 </helmet>
 <div dir="rtl" style="min-height:100vh;background:#121212;display:flex;flex-direction:column">
@@ -169,7 +170,7 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
         <button onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:14px;text-align:right;cursor:pointer;padding:14px 16px;border-radius:11px;background:{{ p.bg }};border:1px solid {{ p.bd }};color:#fff;transition:border-color .2s,background .2s">
           <span style="width:18px;height:18px;flex:none;border-radius:50%;border:2px solid {{ p.ring }};display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:50%;background:{{ p.dot }}"></span></span>
           <div style="flex:1;display:flex;flex-direction:column;gap:2px">
-            <div style="display:flex;align-items:center;gap:8px"><b dir="ltr" style="font-family:Heebo,sans-serif;font-weight:900;font-size:17px;letter-spacing:.06em">{{ p.name }}</b><sc-if value="{{ p.rec }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:800;background:#d93a35;padding:2px 8px;border-radius:999px">מומלץ</span></sc-if></div>
+            <div style="display:flex;align-items:center;gap:8px"><b dir="ltr" style="font-family:Assistant,sans-serif;font-weight:900;font-size:17px;letter-spacing:.06em">{{ p.name }}</b><sc-if value="{{ p.rec }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:800;background:#d93a35;padding:2px 8px;border-radius:999px">מומלץ</span></sc-if></div>
             <span style="font-size:13px;color:#999">{{ p.cap }} דק' כתוביות וזומים · {{ p.cuts }} דק' חיתוכים</span>
           </div>
           <b style="font-size:18px;white-space:nowrap">₪{{ p.price }}<span style="font-size:12px;font-weight:400;color:#888"> לחודש</span></b>
@@ -195,7 +196,7 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
     </div>
     <div style="height:1px;background:#262626"></div>
     <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;font-weight:700">סה״כ <span style="font-size:12px;font-weight:400;color:#888">כולל מע״מ</span></span><b style="font-size:28px;font-weight:900">₪{{ total }}</b></div>
-    <a href="#pay" onClick="{{ nav.pay }}" aria-disabled="{{ payOff }}" style="display:block;text-align:center;font-family:Heebo;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;border:none;border-radius:10px;font-size:17px;padding:14px;box-shadow:0 0 26px rgba(220,60,55,.35);opacity:{{ payOpacity }};pointer-events:{{ goPayPE }}">להמשך לתשלום</a>
+    <a href="#pay" onClick="{{ nav.pay }}" aria-disabled="{{ payOff }}" style="display:block;text-align:center;font-family:Assistant;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;border:none;border-radius:10px;font-size:17px;padding:14px;box-shadow:0 0 26px rgba(220,60,55,.35);opacity:{{ payOpacity }};pointer-events:{{ goPayPE }}">להמשך לתשלום</a>
   </aside>
 </div>
 <sc-if value="{{ isMinutes }}" hint-placeholder-val="{{ false }}">
@@ -221,7 +222,7 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
       </sc-for>
     </div>
     <span style="font-size:13px;color:#888;line-height:1.6">{{ catNote }}</span>
-    <button type="button" onClick="{{ mClose }}" style="font-family:Heebo;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;border:none;border-radius:10px;font-size:17px;padding:13px;cursor:pointer">{{ mDone }}</button>
+    <button type="button" onClick="{{ mClose }}" style="font-family:Assistant;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;border:none;border-radius:10px;font-size:17px;padding:13px;cursor:pointer">{{ mDone }}</button>
   </div>
 </div>
 </sc-if>
@@ -259,11 +260,11 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
       <sc-if value="{{ cpAsk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ cpOpen }}" style="align-self:flex-start;background:none;border:none;padding:0;margin-top:2px;color:#ddd;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer">יש לכם קופון?</button></sc-if>
       <sc-if value="{{ cpShown }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:9px">
         <label for="pay-coupon" style="font-size:14px;font-weight:700;color:#ddd">קוד קופון</label>
-        <div style="display:flex;gap:8px"><input id="pay-coupon" name="coupon" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" dir="ltr" style="width:100%;font:inherit;font-size:15px;color:#fff;background:#0f0f0f;border:1.5px solid #2e2e2e;border-radius:10px;padding:13px 14px;outline:none;text-transform:uppercase;flex:1;min-width:0" style-focus="border-color:#e2504a"><button type="button" onClick="{{ cpApply }}" disabled="{{ cpBusy }}" style="flex:none;font-family:Heebo;cursor:pointer;background:#1d1d1d;border:1.5px solid #333;color:#fff;font-weight:800;font-size:15px;padding:0 18px;border-radius:9px;opacity:{{ cpOpacity }}">{{ cpLabel }}</button></div>
+        <div style="display:flex;gap:8px"><input id="pay-coupon" name="coupon" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" dir="ltr" style="width:100%;font:inherit;font-size:15px;color:#fff;background:#0f0f0f;border:1.5px solid #2e2e2e;border-radius:10px;padding:13px 14px;outline:none;text-transform:uppercase;flex:1;min-width:0" style-focus="border-color:#e2504a"><button type="button" onClick="{{ cpApply }}" disabled="{{ cpBusy }}" style="flex:none;font-family:Assistant;cursor:pointer;background:#1d1d1d;border:1.5px solid #333;color:#fff;font-weight:800;font-size:15px;padding:0 18px;border-radius:9px;opacity:{{ cpOpacity }}">{{ cpLabel }}</button></div>
       </div></sc-if>
       <sc-if value="{{ cpMsgShown }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:14px;line-height:1.6;color:{{ cpMsgColor }}">{{ cpMsg }}</span></sc-if>
       <label style="display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#aaa;line-height:1.6;cursor:pointer;margin-top:2px"><input id="pay-terms" type="checkbox" style="margin:1px 0 0;flex:none"><span>קראתי ואני מסכים/ה ל<a href="terms/" target="_blank" rel="noopener" style="color:#ddd;text-decoration:underline">תנאי השימוש</a> ול<a href="privacy/" target="_blank" rel="noopener" style="color:#ddd;text-decoration:underline">מדיניות הפרטיות</a></span></label>
-      <button type="submit" disabled="{{ payOff }}" style="font-family:Heebo;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:18px;padding:15px;border:none;border-radius:9px;box-shadow:0 0 26px rgba(220,60,55,.4);margin-top:4px;opacity:{{ payOpacity }};transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 34px rgba(220,60,55,.55)">🔒 {{ payLabel }}</button>
+      <button type="submit" disabled="{{ payOff }}" style="font-family:Assistant;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:18px;padding:15px;border:none;border-radius:9px;box-shadow:0 0 26px rgba(220,60,55,.4);margin-top:4px;opacity:{{ payOpacity }};transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 34px rgba(220,60,55,.55)">🔒 {{ payLabel }}</button>
       <sc-if value="{{ payMsgShown }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:14px;line-height:1.6;color:{{ payMsgColor }}">{{ payMsg }}</span></sc-if>
     </form>
   <span style="font-size:13px;color:#888;text-align:center;line-height:1.7">התשלום מתבצע בדף המאובטח של Invoice4U, ופרטי הכרטיס לא עוברים דרכנו.<br>חשבונית מס קבלה נשלחת אליכם במייל.</span>
@@ -311,7 +312,7 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
   <form onSubmit="{{ submitLogin }}" novalidate style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:clamp(18px,5vw,26px);display:flex;flex-direction:column;gap:12px">
     <label for="acct-key" style="font-size:15px;font-weight:700;color:#ddd">מפתח רישיון</label>
     <input id="acct-key" name="license_key" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="COEDIT-XXXXX-XXXXX-XXXXX-XXXXX" style="width:100%;font:inherit;font-size:16px;letter-spacing:.03em;color:#fff;background:#0f0f0f;border:1.5px solid #333;border-radius:9px;padding:13px 14px;outline:none" style-focus="border-color:#e2504a">
-    <button type="submit" disabled="{{ loginSending }}" style="font-family:Heebo;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:17px;padding:14px 24px;border:none;border-radius:9px;box-shadow:0 0 24px rgba(220,60,55,.35)">{{ loginLabel }}</button>
+    <button type="submit" disabled="{{ loginSending }}" style="font-family:Assistant;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:17px;padding:14px 24px;border:none;border-radius:9px;box-shadow:0 0 24px rgba(220,60,55,.35)">{{ loginLabel }}</button>
     <sc-if value="{{ loginMsgShown }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:15px;line-height:1.6;color:{{ loginMsgColor }}">{{ loginMsg }}</span></sc-if>
   </form>
   <div style="background:#161616;border:1px solid #262626;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
@@ -331,7 +332,7 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
       <h1 style="margin:0;font-size:clamp(30px,4.5vw,44px);font-weight:900;line-height:1.1">החשבון שלי</h1>
       <sc-if value="{{ acctReady }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:#999;display:flex;flex-wrap:wrap;gap:4px 12px"><sc-if value="{{ hasEmail }}" hint-placeholder-val="{{ true }}"><span dir="ltr" style="overflow-wrap:anywhere">{{ acctEmail }}</span></sc-if><span dir="ltr" style="font-family:ui-monospace,Consolas,monospace;color:#777">{{ keyMask }}</span></span></sc-if>
     </div>
-    <button type="button" onClick="{{ logout }}" style="font-family:Heebo;cursor:pointer;background:#1d1d1d;border:1px solid #333;color:#ddd;font-weight:700;font-size:15px;padding:10px 18px;border-radius:9px" style-hover="border-color:#d93a35">התנתקות</button>
+    <button type="button" onClick="{{ logout }}" style="font-family:Assistant;cursor:pointer;background:#1d1d1d;border:1px solid #333;color:#ddd;font-weight:700;font-size:15px;padding:10px 18px;border-radius:9px" style-hover="border-color:#d93a35">התנתקות</button>
   </div>
 
   <sc-if value="{{ acctLoading }}" hint-placeholder-val="{{ false }}">
@@ -340,7 +341,7 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
   <sc-if value="{{ acctError }}" hint-placeholder-val="{{ false }}">
     <div role="alert" style="background:#1a1a1a;border:1px solid #5a2220;border-radius:14px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
       <span style="font-size:16px;color:#ddd">לא הצלחנו לטעון את החשבון כרגע.</span>
-      <button type="button" onClick="{{ retry }}" style="font-family:Heebo;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:15px;padding:11px 22px;border:none;border-radius:9px">לנסות שוב</button>
+      <button type="button" onClick="{{ retry }}" style="font-family:Assistant;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:15px;padding:11px 22px;border:none;border-radius:9px">לנסות שוב</button>
     </div>
   </sc-if>
 
@@ -362,19 +363,19 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
         <a href="/#pricing" style="background:{{ upBg }};border:1px solid {{ upBd }};color:#fff;font-weight:{{ upW }};font-size:15px;padding:11px 20px;border-radius:9px">{{ upLabel }}</a>
       </div>
       <!-- Cancelling (COEDIT Cloud POST /account/cancel, /account/cancel/undo). -->
-      <sc-if value="{{ cxShowButton }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ cxAsk }}" style="align-self:flex-start;font-family:Heebo;cursor:pointer;background:transparent;border:1px solid #3a3a3a;color:#cfcfcf;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px">ביטול המנוי</button></sc-if>
+      <sc-if value="{{ cxShowButton }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ cxAsk }}" style="align-self:flex-start;font-family:Assistant;cursor:pointer;background:transparent;border:1px solid #3a3a3a;color:#cfcfcf;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px">ביטול המנוי</button></sc-if>
       <sc-if value="{{ cxAsking }}" hint-placeholder-val="{{ false }}">
         <div role="group" aria-label="ביטול המנוי" style="background:#141010;border:1px solid #4a2826;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
           <b style="font-size:15px;color:#fff">לבטל את המנוי?</b>
           <span style="font-size:14px;line-height:1.7;color:#cfcfcf">{{ cxWhat }}</span>
           <input id="cx-reason" type="text" maxlength="500" placeholder="למה אתם מבטלים? (לא חובה)" style="font:inherit;font-size:14px;color:#fff;background:#0f0f0f;border:1px solid #333;border-radius:8px;padding:9px 11px;outline:none">
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{ cxConfirm }}" disabled="{{ cxBusy }}" style="font-family:Heebo;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);border:none;color:#fff;font-weight:800;font-size:14px;padding:10px 18px;border-radius:9px">{{ cxConfirmLabel }}</button><button type="button" onClick="{{ cxNo }}" style="font-family:Heebo;cursor:pointer;background:transparent;border:1px solid #3a3a3a;color:#cfcfcf;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px">לא, להשאיר את המנוי</button></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{ cxConfirm }}" disabled="{{ cxBusy }}" style="font-family:Assistant;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);border:none;color:#fff;font-weight:800;font-size:14px;padding:10px 18px;border-radius:9px">{{ cxConfirmLabel }}</button><button type="button" onClick="{{ cxNo }}" style="font-family:Assistant;cursor:pointer;background:transparent;border:1px solid #3a3a3a;color:#cfcfcf;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px">לא, להשאיר את המנוי</button></div>
         </div>
       </sc-if>
       <sc-if value="{{ cxDone }}" hint-placeholder-val="{{ false }}">
         <div role="status" style="background:#141010;border:1px solid #4a2826;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
           <span style="font-size:14px;line-height:1.7;color:#e8c46a">{{ cxDoneText }}</span>
-          <button type="button" onClick="{{ cxUndo }}" disabled="{{ cxBusy }}" style="align-self:flex-start;font-family:Heebo;cursor:pointer;background:transparent;border:1px solid #3a3a3a;color:#cfcfcf;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px">ביטלתי בטעות, להשאיר את המנוי</button>
+          <button type="button" onClick="{{ cxUndo }}" disabled="{{ cxBusy }}" style="align-self:flex-start;font-family:Assistant;cursor:pointer;background:transparent;border:1px solid #3a3a3a;color:#cfcfcf;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px">ביטלתי בטעות, להשאיר את המנוי</button>
         </div>
       </sc-if>
       <sc-if value="{{ acctMsgShown }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:13px;line-height:1.6;color:{{ acctMsgColor }}">{{ acctMsg }}</span></sc-if>
@@ -409,11 +410,11 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
           <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:700;color:#eee">{{ o.item }}</span><span style="font-size:12px;color:#888">{{ o.date }}</span></div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none"><b style="font-size:15px">{{ o.amount }}</b><span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;color:{{ o.c }};border:1px solid {{ o.c }}">{{ o.status }}</span></div>
         </div>
-        <sc-if value="{{ o.canRefund }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.askRefund }}" style="align-self:flex-start;font-family:Heebo;cursor:pointer;background:none;border:none;padding:0;color:#e2504a;font-weight:700;font-size:13px">בקשת החזר ←</button></sc-if>
+        <sc-if value="{{ o.canRefund }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.askRefund }}" style="align-self:flex-start;font-family:Assistant;cursor:pointer;background:none;border:none;padding:0;color:#e2504a;font-weight:700;font-size:13px">בקשת החזר ←</button></sc-if>
         <sc-if value="{{ o.asking }}" hint-placeholder-val="{{ false }}">
           <div role="group" aria-label="בקשת החזר" style="background:#141010;border:1px solid #4a2826;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
             <span style="font-size:14px;line-height:1.7;color:#cfcfcf">{{ o.refundWhat }}</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{ o.confirmRefund }}" disabled="{{ o.busy }}" style="font-family:Heebo;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);border:none;color:#fff;font-weight:800;font-size:14px;padding:10px 18px;border-radius:9px">{{ o.confirmLabel }}</button><button type="button" onClick="{{ o.noRefund }}" style="font-family:Heebo;cursor:pointer;background:transparent;border:1px solid #3a3a3a;color:#cfcfcf;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px">ביטול</button></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{ o.confirmRefund }}" disabled="{{ o.busy }}" style="font-family:Assistant;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);border:none;color:#fff;font-weight:800;font-size:14px;padding:10px 18px;border-radius:9px">{{ o.confirmLabel }}</button><button type="button" onClick="{{ o.noRefund }}" style="font-family:Assistant;cursor:pointer;background:transparent;border:1px solid #3a3a3a;color:#cfcfcf;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px">ביטול</button></div>
           </div>
         </sc-if>
         <sc-if value="{{ o.requested }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font-size:12px;font-weight:700;color:#e8c46a">בקשת ההחזר התקבלה. ההחזר יגיע לאמצעי התשלום שבו שילמתם.</span></sc-if>
@@ -431,7 +432,7 @@ input,textarea,select,button{font-family:Heebo,sans-serif}
 <sc-if value="{{ is404 }}" hint-placeholder-val="{{ false }}">
 <div style="position:relative;min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center">
   <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(217,58,53,.18),transparent 70%);pointer-events:none"></div>
-  <span dir="ltr" style="position:relative;font-family:Heebo,sans-serif;font-weight:900;font-size:clamp(120px,22vw,240px);line-height:.9;color:transparent;-webkit-text-stroke:2px #d93a35;text-shadow:0 0 40px rgba(217,58,53,.35)">404</span>
+  <span dir="ltr" style="position:relative;font-family:Assistant,sans-serif;font-weight:900;font-size:clamp(120px,22vw,240px);line-height:.9;color:transparent;-webkit-text-stroke:2px #d93a35;text-shadow:0 0 40px rgba(217,58,53,.35)">404</span>
   <div style="position:relative;display:flex;gap:2px;width:min(420px,80vw);height:28px">
     <div style="flex:5;border-radius:3px;background:#3d6fa8;border:1px solid #5b8fc9"></div>
     <div style="flex:3;border-radius:3px;background:repeating-linear-gradient(135deg,#2a2a2a 0 4px,#1c1c1c 4px 8px);border:1px dashed #d93a35"></div>
