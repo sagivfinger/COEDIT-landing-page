@@ -175,6 +175,7 @@ ${keep('מה זה COFRAMES?')}
     ].filter(([, a]) => a);
 ` + script.slice(fb);
 }
+S("'אני עורך בPremiere Pro. כשהיה", "'אני עורך בDaVinci Resolve. כשהיה", "the editor's testimonial");
 S("const source = [this._trialSource || 'hero',", "const source = ['resolve-' + (this._trialSource || 'hero'),", 'the signup source');
 S("marketing: !!(document.getElementById('trial-offers') || {}).checked })", "marketing: !!(document.getElementById('trial-offers') || {}).checked, page: 'resolve' })", 'the signup body');
 script = script.split("'wZPgfeMTX3k'").join("''").split("'assets/hero-poster.jpg'").join("''");
