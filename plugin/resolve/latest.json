@@ -1,12 +1,12 @@
 {
   "product": "coedit-resolve",
-  "version": "0.1.4",
-  "notes": "התצוגה החיה נפתחת על הכתובית שמתחת לסמן, והרשימה מסמנת אותה בזמן העריכה · העברת מילה אחת בין כתוביות סמוכות (מילה ↑ / מילה ↓)",
+  "version": "0.1.5",
+  "notes": "חדש: COFRAMES בלשונית משלו בחלון COEDIT, החלקת קיפריימים בלחיצה · תיקון: DaVinci Resolve כבר לא נסגר כש-COEDIT קורא ציר זמן בזמן שהוא נפתח",
   "installer": {
     "windows": {
-      "url": "https://getcoedit.com/download/COEDIT_Resolve_Setup_0.1.4.exe",
-      "sha256": "4becceb94798b72e580a0248bb8605b157eaefec7c98f5d6e5518e6a30eb8133",
-      "bytes": 28291072
+      "url": "https://getcoedit.com/download/COEDIT_Resolve_Setup_0.1.5.exe",
+      "sha256": "0eea73947de749a2b087f97705ec52c0375bfa61625ef31fea1b039ac2bfa81d",
+      "bytes": 28599808
     }
   }
 }
