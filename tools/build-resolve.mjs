@@ -112,11 +112,11 @@ T('\n\n    </div>\n    <div data-px="-0.08" onClick="{{ heroVideoPlay }}"',
 T(' {{ heroPosterBg }}', '', 'the hero still');
 // The panel screenshot: the COEDIT panel looks the same in DaVinci Resolve as in Premiere Pro, so the
 // main page's image stays; only its description names the app.
-T('alt="פלאגין COEDIT בתוך Premiere Pro"', 'alt="פאנל COEDIT"', 'the panel screenshot');
+// (The panel screenshot section left the home page on 2026-12-20.)
 // Premiere's words for things, in Resolve's.
 T('אורך הרצף: ', 'אורך הטיימליין: ', 'the timeline demo label');
 T('אפשר לייצא אותן כMOGRT או כSRT.', 'הן נכנסות ישר לטיימליין של דווינצ\'י, ואפשר גם לייצא כSRT.', 'the captions feature line');
-T('עובד בתוך תוכנת העריכה', 'עובד בתוך DaVinci Resolve', 'the "why" card title');
+// (The "why" cards left the home page on 2026-12-20.)
 // (The "why" card text names no editor since 2026-12-10, so it stays as is.)
 // (The editable-captions card was removed from the home page on 2026-12-10: keep it minimal.)
 T('עובד בתוך Premiere Pro, After Effects וDaVinci Resolve</span>', 'עובד בDaVinci Resolve, בPremiere Pro ובAfter Effects</span>', 'the plan card line');
