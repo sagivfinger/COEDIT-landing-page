@@ -524,6 +524,7 @@ const CP_MSG = {
   rate_limited: ['יותר מדי ניסיונות. נסו שוב בעוד שעה.', '#ff8a84'],
   soon: ['קופונים ייפתחו בקרוב.', '#e8c46a'],
   error: ['לא הצלחנו לבדוק את הקופון. נסו שוב בעוד רגע.', '#ff8a84'],
+  reprice: ['עדכנו את הסכום לפי כתובת המייל. בדקו אותו ולחצו שוב לתשלום.', '#e8c46a'],
 };
 const CP_ERR = ['invalid_coupon', 'coupon_expired', 'coupon_used_up', 'coupon_not_applicable'];
 // The Cloud's pack codes (billing/plans.py CREDIT_PACKS): "<size>:cz" → cz<size>, "<size>:cuts" → ed<size>.
@@ -627,6 +628,9 @@ class Component extends DCLogic {
     const phone = val('pay-phone'), digits = phone.replace(/\D/g, '').replace(/^972/, '0');
     if (s.plan && !/^0\d{8,9}$/.test(digits)) return this.setState({ pay: 'phone' });
     if (!terms) return this.setState({ pay: 'terms' });
+    // The Cloud prices a cart for its buyer (a partner's link discounts a new customer's plan), so a
+    // coupon priced before this email was typed is priced again before the card page is opened.
+    if (s.coupon && this._cpEmail !== email.toLowerCase()) return this.applyCoupon('email');
     this.setState({ pay: 'sending' });
     track('checkout_start', { plan: s.plan || 'none', yearly: s.yearly ? 'yes' : 'no', packs: String((s.packs || []).length) });
     Promise.resolve(w.COEDIT_REF_READY).catch(() => null).then(() => {
@@ -658,7 +662,14 @@ class Component extends DCLogic {
       code, email: email || null, plan: s.plan ? String(s.plan).toLowerCase() : null, yearly: !!s.yearly,
       packs: (s.packs || []).map(cloudPack).filter(Boolean), ref_token: (w.COEDIT_REF || {}).token || null }) })
       .then(r => r.json().catch(() => ({})).then(j => {
-        if (r.ok && j.code) { track('coupon', { result: 'ok' }); return this.setState({ cpBusy: false, coupon: { code: j.code, off: j.discount_agorot, key }, cp: again ? null : 'ok', cpOpen: false }); }
+        if (r.ok && j.code) {
+          track('coupon', { result: 'ok' });
+          const same = !!s.coupon && s.coupon.total === j.total_agorot;
+          this._cpEmail = email.toLowerCase();
+          this.setState({ cpBusy: false, coupon: { code: j.code, off: j.discount_agorot, list: j.list_agorot, total: j.total_agorot, key }, cp: again === 'email' && !same ? 'reprice' : again ? null : 'ok', cpOpen: false });
+          if (again === 'email' && same) W().setTimeout(() => this.submitPay(), 0);   // nothing changed: go on to the card page
+          return;
+        }
         const err = (j.detail || {}).error;
         const cp = r.status === 404 ? 'soon' : CP_ERR.includes(err) ? err : err === 'rate_limited' ? 'rate_limited' : err === 'invalid_cart' ? 'cart' : 'error';
         track('coupon', { result: cp });
@@ -810,9 +821,14 @@ class Component extends DCLogic {
     const cp = s.coupon, cpLive = !!cp && cp.key === this.cartKey(s);
     if (cp && !cpLive && this._cpKey !== this.cartKey(s)) { this._cpKey = this.cartKey(s); W().setTimeout(() => this.applyCoupon(true), 0); }
     const discount = cpLive ? cp.off : 0;
+    // The Cloud's own sums for this cart. Its list is lower than the page's when a partner's link
+    // took its discount off the plan first: show that line, and the total the card page will ask for.
+    const pageList = planDue + packsTotal * 100;
+    const partnerOff = cpLive && cp.list != null ? Math.max(0, pageList - cp.list) : 0;
+    if (partnerOff) lines.push({ label: 'הנחת שותף', sub: 'על התשלום הראשון', amount: '−₪' + ils(partnerOff), c: '#5fd068', removable: false, remove: null });
     if (cp) lines.push({ label: 'קופון ' + cp.code, sub: cpLive ? 'הנחה' : 'מחשבים מחדש…', amount: cpLive ? '−₪' + ils(discount) : '…', c: '#5fd068', removable: true, remove: () => this.setState({ coupon: null, cp: null }) });
     lines.forEach(l => { l.subShown = !!l.sub && l.sub !== l.amount; });
-    const due = Math.max(0, planDue + packsTotal * 100 - discount);
+    const due = cpLive && cp.total != null ? cp.total : Math.max(0, pageList - discount);
     const on = '#fff', off = '#888', onBg = 'linear-gradient(180deg,#e2504a,#c42e2a)';
     return {
       nav: { cart: e => this.go('cart', e), pay: e => this.go('pay', e) },
