@@ -341,19 +341,19 @@ input[type=range]{accent-color:#d93a35;width:100%}
   <div dir="ltr" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px">
       <div dir="ltr" style="display:flex;width:max-content;padding:7px 0;will-change:transform;animation:mqL 60s linear infinite" style-hover="animation-play-state:paused">
         <sc-for list="{{ mqRow1 }}" as="r" hint-placeholder-count="8">
-            <div dir="rtl" style="flex:none;width:360px;margin-right:16px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;cursor:pointer;transition:border-color .2s" style-hover="border-color:#8a2c28">
-              <div style="display:flex;align-items:center;gap:14px"><span style="width:64px;height:64px;flex:none;border-radius:50%;background:{{ r.av }};border:2px solid #3a2222"></span><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:17px;color:#fff">{{ r.name }}</b><span style="font-size:13px;font-weight:700;color:#e2504a">{{ r.role }}</span><span dir="ltr" style="font-size:14px;color:#999;text-align:right">{{ r.user }}</span></div></div>
-              <p style="margin:0;font-size:15px;line-height:1.6;color:#ddd">{{ r.body }}</p>
-            </div>
+            <figure dir="rtl" style="flex:none;width:300px;margin:0 16px 0 0;background:linear-gradient(180deg,#1c1c1c,#161616);border:1px solid #2a2a2a;border-radius:16px;padding:18px 20px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:border-color .2s,transform .2s" style-hover="border-color:#8a2c28;transform:translateY(-2px)">
+              <blockquote style="margin:0;display:flex;gap:8px;font-size:17px;line-height:1.45;font-weight:700;color:#fff;text-wrap:pretty"><span aria-hidden="true" style="flex:none;font-size:34px;line-height:.9;font-weight:900;color:#e2504a">”</span><span>{{ r.body }}</span></blockquote>
+              <figcaption style="display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid #262626"><span style="width:38px;height:38px;flex:none;border-radius:50%;background:{{ r.av }};border:1.5px solid #3a2222"></span><span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:15px;line-height:1.25;color:#fff;white-space:nowrap">{{ r.name }}</b><span style="display:flex;gap:7px;align-items:baseline;font-size:13px;line-height:1.3;color:#999;white-space:nowrap"><span style="color:#e2504a;font-weight:700">{{ r.role }}</span><span dir="ltr" style="font-size:12px;color:#777">{{ r.user }}</span></span></span></figcaption>
+            </figure>
         </sc-for>
       </div>
       <sc-if value="{{ mqHas2 }}" hint-placeholder-val="{{ false }}">
       <div dir="ltr" style="display:flex;width:max-content;padding:7px 0;will-change:transform;animation:mqR 70s linear infinite" style-hover="animation-play-state:paused">
         <sc-for list="{{ mqRow2 }}" as="r" hint-placeholder-count="8">
-            <div dir="rtl" style="flex:none;width:360px;margin-right:16px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;cursor:pointer;transition:border-color .2s" style-hover="border-color:#8a2c28">
-              <div style="display:flex;align-items:center;gap:14px"><span style="width:64px;height:64px;flex:none;border-radius:50%;background:{{ r.av }};border:2px solid #3a2222"></span><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:17px;color:#fff">{{ r.name }}</b><span style="font-size:13px;font-weight:700;color:#e2504a">{{ r.role }}</span><span dir="ltr" style="font-size:14px;color:#999;text-align:right">{{ r.user }}</span></div></div>
-              <p style="margin:0;font-size:15px;line-height:1.6;color:#ddd">{{ r.body }}</p>
-            </div>
+            <figure dir="rtl" style="flex:none;width:300px;margin:0 16px 0 0;background:linear-gradient(180deg,#1c1c1c,#161616);border:1px solid #2a2a2a;border-radius:16px;padding:18px 20px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:border-color .2s,transform .2s" style-hover="border-color:#8a2c28;transform:translateY(-2px)">
+              <blockquote style="margin:0;display:flex;gap:8px;font-size:17px;line-height:1.45;font-weight:700;color:#fff;text-wrap:pretty"><span aria-hidden="true" style="flex:none;font-size:34px;line-height:.9;font-weight:900;color:#e2504a">”</span><span>{{ r.body }}</span></blockquote>
+              <figcaption style="display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid #262626"><span style="width:38px;height:38px;flex:none;border-radius:50%;background:{{ r.av }};border:1.5px solid #3a2222"></span><span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:15px;line-height:1.25;color:#fff;white-space:nowrap">{{ r.name }}</b><span style="display:flex;gap:7px;align-items:baseline;font-size:13px;line-height:1.3;color:#999;white-space:nowrap"><span style="color:#e2504a;font-weight:700">{{ r.role }}</span><span dir="ltr" style="font-size:12px;color:#777">{{ r.user }}</span></span></span></figcaption>
+            </figure>
         </sc-for>
       </div>
       </sc-if>
@@ -864,9 +864,11 @@ class Component extends DCLogic {
     const heroFaces = mq.filter((r, i) => TESTIMONIAL_PHOTOS[i]).map(r => ({ av: r.av, name: r.name }));
     const rep = (a, n) => Array.from({ length: n }, () => a).flat();
     // The row slides by half its width, so it must hold an even number of copies, each wider than the screen.
-    const mqRow1 = rep(mq, Math.max(4, 2 * Math.ceil(12 / Math.max(1, mq.length))));
+    const MQ_SHORT = { 'שקד רחימי': 'הכתוביות המעוצבות נכנסות ישר לטיימליין והזומים מגיעים כבר עם סאונד.', 'שקד דיקשטיין': 'COEDIT הוריד ממני את כל העבודה השחורה, אז נשאר לי זמן לקחת עוד לקוחות.', 'נטי טוליינסונג': 'סרטון אחד כבר מחזיר לי את המסלול.', 'תמר יחזקל אורון': 'Smart Cuts חוסך לי המון זמן.', 'נטע דבח': 'עם COEDIT זה נהיה מהיר יותר ואפילו כיף.', 'Solair Motion': 'אפקטי הטקסט של COEDIT חוסכים לי המון זמן.' };
+    const mqAll = mq.concat(TESTIMONIAL_MARQUEE_2.map(([name, user, body, g, role], i) => ({ name, user, role: role || '', body, av: TESTIMONIAL_PHOTOS_2[i] ? 'center/cover no-repeat url(assets/reviews/' + TESTIMONIAL_PHOTOS_2[i] + '-avatar.webp)' : 'repeating-linear-gradient(135deg,#2a1716 0 5px,#341c1b 5px 10px)' }))).map(r => Object.assign({}, r, { body: MQ_SHORT[r.name] || r.body }));
+    const mqRow1 = rep(mqAll, Math.max(4, 2 * Math.ceil(12 / Math.max(1, mq.length))));
     const mq2 = TESTIMONIAL_MARQUEE_2.map(([name, user, body, g, role], i) => ({ name, user, role: role || '', body: (body && body.trim()) || (g === 'f' ? 'ממליצה על COEDIT.' : 'ממליץ על COEDIT.'), av: TESTIMONIAL_PHOTOS_2[i] ? 'center/cover no-repeat url(assets/reviews/' + TESTIMONIAL_PHOTOS_2[i] + '-avatar.webp)' : 'repeating-linear-gradient(135deg,#2a1716 0 5px,#341c1b 5px 10px)' }));
-    const mq2Ready = mq2;
+    const mq2Ready = [];
     const mqRow2 = mq2Ready.length ? rep(mq2Ready, Math.max(4, 2 * Math.ceil(12 / mq2Ready.length))) : [];
     const slides = tdata.map((vid, i) => { let off = i - cur; if (off > N / 2) off -= N; if (off < -N / 2) off += N; const ab = Math.abs(off), sg = Math.sign(off); const active = off === 0;
       // React leaves the muted attribute off, and browsers only autoplay muted video: mute and start it here.
