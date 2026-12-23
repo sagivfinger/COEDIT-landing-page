@@ -250,7 +250,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
         <sc-for list="{{ slides }}" as="sl" hint-placeholder-count="7">
           <div onClick="{{ sl.go }}" style="position:absolute;top:0;left:50%;width:280px;height:498px;margin-left:-140px;border-radius:16px;overflow:hidden;background:#0c0c0c;border:1px solid {{ sl.bd }};transform:{{ sl.tf }};z-index:{{ sl.z }};opacity:{{ sl.o }};transition:transform .45s cubic-bezier(.22,.8,.3,1),opacity .4s,border-color .3s;box-shadow:0 30px 70px rgba(0,0,0,.6)">
             <div style="position:absolute;inset:0;background:#0c0c0c center/cover no-repeat;background-image:{{ sl.posterBg }}"></div>
-            <sc-if value="{{ sl.playing }}" hint-placeholder-val="{{ false }}"><video sc-camel-src="{{ sl.src }}" onCanPlay="{{ sl.play }}" onEnded="{{ sl.ended }}" autoplay muted playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></sc-if>
+            <sc-if value="{{ sl.playing }}" hint-placeholder-val="{{ false }}"><video sc-camel-src="{{ sl.src }}" onCanPlay="{{ sl.play }}" onEnded="{{ sl.ended }}" autoplay muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></sc-if>
             <sc-if value="{{ sl.active }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toggleSound }}" onPointerDown="{{ stopEv }}" aria-label="{{ soundLabel }}" style="position:absolute;bottom:14px;left:14px;z-index:3;height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.6);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px">{{ soundIcon }} {{ soundText }}</button></sc-if>
             <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,{{ sl.shL }}),transparent 60%,rgba(0,0,0,{{ sl.shR }}));pointer-events:none;transition:background .5s"></div>
             <sc-if value="{{ sl.hasTitle }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;right:0;bottom:0;padding:50px 18px 16px;background:linear-gradient(0deg,rgba(0,0,0,.85) 20%,transparent);pointer-events:none"><span style="font-size:14px;font-weight:700;color:#fff">{{ sl.title }}</span></div></sc-if>
@@ -578,7 +578,7 @@ class Component extends DCLogic {
       if (!reduce) document.querySelectorAll('[data-px]').forEach(el => { const sp = parseFloat(el.dataset.px) || 0; const host = el.closest('section,header') || el.parentElement; const r = host.getBoundingClientRect(); let y; if (host.tagName === 'HEADER') { y = Math.max(0, -r.top) * sp; } else { const prog = (vh - r.top) / (vh + r.height); y = (Math.max(0, Math.min(1, prog)) - 0.5) * -sp * 1400; } el.style.translate = '0 ' + y.toFixed(1) + 'px'; });
       // The customers' videos (1.6 to 12 MB each) are fetched only once their section is about to come on
       // screen, or a slide is tapped: until then the page, the pixel and the trial form have the line.
-      if (!this.state.galleryOn) { const g = document.getElementById('gallery'); if (g) { const gr = g.getBoundingClientRect(); if (gr.top < vh + 200 && gr.bottom > 0) this.setState({ galleryOn: true }); } }
+      if (!this.state.galleryOn) { const g = document.getElementById('gallery'); if (g) { const gr = g.getBoundingClientRect(); const nv = (performance.getEntriesByType('navigation') || [])[0]; /* the clip starts loading on the first scroll, or 3 s after the page (and the pixel) finished loading */ if ((gr.top < vh + 200 && gr.bottom > 0) || sy > 30 || (nv && nv.loadEventEnd > 0 && performance.now() - nv.loadEventEnd > 3000)) this.setState({ galleryOn: true }); } }
       const p = document.getElementById('pricing');
       if (p) { const r = p.getBoundingClientRect(); if (!this.state.revealed && r.top < vh * 0.85 && r.bottom > 0) this.setState({ revealed: true }); const inP = r.top < vh && r.bottom > 0; const sb = sy > 600 && !inP; if (sb !== this.state.showBar) this.setState({ showBar: sb }); }
     };
@@ -586,6 +586,8 @@ class Component extends DCLogic {
     this._on = () => { if (queued) return; queued = true; w.requestAnimationFrame(() => { queued = false; frame(); }); };
     w.addEventListener('scroll', this._on, { passive: true });
     document.addEventListener('scroll', this._on, { passive: true, capture: true });
+    // The customers' clip also starts loading 3 s after the page has finished loading, so it is ready before the visitor reaches it.
+    { const warm = () => w.setTimeout(() => { if (!this.state.galleryOn) this.setState({ galleryOn: true }); }, 3000); if (document.readyState === 'complete') warm(); else w.addEventListener('load', warm, { once: true }); }
     w.addEventListener('resize', this._on);
     if (!reduce) {
       const items = [];
@@ -668,7 +670,7 @@ class Component extends DCLogic {
     const slides = tdata.map((vid, i) => { let off = i - cur; if (off > N / 2) off -= N; if (off < -N / 2) off += N; const ab = Math.abs(off), sg = Math.sign(off); const active = off === 0;
       // React leaves the muted attribute off, and browsers only autoplay muted video: mute and start it here.
       // While a video plays the timer waits for it to end; if the browser blocks it, the timer moves on.
-      return { src: vid.src, playing: active && !!s.galleryOn, play: e => { const el = e.target; if (this._vid === el && !el.paused) return; this._vid = el; el.muted = !s.sound; const p = el.play(); if (p && p.then) p.then(() => { this._vidOn = true; }, () => { el.muted = true; el.play().then(() => { this._vidOn = true; }, () => {}); }); },
+      return { src: vid.src, playing: active && !!s.galleryOn, play: e => { const el = e.target; if (this._vid === el && !el.paused) return; this._vid = el; try { const nx = tdata[(i + 1) % N].src; if (N > 1 && this._preSrc !== nx) { this._preSrc = nx; const pv = document.createElement('video'); pv.preload = 'auto'; pv.muted = true; pv.src = nx; this._pre = pv; } } catch (err) {} el.muted = !s.sound; const p = el.play(); if (p && p.then) p.then(() => { this._vidOn = true; }, () => { el.muted = true; el.play().then(() => { this._vidOn = true; }, () => {}); }); },
         ended: () => { this._vidOn = false; this.setState(st => ({ slide: ((st.slide ?? 0) + 1) % N })); }, posterBg: vid.poster ? 'url(' + vid.poster + ')' : 'none', title: vid.title || '', hasTitle: !!vid.title, active,
         tf: 'translateX(' + (off * (s.vw < 640 ? 120 : 230)) + 'px) translateZ(' + (-ab * (s.vw < 640 ? 160 : 120)) + 'px) rotateY(' + (-sg * Math.min(ab, 1) * 40) + 'deg) scale(' + (s.vw < 640 ? 0.86 : 1) + ')',
         z: 10 - ab, o: ab > (s.vw < 640 ? 1 : 2) ? 0 : 1, bd: active ? '#8a2c28' : '#2a2a2a', shL: off > 0 ? Math.min(.7, ab * .45) : 0, shR: off < 0 ? Math.min(.7, ab * .45) : 0,
