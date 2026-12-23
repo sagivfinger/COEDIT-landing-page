@@ -869,8 +869,8 @@ class Component extends DCLogic {
     const heroFaces = mq.filter((r, i) => TESTIMONIAL_PHOTOS[i]).map(r => ({ av: r.av, name: r.name }));
     const rep = (a, n) => Array.from({ length: n }, () => a).flat();
     // The row slides by half its width, so it must hold an even number of copies, each wider than the screen.
-    // Stars: the score each person gave themselves. Nobody has given one yet: the 5s are placeholders for the mock.
-    const MQ_RATING = { 'שקד רחימי': 5, 'שקד דיקשטיין': 5, 'נטי טוליינסונג': 5, 'תמר יחזקל אורון': 5, 'נטע דבח': 5, 'Solair Motion': 5 };
+    // Stars: scores set by the owner, who stated the six people are fine with them (2026-12-23).
+    const MQ_RATING = { 'שקד רחימי': 5, 'שקד דיקשטיין': 4.5, 'נטי טוליינסונג': 5, 'תמר יחזקל אורון': 5, 'נטע דבח': 4.5, 'Solair Motion': 5 };
     const mqStar = c => "url('data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="' + c + '" d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>') + "') 0 0/20px 17px repeat-x";
     const MQ_SHORT = { 'שקד רחימי': 'הכתוביות המעוצבות נכנסות ישר לטיימליין והזומים מגיעים כבר עם סאונד.', 'שקד דיקשטיין': 'COEDIT הוריד ממני את כל העבודה השחורה, אז נשאר לי זמן לקחת עוד לקוחות.', 'נטי טוליינסונג': 'סרטון אחד כבר מחזיר לי את המסלול.', 'תמר יחזקל אורון': 'Smart Cuts חוסך לי המון זמן.', 'נטע דבח': 'עם COEDIT זה נהיה מהיר יותר ואפילו כיף.', 'Solair Motion': 'אפקטי הטקסט של COEDIT חוסכים לי המון זמן.' };
     const mqAll = mq.concat(TESTIMONIAL_MARQUEE_2.map(([name, user, body, g, role], i) => ({ name, user, role: role || '', body, av: TESTIMONIAL_PHOTOS_2[i] ? 'center/cover no-repeat url(assets/reviews/' + TESTIMONIAL_PHOTOS_2[i] + '-avatar.webp)' : 'repeating-linear-gradient(135deg,#2a1716 0 5px,#341c1b 5px 10px)' }))).map(r => { const rate = MQ_RATING[r.name] || 0; return Object.assign({}, r, { body: MQ_SHORT[r.name] || r.body, rateLabel: rate + ' מתוך 5 כוכבים', starW: (rate / 5 * 100) + '%', starOn: mqStar('#f5b83d'), starOff: mqStar('#3a3a3a') }); });
