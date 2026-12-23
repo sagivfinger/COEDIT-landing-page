@@ -317,6 +317,26 @@ input[type=range]{accent-color:#d93a35;width:100%}
 
 
 
+<section id="versus" style="padding:clamp(40px,6vw,72px) 24px;border-top:1px solid #1f1f1f">
+  <div style="max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:22px">
+    <h2 style="margin:0;text-align:center;font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.15;text-wrap:balance">באתם לערוך, לא ללמוד לתכנת</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px">
+      <div style="background:#171717;border:1px solid #2a2a2a;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px">
+        <b dir="ltr" style="font-size:18px;color:#999;text-align:right">Claude Code</b>
+        <span style="font-size:16px;line-height:1.5;color:#999">עובדים בטרמינל וכותבים פרומפטים</span>
+        <span style="font-size:16px;line-height:1.5;color:#999">את תהליך העריכה בונים לבד</span>
+        <span style="font-size:16px;line-height:1.5;color:#999">כלי כללי, לא נבנה לעורכי וידאו</span>
+      </div>
+      <div style="background:#1f1414;border:1px solid #8a2c28;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 40px rgba(217,58,53,.12)">
+        <b dir="ltr" style="font-size:18px;color:#e2504a;text-align:right">COEDIT</b>
+        <span style="font-size:16px;line-height:1.5;color:#fff">כפתור אחד בתוך פרמייר, אפטר או דווינצ'י</span>
+        <span style="font-size:16px;line-height:1.5;color:#fff">הכל מוכן מהרגע שמתקינים</span>
+        <span style="font-size:16px;line-height:1.5;color:#fff">נבנה לעורכים, עם כתוביות בעברית</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="reviews" style="position:relative;overflow:hidden;padding:60px 0 0">
   <div dir="ltr" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px">
       <div dir="ltr" style="display:flex;width:max-content;padding:7px 0;will-change:transform;animation:mqL 60s linear infinite" style-hover="animation-play-state:paused">
@@ -444,7 +464,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
 </section>
 </sc-if>
 
-<section id="how" style="padding:clamp(64px,10vw,110px) 24px;background:#151515;border-top:1px solid #1f1f1f">
+<section id="how" style="display:none;padding:clamp(64px,10vw,110px) 24px;background:#151515;border-top:1px solid #1f1f1f">
   <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:44px">
     <div data-px="0.08" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
       <span style="font-family:Assistant,sans-serif;font-size:12px;letter-spacing:.3em;color:#ee6a64">איך זה עובד</span>
@@ -560,7 +580,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
 </section>
 
 
-<section style="position:relative;overflow:hidden;padding:0;background:#151515;border-top:1px solid #1f1f1f">
+<section style="position:relative;overflow:hidden;padding:0;background:#151515;border-top:1px solid #1f1f1f;display:none">
   <div data-px="0.4" style="position:absolute;inset:-20% 0 -40%;background:radial-gradient(ellipse 60% 50% at 70% 70%,rgba(217,58,53,.22),transparent 70%);pointer-events:none"></div>
   <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));align-items:stretch">
     <div data-px="0.06" style="display:flex;flex-direction:column;justify-content:center;gap:20px;padding:110px max(24px,calc(50vw - 600px)) 110px 48px;padding-inline-start:max(24px,calc(50vw - 600px));padding-inline-end:48px">
@@ -609,7 +629,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
 </div>
 </sc-if>
 <!-- Partners: one strip above the footer that leads to the affiliate program page (owner, 2026-12-20). -->
-<section id="partners" style="padding:clamp(40px,6vw,72px) 24px clamp(48px,7vw,80px)">
+<section id="partners" style="display:none;padding:clamp(40px,6vw,72px) 24px clamp(48px,7vw,80px)">
   <div style="max-width:1000px;margin:0 auto;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:clamp(22px,3.5vw,36px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px">
     <div style="display:flex;flex-direction:column;gap:8px;flex:1 1 360px;min-width:0">
       <span style="font-family:Assistant,sans-serif;font-size:12px;letter-spacing:.3em;color:#ee6a64">תוכנית השותפים</span>
@@ -918,8 +938,8 @@ class Component extends DCLogic {
       carHoverOn: () => { this._carHover = true; }, carHoverOff: () => { this._carHover = false; },
       mqRow1, mqRow2, mqHas2: mqRow2.length > 0, heroFaces, hasVideos: N > 0,
       // Hero (site-config.js + the ?for= audience)
-      h1a: (AUD.h1 && AUD.h1[0]) || 'את העבודה השחורה', h1b: (AUD.h1 && AUD.h1[1]) || 'משאירים לCOEDIT.',
-      heroSub: AUD.sub || 'חותכים שתיקות וטייקים שלא יצאו, מוסיפים כתוביות בעברית וזומים עם סאונד, והכל בלי לצאת מתוכנת העריכה.',
+      h1a: (AUD.h1 && AUD.h1[0]) || 'Claude Code כותב קוד.', h1b: (AUD.h1 && AUD.h1[1]) || 'COEDIT עורך סרטונים.',
+      heroSub: AUD.sub || 'חיתוך שתיקות וטייקים, כתוביות בעברית וזומים, בלחיצה אחת בתוך תוכנת העריכה שלכם. בלי טרמינל, בלי פרומפטים ובלי להגדיר כלום.',
       hasCapLine: !!CFG.heroCaptionsLine, capLine: CFG.heroCaptionsLine || '',
       heroVideoOn: !!s.heroVideoOn, heroPlayShown: !s.heroVideoOn && W().innerWidth < 700, heroCursor: s.heroVideoOn ? 'default' : 'pointer', heroVideoPlay: () => { if (!s.heroVideoOn) this.setState({ heroVideoOn: true }); },
       heroPosterBg: 'center/cover no-repeat url(' + (AUD.heroVideo && HERO_VIDEO === AUD.heroVideo ? 'https://i.ytimg.com/vi/' + HERO_VIDEO + '/hqdefault.jpg' : 'assets/hero-poster.jpg') + ')',
