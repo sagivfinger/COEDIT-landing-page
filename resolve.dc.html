@@ -179,6 +179,10 @@ input[type=range]{accent-color:#d93a35;width:100%}
 
 
 <section id="reviews" style="position:relative;overflow:hidden;padding:60px 0 0">
+  <div dir="rtl" style="text-align:center;padding:0 24px 26px;display:flex;flex-direction:column;align-items:center;gap:8px">
+    <h2 style="margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.15;text-wrap:balance">מהיר. מדויק. <span style="color:#e2504a">בלי פרומפטים.</span></h2>
+    <p style="margin:0;font-size:16px;line-height:1.5;color:#999">מה אומרים עורכים שעובדים עם COEDIT</p>
+  </div>
   <div dir="ltr" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px">
       <div dir="ltr" style="display:flex;width:max-content;padding:7px 0;will-change:transform;animation:mqL 60s linear infinite" style-hover="animation-play-state:paused">
         <sc-for list="{{ mqRow1 }}" as="r" hint-placeholder-count="8">
@@ -655,7 +659,7 @@ class Component extends DCLogic {
     // Stars: scores set by the owner, who stated the six people are fine with them (2026-12-23).
     const MQ_RATING = { 'שקד רחימי': 5, 'שקד דיקשטיין': 4.5, 'נטי טוליינסונג': 5, 'תמר יחזקל אורון': 5, 'נטע דבח': 4.5, 'Solair Motion': 5 };
     const mqStar = c => "url('data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="' + c + '" d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>') + "') 0 0/20px 17px repeat-x";
-    const MQ_SHORT = { 'שקד רחימי': 'הכתוביות המעוצבות נכנסות ישר לטיימליין והזומים מגיעים כבר עם סאונד.', 'שקד דיקשטיין': 'COEDIT הוריד ממני את כל העבודה השחורה, אז נשאר לי זמן לקחת עוד לקוחות.', 'נטי טוליינסונג': 'סרטון אחד כבר מחזיר לי את המסלול.', 'תמר יחזקל אורון': 'Smart Cuts חוסך לי המון זמן.', 'נטע דבח': 'עם COEDIT זה נהיה מהיר יותר ואפילו כיף.', 'Solair Motion': 'אפקטי הטקסט של COEDIT חוסכים לי המון זמן.' };
+    const MQ_SHORT = { 'שקד רחימי': 'הכתוביות המעוצבות נכנסות ישר לטיימליין והזומים מגיעים כבר עם סאונד.', 'שקד דיקשטיין': 'COEDIT הוריד ממני את כל העבודה השחורה, אז נשאר לי זמן לקחת עוד לקוחות.', 'נטי טוליינסונג': 'חיתוך השתיקות והטייקים של COEDIT עובד הרבה יותר טוב ממה שציפיתי.', 'תמר יחזקל אורון': 'Smart Cuts חוסך לי המון זמן.', 'נטע דבח': 'התוצאה יוצאת יותר טובה ממה שהייתי עורכת לבד.', 'Solair Motion': 'אפקטי הטקסט של COEDIT חוסכים לי המון זמן.' };
     const mqAll = mq.concat(TESTIMONIAL_MARQUEE_2.map(([name, user, body, g, role], i) => ({ name, user, role: role || '', body, av: TESTIMONIAL_PHOTOS_2[i] ? 'center/cover no-repeat url(assets/reviews/' + TESTIMONIAL_PHOTOS_2[i] + '-avatar.webp)' : 'repeating-linear-gradient(135deg,#2a1716 0 5px,#341c1b 5px 10px)' }))).map(r => { const rate = MQ_RATING[r.name] || 0; return Object.assign({}, r, { body: MQ_SHORT[r.name] || r.body, rateLabel: rate + ' מתוך 5 כוכבים', starW: (rate / 5 * 100) + '%', starOn: mqStar('#f5b83d'), starOff: mqStar('#3a3a3a') }); });
     const mqRow1 = rep(mqAll, Math.max(4, 2 * Math.ceil(12 / Math.max(1, mq.length))));
     const mq2 = TESTIMONIAL_MARQUEE_2.map(([name, user, body, g, role], i) => ({ name, user, role: role || '', body: (body && body.trim()) || (g === 'f' ? 'ממליצה על COEDIT.' : 'ממליץ על COEDIT.'), av: TESTIMONIAL_PHOTOS_2[i] ? 'center/cover no-repeat url(assets/reviews/' + TESTIMONIAL_PHOTOS_2[i] + '-avatar.webp)' : 'repeating-linear-gradient(135deg,#2a1716 0 5px,#341c1b 5px 10px)' }));
