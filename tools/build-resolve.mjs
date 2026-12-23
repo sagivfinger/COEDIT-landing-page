@@ -79,10 +79,9 @@ T('<dc-import name="SiteNav" style="position:relative;z-index:40;display:block" 
 </sc-if>
 `, 'the nav');
 // Hero: the headline, the subheadline, the button, the compatibility line, and the requirements box.
-T('letter-spacing:-.02em">{{ h1a }}<br><span style="color:#e2504a">{{ h1b }}</span></h1>',
-  'letter-spacing:-.02em">חיתוך, כתוביות וזומים<br><span style="color:#e2504a">ישר בתוך דווינצ\'י.</span></h1>', 'the headline');
+// The headline is the main page's since 2026-12-23 (owner: "make all the changes to both"); the line under it names DaVinci.
 T('text-wrap:pretty">{{ heroSub }}</p>',
-  'text-wrap:pretty">חיתוך טייקים ושתיקות, כתוביות מעוצבות בעברית וזומים אוטומטיים, ישר בתוך DaVinci Resolve.</p>', 'the subheadline');
+  'text-wrap:pretty">חיתוך שתיקות וטייקים, כתוביות בעברית וזומים, בלחיצה אחת, על הטיימליין שלכם בדווינצ\'י. בלי טרמינל, בלי פרומפטים ובלי להגדיר כלום.</p>', 'the subheadline');
 {
   const h = page.indexOf('<header'), end = page.indexOf('</header>');
   const a = page.indexOf('>נסו בחינם עכשיו!</a>', h);
@@ -107,8 +106,8 @@ T(' {{ heroPosterBg }}', ' {{ rHeroPosterBg }}', 'the hero still');
 // main page's image stays; only its description names the app.
 // (The panel screenshot section left the home page on 2026-12-20.)
 // Premiere's words for things, in Resolve's.
-T('אורך הרצף: ', 'אורך הטיימליין: ', 'the timeline demo label');
-T('אפשר לייצא אותן כMOGRT או כSRT.', 'הן נכנסות ישר לטיימליין של דווינצ\'י, ואפשר גם לייצא כSRT.', 'the captions feature line');
+// (The timeline section left the home page on 2026-12-23.)
+// (The timeline section left the home page on 2026-12-23.)
 // (The "why" cards left the home page on 2026-12-20.)
 // (The "why" card text names no editor since 2026-12-10, so it stays as is.)
 // (The editable-captions card was removed from the home page on 2026-12-10: keep it minimal.)

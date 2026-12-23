@@ -160,8 +160,8 @@ input[type=range]{accent-color:#d93a35;width:100%}
         <span style="font-size:14px;line-height:1.4;color:#fff">{{ spText }}</span>
       </a>
       </sc-if>
-      <h1 style="margin:0;font-size:clamp(38px,4.7vw,64px);font-weight:900;line-height:1.02;letter-spacing:-.02em">חיתוך, כתוביות וזומים<br><span style="color:#e2504a">ישר בתוך דווינצ'י.</span></h1>
-      <p style="margin:0;font-size:19px;line-height:1.6;color:#bbb;max-width:520px;text-wrap:pretty">חיתוך טייקים ושתיקות, כתוביות מעוצבות בעברית וזומים אוטומטיים, ישר בתוך DaVinci Resolve.</p>
+      <h1 style="margin:0;font-size:clamp(38px,4.7vw,64px);font-weight:900;line-height:1.02;letter-spacing:-.02em">{{ h1a }}<br><span style="color:#e2504a">{{ h1b }}</span></h1>
+      <p style="margin:0;font-size:19px;line-height:1.6;color:#bbb;max-width:520px;text-wrap:pretty">חיתוך שתיקות וטייקים, כתוביות בעברית וזומים, בלחיצה אחת, על הטיימליין שלכם בדווינצ'י. בלי טרמינל, בלי פרומפטים ובלי להגדיר כלום.</p>
       <!-- The Hebrew captions line: site-config.js heroCaptionsLine. -->
       <sc-if value="{{ hasCapLine }}" hint-placeholder-val="{{ true }}"><div style="display:inline-flex;align-items:center;gap:10px;align-self:flex-start;max-width:100%;background:#1f1414;border:1px solid #5a2220;border-radius:999px;padding:6px 8px 6px 16px;font-size:15px;line-height:1.35;font-weight:700;color:#fff"><span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 9px;border-radius:999px;background:#d93a35;font-size:12px;font-weight:800">עב</span>{{ capLine }}</div></sc-if>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
@@ -176,29 +176,34 @@ input[type=range]{accent-color:#d93a35;width:100%}
 
 
 
+
+
 <section id="reviews" style="position:relative;overflow:hidden;padding:60px 0 0">
   <div dir="ltr" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px">
       <div dir="ltr" style="display:flex;width:max-content;padding:7px 0;will-change:transform;animation:mqL 60s linear infinite" style-hover="animation-play-state:paused">
         <sc-for list="{{ mqRow1 }}" as="r" hint-placeholder-count="8">
-            <div dir="rtl" style="flex:none;width:360px;margin-right:16px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;cursor:pointer;transition:border-color .2s" style-hover="border-color:#8a2c28">
-              <div style="display:flex;align-items:center;gap:14px"><span style="width:64px;height:64px;flex:none;border-radius:50%;background:{{ r.av }};border:2px solid #3a2222"></span><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:17px;color:#fff">{{ r.name }}</b><span style="font-size:13px;font-weight:700;color:#e2504a">{{ r.role }}</span><span dir="ltr" style="font-size:14px;color:#999;text-align:right">{{ r.user }}</span></div></div>
-              <p style="margin:0;font-size:15px;line-height:1.6;color:#ddd">{{ r.body }}</p>
-            </div>
+            <figure dir="rtl" style="flex:none;width:300px;margin:0 16px 0 0;background:linear-gradient(180deg,#1c1c1c,#161616);border:1px solid #2a2a2a;border-radius:16px;padding:18px 20px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:border-color .2s,transform .2s" style-hover="border-color:#8a2c28;transform:translateY(-2px)">
+              <div role="img" aria-label="{{ r.rateLabel }}" dir="ltr" style="position:relative;align-self:flex-start;width:100px;height:17px;background:{{ r.starOff }}"><span style="position:absolute;inset:0 auto 0 0;width:{{ r.starW }};background:{{ r.starOn }}"></span></div>
+              <blockquote style="margin:0;display:flex;gap:8px;font-size:17px;line-height:1.45;font-weight:700;color:#fff;text-wrap:pretty"><span aria-hidden="true" style="flex:none;font-size:34px;line-height:.9;font-weight:900;color:#e2504a">”</span><span>{{ r.body }}</span></blockquote>
+              <figcaption style="display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid #262626"><span style="width:60px;height:60px;flex:none;border-radius:50%;background:{{ r.av }};border:2px solid #3a2222"></span><span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:15px;line-height:1.25;color:#fff;white-space:nowrap">{{ r.name }}</b><span style="display:flex;gap:7px;align-items:baseline;font-size:13px;line-height:1.3;color:#999;white-space:nowrap"><span style="color:#e2504a;font-weight:700">{{ r.role }}</span><span dir="ltr" style="font-size:12px;color:#777">{{ r.user }}</span></span></span></figcaption>
+            </figure>
         </sc-for>
       </div>
       <sc-if value="{{ mqHas2 }}" hint-placeholder-val="{{ false }}">
       <div dir="ltr" style="display:flex;width:max-content;padding:7px 0;will-change:transform;animation:mqR 70s linear infinite" style-hover="animation-play-state:paused">
         <sc-for list="{{ mqRow2 }}" as="r" hint-placeholder-count="8">
-            <div dir="rtl" style="flex:none;width:360px;margin-right:16px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;cursor:pointer;transition:border-color .2s" style-hover="border-color:#8a2c28">
-              <div style="display:flex;align-items:center;gap:14px"><span style="width:64px;height:64px;flex:none;border-radius:50%;background:{{ r.av }};border:2px solid #3a2222"></span><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:17px;color:#fff">{{ r.name }}</b><span style="font-size:13px;font-weight:700;color:#e2504a">{{ r.role }}</span><span dir="ltr" style="font-size:14px;color:#999;text-align:right">{{ r.user }}</span></div></div>
-              <p style="margin:0;font-size:15px;line-height:1.6;color:#ddd">{{ r.body }}</p>
-            </div>
+            <figure dir="rtl" style="flex:none;width:300px;margin:0 16px 0 0;background:linear-gradient(180deg,#1c1c1c,#161616);border:1px solid #2a2a2a;border-radius:16px;padding:18px 20px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:border-color .2s,transform .2s" style-hover="border-color:#8a2c28;transform:translateY(-2px)">
+              <div role="img" aria-label="{{ r.rateLabel }}" dir="ltr" style="position:relative;align-self:flex-start;width:100px;height:17px;background:{{ r.starOff }}"><span style="position:absolute;inset:0 auto 0 0;width:{{ r.starW }};background:{{ r.starOn }}"></span></div>
+              <blockquote style="margin:0;display:flex;gap:8px;font-size:17px;line-height:1.45;font-weight:700;color:#fff;text-wrap:pretty"><span aria-hidden="true" style="flex:none;font-size:34px;line-height:.9;font-weight:900;color:#e2504a">”</span><span>{{ r.body }}</span></blockquote>
+              <figcaption style="display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid #262626"><span style="width:60px;height:60px;flex:none;border-radius:50%;background:{{ r.av }};border:2px solid #3a2222"></span><span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:15px;line-height:1.25;color:#fff;white-space:nowrap">{{ r.name }}</b><span style="display:flex;gap:7px;align-items:baseline;font-size:13px;line-height:1.3;color:#999;white-space:nowrap"><span style="color:#e2504a;font-weight:700">{{ r.role }}</span><span dir="ltr" style="font-size:12px;color:#777">{{ r.user }}</span></span></span></figcaption>
+            </figure>
         </sc-for>
       </div>
       </sc-if>
     <div style="position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,#121212,transparent);pointer-events:none"></div>
     <div style="position:absolute;inset:0 0 0 auto;width:22%;background:linear-gradient(270deg,#121212,transparent);pointer-events:none"></div>
   </div>
+  <div dir="rtl" style="display:flex;justify-content:center;padding:22px 24px 0"><a href="mailto:coedit@getcoedit.com?subject=%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%AA%20%D7%A2%D7%9C%20COEDIT" style="display:inline-flex;align-items:center;gap:8px;border:1px solid #3a2222;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:700;color:#fff;background:#1a1a1a" style-hover="border-color:#8a2c28">עבדתם עם COEDIT? כתבו ביקורת</a></div>
 </section>
 
 
@@ -227,48 +232,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
 
 <!-- What COEDIT does: ONE section with ONE timeline: before = the raw clip with silences and bad takes
      marked; after = cut and closed up, with captions, zooms and sound effects on it (owner, 2026-12-20). -->
-<section id="features" style="padding:clamp(56px,8vw,96px) 24px;background:#151515;border-top:1px solid #1f1f1f">
-  <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:38px">
-    <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
-      <span style="font-family:Assistant,sans-serif;font-size:12px;letter-spacing:.3em;color:#ee6a64">מה COEDIT עושה</span>
-      <h2 style="margin:0;font-size:clamp(30px,4vw,50px);font-weight:900;line-height:1.12;text-wrap:balance;max-width:820px">מכניסים את כל החומר, <span style="color:#e2504a">יוצא סרטון כמעט גמור.</span></h2>
-    </div>
-    <div dir="ltr" style="align-self:center;width:100%;max-width:1040px;background:#1e1e1e;border:1px solid #2c2c2c;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);font-family:Assistant,sans-serif;user-select:none">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#262626;border-bottom:1px solid #121212">
-        <div style="display:flex;align-items:baseline;gap:12px;min-width:0"><span style="font-size:12px;color:#cfcfcf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">interview_final</span><span style="font-size:14px;font-weight:700;color:#4aa3ff;font-variant-numeric:tabular-nums;white-space:nowrap">{{ tlTc }}</span></div>
-        <div dir="rtl" style="display:flex;gap:3px;background:#171717;border:1px solid #2e2e2e;border-radius:8px;padding:3px;flex:none"><button type="button" onClick="{{ tlShowBefore }}" style="border:none;cursor:pointer;font:inherit;font-size:13px;font-weight:700;padding:10px 14px;border-radius:6px;color:{{ tlBeforeC }};background:{{ tlBeforeBg }};transition:background .2s,color .2s">לפני</button><button type="button" onClick="{{ tlShowAfter }}" style="border:none;cursor:pointer;font:inherit;font-size:13px;font-weight:700;padding:10px 14px;border-radius:6px;color:{{ tlAfterC }};background:{{ tlAfterBg }};transition:background .2s,color .2s">אחרי COEDIT</button></div>
-      </div>
-      <div style="position:relative">
-        <div style="display:flex;height:28px;border-bottom:1px solid #121212;background:#1a1a1a"><div style="width:44px;flex:none;background:#232323;border-right:1px solid #121212;font-size:10px;font-weight:700;color:#8a8a8a;display:flex;align-items:center;justify-content:center"></div><div style="position:relative;flex:1;overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#474747 0 1px,transparent 1px 2.232%)"></div><sc-for list="{{ tlRuler }}" as="r" hint-placeholder-count="8"><span style="position:absolute;top:3px;left:{{ r.l }};height:25px;padding-left:3px;border-left:1px solid #5c5c5c;font-size:9.5px;line-height:1;color:#8c8c8c;font-variant-numeric:tabular-nums">{{ r.t }}</span></sc-for></div></div>
-        <div style="display:flex;height:34px;border-bottom:1px solid #161616"><div style="width:44px;flex:none;background:#232323;border-right:1px solid #121212;font-size:10px;font-weight:700;color:#cfcfcf;display:flex;align-items:center;justify-content:center">V3</div><div style="position:relative;flex:1;background:#1c1c1c"><div style="position:absolute;top:0;bottom:0;left:0;width:{{ tlKeptW }}"><sc-for list="{{ czCaps }}" as="x" hint-placeholder-count="18"><div style="position:absolute;top:3px;bottom:3px;left:{{ x.l }};width:{{ x.w }};border-radius:2px;overflow:hidden;box-shadow:inset 1px 0 0 rgba(0,0,0,.8),inset -1px 0 0 rgba(0,0,0,.8);background:#b5508c;opacity:{{ x.o }};transform:{{ x.t }};transition:opacity .35s ease {{ x.d }},transform .35s ease {{ x.d }}"><div style="height:12px;background:#d374ad;font-size:8.5px;line-height:12px;font-weight:600;color:#3a0f28;padding:0 3px;white-space:nowrap;overflow:hidden">כתובית</div></div></sc-for></div></div></div>
-        <div style="display:flex;height:34px;border-bottom:1px solid #161616"><div style="width:44px;flex:none;background:#232323;border-right:1px solid #121212;font-size:10px;font-weight:700;color:#cfcfcf;display:flex;align-items:center;justify-content:center">V2</div><div style="position:relative;flex:1;background:#1c1c1c"><div style="position:absolute;top:0;bottom:0;left:0;width:{{ tlKeptW }}"><sc-for list="{{ czZooms }}" as="x" hint-placeholder-count="5"><div style="position:absolute;top:3px;bottom:3px;left:{{ x.l }};width:{{ x.w }};border-radius:2px;overflow:hidden;box-shadow:inset 1px 0 0 rgba(0,0,0,.8),inset -1px 0 0 rgba(0,0,0,.8);background:#3f6fc0;opacity:{{ x.o }};transform:{{ x.t }};transition:opacity .35s ease {{ x.d }},transform .35s ease {{ x.d }}"><div style="height:12px;background:#6b95dd;font-size:8.5px;line-height:12px;font-weight:600;color:#0d1c38;padding:0 3px;white-space:nowrap;overflow:hidden">Zoom</div><svg viewBox="0 0 100 20" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:2px;width:100%;height:14px"><path d="M2 17 L22 4 L78 4 L98 17" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><i style="position:absolute;left:1px;bottom:3px;width:6px;height:6px;background:#fff;transform:rotate(45deg)"></i><i style="position:absolute;right:1px;bottom:3px;width:6px;height:6px;background:#fff;transform:rotate(45deg)"></i></div></sc-for></div></div></div>
-        <div style="display:flex;height:46px;border-bottom:1px solid #161616"><div style="width:44px;flex:none;background:#232323;border-right:1px solid #121212;font-size:10px;font-weight:700;color:#8a8a8a;display:flex;align-items:center;justify-content:center;color:#cfcfcf">V1</div><div style="position:relative;flex:1;background:#1c1c1c"><sc-for list="{{ tlSegs }}" as="c" hint-placeholder-count="14"><div style="position:absolute;top:3px;bottom:3px;left:{{ c.l }};width:{{ c.w }};opacity:{{ c.o }};background:#7a6fd0;border-radius:2px;overflow:hidden;box-shadow:inset 1px 0 0 {{ c.edge }},inset -1px 0 0 {{ c.edge }};transition:left .9s cubic-bezier(.65,0,.25,1),width .9s cubic-bezier(.65,0,.25,1),opacity .5s ease"><div style="height:13px;background:#968ceb;font-size:9px;line-height:13px;font-weight:600;color:#1c1636;padding:0 4px;white-space:nowrap;overflow:hidden">{{ c.name }}</div><div style="position:absolute;inset:0;background:{{ c.mark }}"></div></div></sc-for></div></div>
-        <div style="display:flex;height:46px;border-bottom:1px solid #161616"><div style="width:44px;flex:none;background:#232323;border-right:1px solid #121212;font-size:10px;font-weight:700;color:#8a8a8a;display:flex;align-items:center;justify-content:center;color:#cfcfcf">A1</div><div style="position:relative;flex:1;background:#1c1c1c"><sc-for list="{{ tlSegs }}" as="c" hint-placeholder-count="14"><div style="position:absolute;top:3px;bottom:3px;left:{{ c.l }};width:{{ c.w }};opacity:{{ c.o }};background:{{ c.abg }};border-radius:2px;overflow:hidden;box-shadow:inset 1px 0 0 {{ c.edge }},inset -1px 0 0 {{ c.edge }};transition:left .9s cubic-bezier(.65,0,.25,1),width .9s cubic-bezier(.65,0,.25,1),opacity .5s ease"><div style="position:absolute;inset:0;background:{{ c.mark }}"></div></div></sc-for></div></div>
-        <div style="display:flex;height:30px"><div style="width:44px;flex:none;background:#232323;border-right:1px solid #121212;font-size:10px;font-weight:700;color:#cfcfcf;display:flex;align-items:center;justify-content:center">A2</div><div style="position:relative;flex:1;background:#1c1c1c"><div style="position:absolute;top:0;bottom:0;left:0;width:{{ tlKeptW }}"><sc-for list="{{ czSfx }}" as="x" hint-placeholder-count="5"><div style="position:absolute;top:3px;bottom:3px;left:{{ x.l }};width:{{ x.w }};border-radius:2px;overflow:hidden;box-shadow:inset 1px 0 0 rgba(0,0,0,.8),inset -1px 0 0 rgba(0,0,0,.8);background:#1f8f86;opacity:{{ x.o }};transform:{{ x.t }};transition:opacity .35s ease {{ x.d }},transform .35s ease {{ x.d }}"><div style="height:12px;background:#3fb5ab;font-size:8.5px;line-height:12px;font-weight:600;color:#062a27;padding:0 3px;white-space:nowrap;overflow:hidden">whoosh</div></div></sc-for></div></div></div>
-        <div style="position:absolute;top:0;bottom:0;left:calc(44px + (100% - 44px) * .18);width:1px;background:#4aa3ff;pointer-events:none"><div style="position:absolute;top:0;left:-6px;width:13px;height:13px;background:#4aa3ff;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)"></div></div>
-      </div>
-      <div dir="rtl" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:12px 14px;border-top:1px solid #121212;background:#1a1a1a;font-size:13px;color:#999">
-        <div style="display:flex;gap:8px 16px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:2px;background:#b8322e"></i>טייק גרוע</span><span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:2px;background:repeating-linear-gradient(135deg,#555 0 3px,#2a2a2a 3px 6px)"></i>שתיקה</span><span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:2px;background:#b5508c"></i>כתוביות</span><span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:2px;background:#3f6fc0"></i>זומים</span><span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:2px;background:#1f8f86"></i>אפקט סאונד</span></div>
-        <span>אורך הטיימליין: <b dir="ltr" style="color:{{ tlDurC }};font-variant-numeric:tabular-nums;transition:color .3s">{{ tlDur }}</b></span>
-      </div>
-    </div>
-    <div style="align-self:center;width:100%;max-width:1040px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px)">
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <span style="font-family:Assistant,sans-serif;font-size:12px;letter-spacing:.3em;color:#ee6a64">חיתוך שתיקות + Smart Cuts</span>
-        <h3 style="margin:0;font-size:clamp(22px,2.5vw,30px);font-weight:900;line-height:1.2;text-wrap:balance">נשארים רק <span style="color:#e2504a">הטייקים הטובים.</span></h3>
-        <p style="margin:0;font-size:17px;line-height:1.65;color:#a5a5a5;text-wrap:pretty">COEDIT מוצא שתיקות, משפטים שהתחלתם ועצרתם, וטייקים שצילמתם פעמיים. אתם רק עוברים ומאשרים.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <span style="font-family:Assistant,sans-serif;font-size:12px;letter-spacing:.3em;color:#ee6a64">כתוביות בעברית + זומים + סאונד</span>
-        <h3 style="margin:0;font-size:clamp(22px,2.5vw,30px);font-weight:900;line-height:1.2;text-wrap:balance">נראה כאילו <span style="color:#e2504a">ישבתם על זה שעות.</span></h3>
-        <p style="margin:0;font-size:17px;line-height:1.65;color:#a5a5a5;text-wrap:pretty">זומים עם סאונד, וכתוביות בעברית שמתוזמנות לכל מילה. הן נכנסות ישר לטיימליין של דווינצ'י, ואפשר גם לייצא כSRT.</p>
-      </div>
-    </div>
-    <div data-rv style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center">
-      <a href="#trial" onClick="{{ ctaTrial }}" style="background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:18px;padding:17px 38px;border-radius:9px;box-shadow:0 0 34px rgba(220,60,55,.4);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 36px rgba(220,60,55,.6)">נסו בחינם עכשיו!</a>
-    </div>
-  </div>
-</section>
+
 
 <sc-if value="{{ hasVideos }}" hint-placeholder-val="{{ true }}">
 <section id="gallery" style="padding:clamp(64px,10vw,110px) 24px">
@@ -303,26 +267,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
 </section>
 </sc-if>
 
-<section id="how" style="padding:clamp(64px,10vw,110px) 24px;background:#151515;border-top:1px solid #1f1f1f">
-  <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:44px">
-    <div data-px="0.08" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
-      <span style="font-family:Assistant,sans-serif;font-size:12px;letter-spacing:.3em;color:#ee6a64">איך זה עובד</span>
-      <h2 style="margin:0;font-size:clamp(30px,4vw,50px);font-weight:900;line-height:1.12;text-wrap:balance;">שלושה שלבים,&nbsp;<span style="color: rgb(226, 80, 74);">וסיימתם</span></h2>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
-      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
-        <div style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;min-height:220px;justify-content:center">
-          <span style="width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#e2504a,#c42e2a);box-shadow:0 0 16px rgba(217,58,53,.5);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px">{{ s.n }}</span>
-          <b style="font-size:19px">{{ s.t }}</b>
-          <p style="margin:0;font-size:15px;line-height:1.6;color:#999">{{ s.d }}</p>
-        </div>
-      </sc-for>
-    </div>
-    <div data-rv style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center">
-      <a href="#trial" onClick="{{ ctaTrial }}" style="background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:18px;padding:17px 38px;border-radius:9px;box-shadow:0 0 34px rgba(220,60,55,.4);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 36px rgba(220,60,55,.6)">נסו בחינם עכשיו!</a>
-    </div>
-  </div>
-</section>
+
 
 <section id="pricing" style="position:relative;padding:clamp(64px,10vw,110px) 24px;background:#151515;border-top:1px solid #1f1f1f;overflow:hidden">
   <div data-px="0.4" style="position:absolute;top:0;left:10%;right:10%;height:100%;background:radial-gradient(circle at center,rgba(217,58,53,.28) 0%,transparent 65%);pointer-events:none"></div>
@@ -404,45 +349,31 @@ input[type=range]{accent-color:#d93a35;width:100%}
   </div>
 </section>
 
-<section id="faq" style="padding:clamp(64px,10vw,110px) 24px">
-  <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:30px">
-    <h2 style="margin:0;font-size:clamp(30px,4vw,50px);font-weight:900;line-height:1.12;text-wrap:balance;text-align:center">שאלות נפוצות</h2>
-    <div style="display:flex;flex-direction:column">
-      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
-        <div style="border-bottom:1px solid #2e2e2e">
-          <button onClick="{{ f.toggle }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;background:none;border:none;color:#eee;font-family:Assistant;font-size:17px;font-weight:700;text-align:right;cursor:pointer"><span>{{ f.q }}</span><span style="color:#d93a35;font-size:16px">{{ f.sign }}</span></button>
-          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 0 22px;font-size:16px;line-height:1.7;color:#aaa">{{ f.a }}</p></sc-if>
+<section id="how" style="padding:clamp(64px,10vw,110px) 24px;background:#151515;border-top:1px solid #1f1f1f">
+  <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:44px">
+    <div data-px="0.08" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <span style="font-family:Assistant,sans-serif;font-size:12px;letter-spacing:.3em;color:#ee6a64">איך זה עובד</span>
+      <h2 style="margin:0;font-size:clamp(30px,4vw,50px);font-weight:900;line-height:1.12;text-wrap:balance;">שלושה שלבים,&nbsp;<span style="color: rgb(226, 80, 74);">וסיימתם</span></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+        <div style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;min-height:220px;justify-content:center">
+          <span style="width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#e2504a,#c42e2a);box-shadow:0 0 16px rgba(217,58,53,.5);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px">{{ s.n }}</span>
+          <b style="font-size:19px">{{ s.t }}</b>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#999">{{ s.d }}</p>
         </div>
       </sc-for>
     </div>
+    <div data-rv style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center">
+      <a href="#trial" onClick="{{ ctaTrial }}" style="background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:18px;padding:17px 38px;border-radius:9px;box-shadow:0 0 34px rgba(220,60,55,.4);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 36px rgba(220,60,55,.6)">נסו בחינם עכשיו!</a>
+    </div>
   </div>
 </section>
 
 
-<section style="position:relative;overflow:hidden;padding:0;background:#151515;border-top:1px solid #1f1f1f">
-  <div data-px="0.4" style="position:absolute;inset:-20% 0 -40%;background:radial-gradient(ellipse 60% 50% at 70% 70%,rgba(217,58,53,.22),transparent 70%);pointer-events:none"></div>
-  <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));align-items:stretch">
-    <div data-px="0.06" style="display:flex;flex-direction:column;justify-content:center;gap:20px;padding:110px max(24px,calc(50vw - 600px)) 110px 48px;padding-inline-start:max(24px,calc(50vw - 600px));padding-inline-end:48px">
-      <span style="font-family:Assistant,sans-serif;font-size:12px;letter-spacing:.3em;color:#ee6a64">{{ offerShort }}</span>
-      <h2 style="margin:0;font-size:clamp(30px,4vw,50px);font-weight:900;line-height:1.12;text-wrap:balance;">COFRAMES<br><span style="color:#e2504a">תנועה חלקה בלי לגעת בעקומות</span></h2>
-      <p style="margin:0;font-size:18px;line-height:1.7;color:#a5a5a5;text-wrap:pretty">תוסף נוסף לPremiere Pro ולAfter Effects. הוא מחליק Keyframes, כך שזומים, הזזות ואנימציות זזים ברכות ולא קופצים. {{ offerSentence }}</p>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <span style="display:flex;align-items:center;gap:10px;font-size:16px;color:#fff;font-weight:700"><span style="display:inline-flex;gap:5px"><span aria-hidden="true" style="width:22px;height:22px;flex:none;border-radius:5px;background:#00005b;border:1.5px solid #9999ff;color:#9999ff;font-size:10px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center">Pr</span><span aria-hidden="true" style="width:22px;height:22px;flex:none;border-radius:5px;background:#00005b;border:1.5px solid #9999ff;color:#9999ff;font-size:10px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center">Ae</span><img src="assets/davinci-resolve.png" alt="" aria-hidden="true" width="22" height="22" style="width:22px;height:22px;flex:none;border-radius:22%;display:inline-block"></span><span style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Premiere Pro, After Effects וDaVinci Resolve</span></span>
-        <span style="display:flex;align-items:center;gap:10px;font-size:16px;color:#ddd"><i style="width:22px;height:22px;flex:none;border-radius:50%;background:#2a1716;border:1px solid #d93a35;color:#e2504a;font-size:12px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></i>החלקת Keyframes בלחיצה אחת</span>
-        <span style="display:flex;align-items:center;gap:10px;font-size:16px;color:#ddd"><i style="width:22px;height:22px;flex:none;border-radius:50%;background:#2a1716;border:1px solid #d93a35;color:#e2504a;font-size:12px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></i>חמש רמות החלקה: לינארי, חד, טבעי, קולנועי ורך</span>
-        <span style="display:flex;align-items:center;gap:10px;font-size:16px;color:#ddd"><i style="width:22px;height:22px;flex:none;border-radius:50%;background:#2a1716;border:1px solid #d93a35;color:#e2504a;font-size:12px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></i>עורך עקומה מדויק עם ידיות והצמדה לרשת</span>
-        <span style="display:flex;align-items:center;gap:10px;font-size:16px;color:#ddd"><i style="width:22px;height:22px;flex:none;border-radius:50%;background:#2a1716;border:1px solid #d93a35;color:#e2504a;font-size:12px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></i>עקומות שמורות שאפשר לשמור, להעתיק ולהדביק</span>
-      </div>
-      <a href="#pricing" style="align-self:flex-start;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:18px;padding:17px 38px;border-radius:9px;box-shadow:0 0 34px rgba(220,60,55,.4);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 36px rgba(220,60,55,.6)">לבחירת מסלול וקבלת COFRAMES</a>
-      
-    </div>
-    <div style="position:relative;min-height:clamp(420px,95vw,760px);overflow:hidden;background:transparent">
-      <div style="position:absolute;left:-10%;right:-10%;bottom:-30%;height:80%;background:radial-gradient(ellipse 60% 55% at 50% 100%,rgba(217,58,53,.45) 0%,rgba(217,58,53,.12) 45%,transparent 75%);pointer-events:none"></div>
-      <img data-px="0.04" loading="lazy" decoding="async" src="assets/coframes-panel.webp" alt="פאנל COFRAMES, עורך עקומות תנועה" style="position:absolute;left:50%;bottom:-18%;height:112%;width:auto;max-width:none;transform:translateX(-50%) rotate(3deg);transform-origin:bottom center;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 96%);mask-image:linear-gradient(180deg,#000 72%,transparent 96%)">
-      
-    </div>
-  </div>
-</section>
+
+
+
 <sc-if value="{{ trialOpen }}" hint-placeholder-val="{{ false }}">
 <div id="trial-modal" onClick="{{ closeTrial }}" role="dialog" aria-modal="true" aria-labelledby="trial-title" style="position:fixed;inset:0;z-index:60;background:rgba(6,6,6,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,4vh,48px) 14px;overflow-y:auto">
   <div onClick="{{ stopEv }}" style="position:relative;width:100%;max-width:620px;background:#161616;border:1px solid #2c2c2c;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:20px">
@@ -468,19 +399,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
 </div>
 </sc-if>
 <!-- Partners: one strip above the footer that leads to the affiliate program page (owner, 2026-12-20). -->
-<section id="partners" style="padding:clamp(40px,6vw,72px) 24px clamp(48px,7vw,80px)">
-  <div style="max-width:1000px;margin:0 auto;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:clamp(22px,3.5vw,36px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px">
-    <div style="display:flex;flex-direction:column;gap:8px;flex:1 1 360px;min-width:0">
-      <span style="font-family:Assistant,sans-serif;font-size:12px;letter-spacing:.3em;color:#ee6a64">תוכנית השותפים</span>
-      <h2 style="margin:0;font-size:clamp(22px,2.8vw,32px);font-weight:900;line-height:1.2;text-wrap:balance">יוצרים תוכן או מלמדים עריכה? <span style="color:#e2504a">בואו נעבוד ביחד.</span></h2>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:#a5a5a5;text-wrap:pretty">שותפים מקבלים קישור וקוד אישיים, 10% הנחה לקהל שלהם, 5% עמלה חוזרת מכל מנוי וחודש PRO במתנה.</p>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px">
-      <a href="partners/" onClick="{{ ctaPartners }}" style="background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:16px;padding:13px 24px;border-radius:9px;transition:transform .2s ease" style-hover="transform:translateY(-2px)">לפרטים על התוכנית</a>
-      <a href="mailto:coedit@getcoedit.com?subject=%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9B%D7%A9%D7%95%D7%AA%D7%A3" style="background:rgba(255,255,255,.04);border:1px solid #3a3a3a;color:#fff;font-weight:800;font-size:16px;padding:12px 22px;border-radius:9px;transition:border-color .2s ease" style-hover="border-color:#d93a35;color:#fff">כתבו לי</a>
-    </div>
-  </div>
-</section>
+
 <footer style="border-top:1px solid #222;padding:30px 24px 90px">
   <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
     <img src="assets/logo.png" alt="COEDIT" style="height:24px;width:auto;display:block">
@@ -719,9 +638,14 @@ class Component extends DCLogic {
     const heroFaces = mq.filter((r, i) => TESTIMONIAL_PHOTOS[i]).map(r => ({ av: r.av, name: r.name }));
     const rep = (a, n) => Array.from({ length: n }, () => a).flat();
     // The row slides by half its width, so it must hold an even number of copies, each wider than the screen.
-    const mqRow1 = rep(mq, Math.max(4, 2 * Math.ceil(12 / Math.max(1, mq.length))));
+    // Stars: scores set by the owner, who stated the six people are fine with them (2026-12-23).
+    const MQ_RATING = { 'שקד רחימי': 5, 'שקד דיקשטיין': 4.5, 'נטי טוליינסונג': 5, 'תמר יחזקל אורון': 5, 'נטע דבח': 4.5, 'Solair Motion': 5 };
+    const mqStar = c => "url('data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="' + c + '" d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>') + "') 0 0/20px 17px repeat-x";
+    const MQ_SHORT = { 'שקד רחימי': 'הכתוביות המעוצבות נכנסות ישר לטיימליין והזומים מגיעים כבר עם סאונד.', 'שקד דיקשטיין': 'COEDIT הוריד ממני את כל העבודה השחורה, אז נשאר לי זמן לקחת עוד לקוחות.', 'נטי טוליינסונג': 'סרטון אחד כבר מחזיר לי את המסלול.', 'תמר יחזקל אורון': 'Smart Cuts חוסך לי המון זמן.', 'נטע דבח': 'עם COEDIT זה נהיה מהיר יותר ואפילו כיף.', 'Solair Motion': 'אפקטי הטקסט של COEDIT חוסכים לי המון זמן.' };
+    const mqAll = mq.concat(TESTIMONIAL_MARQUEE_2.map(([name, user, body, g, role], i) => ({ name, user, role: role || '', body, av: TESTIMONIAL_PHOTOS_2[i] ? 'center/cover no-repeat url(assets/reviews/' + TESTIMONIAL_PHOTOS_2[i] + '-avatar.webp)' : 'repeating-linear-gradient(135deg,#2a1716 0 5px,#341c1b 5px 10px)' }))).map(r => { const rate = MQ_RATING[r.name] || 0; return Object.assign({}, r, { body: MQ_SHORT[r.name] || r.body, rateLabel: rate + ' מתוך 5 כוכבים', starW: (rate / 5 * 100) + '%', starOn: mqStar('#f5b83d'), starOff: mqStar('#3a3a3a') }); });
+    const mqRow1 = rep(mqAll, Math.max(4, 2 * Math.ceil(12 / Math.max(1, mq.length))));
     const mq2 = TESTIMONIAL_MARQUEE_2.map(([name, user, body, g, role], i) => ({ name, user, role: role || '', body: (body && body.trim()) || (g === 'f' ? 'ממליצה על COEDIT.' : 'ממליץ על COEDIT.'), av: TESTIMONIAL_PHOTOS_2[i] ? 'center/cover no-repeat url(assets/reviews/' + TESTIMONIAL_PHOTOS_2[i] + '-avatar.webp)' : 'repeating-linear-gradient(135deg,#2a1716 0 5px,#341c1b 5px 10px)' }));
-    const mq2Ready = mq2;
+    const mq2Ready = [];
     const mqRow2 = mq2Ready.length ? rep(mq2Ready, Math.max(4, 2 * Math.ceil(12 / mq2Ready.length))) : [];
     const slides = tdata.map((vid, i) => { let off = i - cur; if (off > N / 2) off -= N; if (off < -N / 2) off += N; const ab = Math.abs(off), sg = Math.sign(off); const active = off === 0;
       // React leaves the muted attribute off, and browsers only autoplay muted video: mute and start it here.
@@ -803,8 +727,8 @@ class Component extends DCLogic {
       carHoverOn: () => { this._carHover = true; }, carHoverOff: () => { this._carHover = false; },
       mqRow1, mqRow2, mqHas2: mqRow2.length > 0, heroFaces, hasVideos: N > 0,
       // Hero (site-config.js + the ?for= audience)
-      h1a: (AUD.h1 && AUD.h1[0]) || 'את העבודה השחורה', h1b: (AUD.h1 && AUD.h1[1]) || 'משאירים לCOEDIT.',
-      heroSub: AUD.sub || 'חותכים שתיקות וטייקים שלא יצאו, מוסיפים כתוביות בעברית וזומים עם סאונד, והכל בלי לצאת מתוכנת העריכה.',
+      h1a: (AUD.h1 && AUD.h1[0]) || 'עד שתסיימו לכתוב פרומפט', h1b: (AUD.h1 && AUD.h1[1]) || 'COEDIT כבר סיים לערוך.',
+      heroSub: AUD.sub || 'חיתוך שתיקות וטייקים, כתוביות בעברית וזומים, בלחיצה אחת, על הטיימליין שלכם. בלי טרמינל, בלי פרומפטים ובלי להגדיר כלום.',
       hasCapLine: !!CFG.heroCaptionsLine, capLine: CFG.heroCaptionsLine || '',
       heroVideoOn: !!s.heroVideoOn, heroPlayShown: !s.heroVideoOn && W().innerWidth < 700, heroCursor: s.heroVideoOn ? 'default' : 'pointer', heroVideoPlay: () => { if (!s.heroVideoOn) this.setState({ heroVideoOn: true }); },
       heroPosterBg: 'center/cover no-repeat url(' + (AUD.heroVideo && HERO_VIDEO === AUD.heroVideo ? 'https://i.ytimg.com/vi/' + HERO_VIDEO + '/hqdefault.jpg' : '') + ')',
