@@ -81,7 +81,7 @@ function extract() {
   }
   let html = walk(root, false);
   const faq = (window.__COEDIT_FAQ || []).map(([q, a]) => ({ q, a }));
-  // The questions section left the page on 2026-12-23 (owner), so it is in neither the static copy nor the structured data.
+  html += '<section id="faq">\n<h2>שאלות נפוצות</h2>\n' + faq.map(f => '<h3>' + esc(f.q) + '</h3>\n<p>' + esc(f.a) + '</p>\n').join('') + '</section>\n';
   html = html.replace(/<(p|b|section)>\s*<\/\1>\n?/g, '').replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n');
   return { html, faq };
 }
@@ -129,7 +129,7 @@ async function main() {
       if (!re.test(page)) throw new Error('marker ' + name + ' missing in index.html');
       page = page.replace(re, (m, a, b) => a + '\n' + body + '\n' + b);
     };
-    put('FAQ-JSONLD', '');  // Google wants FAQ data only for questions the page shows; it shows none since 2026-12-23.
+    put('FAQ-JSONLD', '<script type="application/ld+json">' + jsonld + '</script>');
     put('STATIC-FALLBACK', '<div id="static-fallback" dir="rtl" lang="he">\n' + html.trim() + '\n</div>');
     writeFileSync(INDEX, page);
     console.log('index.html updated: static copy ' + (html.length / 1024).toFixed(1) + ' KB, ' + faq.length + ' FAQ entries');

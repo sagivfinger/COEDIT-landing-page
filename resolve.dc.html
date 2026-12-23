@@ -370,6 +370,20 @@ input[type=range]{accent-color:#d93a35;width:100%}
   </div>
 </section>
 
+<section id="faq" style="padding:clamp(64px,10vw,110px) 24px">
+  <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:30px">
+    <h2 style="margin:0;font-size:clamp(30px,4vw,50px);font-weight:900;line-height:1.12;text-wrap:balance;text-align:center">שאלות נפוצות</h2>
+    <div style="display:flex;flex-direction:column">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+        <div style="border-bottom:1px solid #2e2e2e">
+          <button onClick="{{ f.toggle }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;background:none;border:none;color:#eee;font-family:Assistant;font-size:17px;font-weight:700;text-align:right;cursor:pointer"><span>{{ f.q }}</span><span style="color:#d93a35;font-size:16px">{{ f.sign }}</span></button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 0 22px;font-size:16px;line-height:1.7;color:#aaa">{{ f.a }}</p></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
 
 
 
