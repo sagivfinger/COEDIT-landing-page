@@ -938,8 +938,8 @@ class Component extends DCLogic {
       carHoverOn: () => { this._carHover = true; }, carHoverOff: () => { this._carHover = false; },
       mqRow1, mqRow2, mqHas2: mqRow2.length > 0, heroFaces, hasVideos: N > 0,
       // Hero (site-config.js + the ?for= audience)
-      h1a: (AUD.h1 && AUD.h1[0]) || 'Claude Code כותב קוד.', h1b: (AUD.h1 && AUD.h1[1]) || 'COEDIT עורך סרטונים.',
-      heroSub: AUD.sub || 'חיתוך שתיקות וטייקים, כתוביות בעברית וזומים, בלחיצה אחת בתוך תוכנת העריכה שלכם. בלי טרמינל, בלי פרומפטים ובלי להגדיר כלום.',
+      h1a: (AUD.h1 && AUD.h1[0]) || 'Claude Code יודע לערוך.', h1b: (AUD.h1 && AUD.h1[1]) || 'COEDIT כבר יושב אצלכם בפרמייר.',
+      heroSub: AUD.sub || 'חיתוך שתיקות וטייקים, כתוביות בעברית וזומים, בלחיצה אחת, על הטיימליין שלכם. בלי טרמינל, בלי פרומפטים ובלי להגדיר כלום.',
       hasCapLine: !!CFG.heroCaptionsLine, capLine: CFG.heroCaptionsLine || '',
       heroVideoOn: !!s.heroVideoOn, heroPlayShown: !s.heroVideoOn && W().innerWidth < 700, heroCursor: s.heroVideoOn ? 'default' : 'pointer', heroVideoPlay: () => { if (!s.heroVideoOn) this.setState({ heroVideoOn: true }); },
       heroPosterBg: 'center/cover no-repeat url(' + (AUD.heroVideo && HERO_VIDEO === AUD.heroVideo ? 'https://i.ytimg.com/vi/' + HERO_VIDEO + '/hqdefault.jpg' : 'assets/hero-poster.jpg') + ')',
