@@ -618,7 +618,8 @@ class Component extends DCLogic {
     // loaded. With Data Saver on, it waits for a tap.
     const saveData = !!(w.navigator.connection && w.navigator.connection.saveData);
     // The gallery's video (several MB) waits until the visitor scrolls (see frame) or a few seconds after load.
-    const startHero = () => { if (!saveData && w.innerWidth >= 700) this._t.push(w.setTimeout(() => this.setState({ heroVideoOn: true }), 800)); };
+    // The demo video plays by itself on every screen (owner, 2026-12-23). On a phone it waits until the page has finished loading, so the page and the pixel come first; with data saver on it stays tap-to-play.
+    const startHero = () => { if (saveData) return; const on = ms => this._t.push(w.setTimeout(() => this.setState({ heroVideoOn: true }), ms)); if (w.innerWidth >= 700) on(800); else if (document.readyState === 'complete') on(1500); else w.addEventListener('load', () => on(1500), { once: true }); };
     if (document.readyState === 'complete') startHero(); else w.addEventListener('load', startHero, { once: true });
     if (reduce) this.setState({ czStep: 3 }); else { let k = 0; this._cz = w.setInterval(() => { if (document.hidden) return; k = (k + 1) % 6; this.setState({ czStep: [0, 1, 2, 3, 3, 3][k] }); }, 1300); }
     if (!reduce) this._tl = w.setInterval(() => { if (document.hidden || Date.now() < (this._tlHold || 0)) return; this.setState(st => ({ tlAfter: !st.tlAfter })); }, 3600);
