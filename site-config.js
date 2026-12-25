@@ -88,6 +88,15 @@ window.COEDIT_CONFIG = {
     { name: 'HACKER', who: 'לאולפנים ועורכים בנפח גבוה',   monthly: 349, captions: 500, cuts: 1000 },
   ],
 
+  // ── Wording on the plan cards (home page, monthly view) ──────────────────────────────────
+  // ✏️ The row that compares a plan with buying the same minutes as one-time packs. The amounts are
+  // calculated: {save} = the packs' price less the plan's monthly price, {packs} = the packs' price.
+  // '' hides a line.
+  pricingText: {
+    monthlySave:  'חוסכים ₪{save} בחודש',
+    monthlyPacks: 'בחבילות זה היה עולה ₪{packs}',
+  },
+
   // ── Credit packs: [credits, price in ₪ incl. VAT], per category, smallest first ────────────
   // ⚠ MUST MATCH the Cloud's price list (cloud/app/billing/plans.py CREDIT_PACKS): the Cloud refuses
   // to fulfil an order whose pack or price isn't on its list. Change both together, never one.
