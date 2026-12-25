@@ -81,7 +81,7 @@ T('<dc-import name="SiteNav" style="position:relative;z-index:40;display:block" 
 // Hero: the headline, the subheadline, the button, the compatibility line, and the requirements box.
 // The headline is the main page's since 2026-12-23 (owner: "make all the changes to both"); the line under it names DaVinci.
 T('text-wrap:pretty">{{ heroSub }}</p>',
-  'text-wrap:pretty">חיתוך שתיקות וטייקים, כתוביות בעברית וזומים, בלחיצה אחת, על הטיימליין שלכם בדווינצ\'י. בלי טרמינל, בלי פרומפטים ובלי להגדיר כלום.</p>', 'the subheadline');
+  'text-wrap:pretty">לוחצים על כפתור, והוא חותך את השתיקות ואת הטייקים הכפולים ושם כתוביות בעברית וזומים על הטיימליין שלכם בדווינצ\'י.</p>', 'the subheadline');
 {
   const h = page.indexOf('<header'), end = page.indexOf('</header>');
   const a = page.indexOf('>נסו בחינם עכשיו!</a>', h);
