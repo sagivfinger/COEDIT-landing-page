@@ -170,7 +170,7 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <section><h2>איזה מסלול בשבילכם</h2>
 <p>מנוי עם דקות שמתחדשות כל חודש, או <a href="#credits">חבילת דקות חד פעמית בלי מנוי</a> .</p>
 <p>למי שרק מתחיל</p>
-<p><b>₪9 9</b> / חודש</p>
+<p><b>₪99</b> / חודש</p>
 <p>מחויב חודשית</p>
 <p><a href="store.dc.html#pay?plan=NOOB&amp;yearly=0">בחירת NOOB ולתשלום</a></p>
 <p><a href="store.dc.html#pay?plan=NOOB&amp;yearly=0&amp;pack=30&amp;cat=cz">הבחירה למתחילים: NOOB + 30 דקות נוספות, ₪158 בחודש הראשון</a></p>
@@ -180,13 +180,13 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <p>₪ אותן דקות בחבילות חד פעמיות עולות ₪137</p>
 <p>מומלץ</p>
 <p>לעורכים שעובדים על זה כל יום</p>
-<p><b>₪1 7 9</b> / חודש</p>
+<p><b>₪179</b> / חודש</p>
 <p><a href="store.dc.html#pay?plan=PRO&amp;yearly=0">בחירת PRO ולתשלום</a></p>
 <p>Aa <b>90</b> דק' כתוביות וזומים</p>
 <p>✂ <b>300</b> דק' Smart Cuts + חיתוך רגיל</p>
 <p>₪ אותן דקות בחבילות חד פעמיות עולות ₪356</p>
 <p>לאולפנים ועורכים בנפח גבוה</p>
-<p><b>₪3 4 9</b> / חודש</p>
+<p><b>₪349</b> / חודש</p>
 <p><a href="store.dc.html#pay?plan=HACKER&amp;yearly=0">בחירת HACKER ולתשלום</a></p>
 <p>Aa <b>500</b> דק' כתוביות וזומים</p>
 <p>✂ <b>1,000</b> דק' Smart Cuts + חיתוך רגיל</p>
@@ -423,8 +423,9 @@ input[type=range]{accent-color:#d93a35;width:100%}
             </div>
             <p style="margin:0;font-size:15px;color:#999;line-height:1.5">{{ t.who }}</p>
             <div style="display:flex;align-items:baseline;gap:6px;margin-top:8px;flex-wrap:wrap">
-              <!-- Every digit in its own box, kerning off: Ploni's pairs pulled some digits onto each other in the long yearly prices. -->
-              <b dir="ltr" style="display:inline-flex;align-items:baseline;font-size:46px;font-weight:900;line-height:1;font-kerning:none;font-variant-numeric:tabular-nums;white-space:nowrap">₪<sc-for list="{{ t.digits }}" as="d" hint-placeholder-count="2"><span style="display:inline-block">{{ d.c }}</span></sc-for><span style="font-size:22px">{{ t.agorot }}</span></b>
+              <!-- Every digit in its own box, kerning off: Ploni's pairs pulled some digits onto each other in the long yearly prices.
+                   The boxes are for the eye; the whole price is one piece of text for screen readers and the static copy. -->
+              <b dir="ltr" style="display:inline-flex;align-items:baseline;font-size:46px;font-weight:900;line-height:1;font-kerning:none;font-variant-numeric:tabular-nums;white-space:nowrap;position:relative"><span style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">{{ t.priceText }}</span><span aria-hidden="true" style="display:inline-flex;align-items:baseline">₪<sc-for list="{{ t.digits }}" as="d" hint-placeholder-count="2"><span style="display:inline-block">{{ d.c }}</span></sc-for><span style="font-size:22px">{{ t.agorot }}</span></span></b>
               <span style="font-size:15px;color:#888">{{ t.per }}</span>
             </div>
             <sc-if value="{{ t.showSave }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;font-size:13px;color:#949494"><s dir="ltr" style="font-size:16px;color:#8a8a8a">{{ t.strike }}</s><span>{{ t.strikeLabel }}</span><span dir="ltr" style="font-size:11px;font-weight:800;background:#2a1716;color:#fff;border:1px solid #6e2622;padding:2px 7px;border-radius:999px">{{ t.pct }}</span></div></sc-if>
@@ -799,7 +800,7 @@ class Component extends DCLogic {
     const recNote = total > 1000 ? 'יותר מ1,000 דקות בחודש? HACKER + חבילת קרדיטים.' : 'לפי דקות חומר גלם לחיתוך בחודש. הערכה: 10 דקות עבודה לסרטון עם COEDIT.';
     const hours = Math.max(0, s.videos * (s.manual - 10) / 60);
     const base = SITE_PLANS;
-    const tiers = base.map((t, i) => ({ ...t, isNoob: t.name === 'NOOB', rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#pay?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), ...(() => { const now = s.yearly ? yearAg(t.m) : Math.round(t.m * 100), ag = s.anim ? s.anim[t.name] : now; return { digits: [...Math.floor(ag / 100).toLocaleString('en-US')].map(c => ({ c })), agorot: !s.anim && now % 100 ? '.' + String(now % 100).padStart(2, '0') : '' }; })(), delay: (0.1 + i * 0.05) + 's', match: false, showSave: s.yearly, save: ils(Math.round(t.m * 100) * 12 - yearAg(t.m)),
+    const tiers = base.map((t, i) => ({ ...t, isNoob: t.name === 'NOOB', rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#pay?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), ...(() => { const now = s.yearly ? yearAg(t.m) : Math.round(t.m * 100), ag = s.anim ? s.anim[t.name] : now; return { priceText: '₪' + ils(now), digits: [...Math.floor(ag / 100).toLocaleString('en-US')].map(c => ({ c })), agorot: !s.anim && now % 100 ? '.' + String(now % 100).padStart(2, '0') : '' }; })(), delay: (0.1 + i * 0.05) + 's', match: false, showSave: s.yearly, save: ils(Math.round(t.m * 100) * 12 - yearAg(t.m)),
       // Yearly: the big number is the yearly charge; crossed out beside it, 12 monthly payments.
       per: s.yearly ? '/ שנה' : '/ חודש', strike: '₪' + ils(Math.round(t.m * 100) * 12), strikeLabel: '12 חודשים במנוי חודשי', pct: '-' + yearPct(t.m) + '%',
       showPacks: !s.yearly && PACK_COST[t.name] > t.m, packs: ils(PACK_COST[t.name] * 100),
