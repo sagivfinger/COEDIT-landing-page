@@ -170,24 +170,27 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <section><h2>איזה מסלול בשבילכם</h2>
 <p>מנוי עם דקות שמתחדשות כל חודש, או <a href="#credits">חבילת דקות חד פעמית בלי מנוי</a> .</p>
 <p>למי שרק מתחיל</p>
-<p><b>₪99</b> / חודש</p>
+<p><b>₪9 9</b> / חודש</p>
 <p>מחויב חודשית</p>
 <p><a href="store.dc.html#pay?plan=NOOB&amp;yearly=0">בחירת NOOB ולתשלום</a></p>
 <p><a href="store.dc.html#pay?plan=NOOB&amp;yearly=0&amp;pack=30&amp;cat=cz">הבחירה למתחילים: NOOB + 30 דקות נוספות, ₪158 בחודש הראשון</a></p>
 <p>Aa <b>30</b> דק' כתוביות וזומים</p>
 <p>✂ <b>90</b> דק' Smart Cuts + חיתוך רגיל</p>
 <p>+ <b>COFRAMES</b> במתנה בכל רכישה</p>
+<p>₪ אותן דקות בחבילות חד פעמיות עולות ₪137</p>
 <p>מומלץ</p>
 <p>לעורכים שעובדים על זה כל יום</p>
-<p><b>₪179</b> / חודש</p>
+<p><b>₪1 7 9</b> / חודש</p>
 <p><a href="store.dc.html#pay?plan=PRO&amp;yearly=0">בחירת PRO ולתשלום</a></p>
 <p>Aa <b>90</b> דק' כתוביות וזומים</p>
 <p>✂ <b>300</b> דק' Smart Cuts + חיתוך רגיל</p>
+<p>₪ אותן דקות בחבילות חד פעמיות עולות ₪356</p>
 <p>לאולפנים ועורכים בנפח גבוה</p>
-<p><b>₪349</b> / חודש</p>
+<p><b>₪3 4 9</b> / חודש</p>
 <p><a href="store.dc.html#pay?plan=HACKER&amp;yearly=0">בחירת HACKER ולתשלום</a></p>
 <p>Aa <b>500</b> דק' כתוביות וזומים</p>
 <p>✂ <b>1,000</b> דק' Smart Cuts + חיתוך רגיל</p>
+<p>₪ אותן דקות בחבילות חד פעמיות עולות ₪1,156</p>
 <p>חבילות דקות</p>
 <h3>לא רוצים מנוי? קונים רק דקות.</h3>
 <p>חבילה חד פעמית, בלי מנוי ובלי חידוש. מתאימה למי שעורך מדי פעם, וגם למנויים שנגמרו להם הדקות באמצע החודש. כל קרדיט הוא דקה אחת של חומר.</p>
@@ -404,7 +407,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
       <div style="position:relative;display:flex;padding:4px;border-radius:999px;background:#1b1b1b;border:1px solid #2e2e2e;opacity:{{ rv.o }};transform:translateY({{ rv.y }});transition:opacity .34s cubic-bezier(.2,.7,.2,1) .1s,transform .42s cubic-bezier(.2,.9,.25,1) .1s">
         <span style="position:absolute;top:4px;bottom:4px;right:{{ pillRight }};width:140px;border-radius:999px;border:3px solid #d93a35;background:linear-gradient(0deg,#c42e2a,#e2504a 55%,#d93a35);box-shadow:0 0 18px rgba(217,58,53,.55);transition:right .45s cubic-bezier(.34,1.45,.64,1)"></span>
         <button onClick="{{ setMonthly }}" style="position:relative;width:140px;height:48px;border:none;background:none;border-radius:999px;font-family:Assistant;font-size:16px;font-weight:700;cursor:pointer;color:{{ mColor }};transition:color .3s">חודשי</button>
-        <button onClick="{{ setYearly }}" style="position:relative;width:140px;height:48px;border:none;background:none;border-radius:999px;font-family:Assistant;font-size:16px;font-weight:700;cursor:pointer;color:{{ yColor }};transition:color .3s;display:flex;align-items:center;justify-content:center;gap:8px">שנתי <span style="font-size:11px;font-weight:800;background:#2a1716;color:#fff;border:1px solid #6e2622;padding:2px 7px;border-radius:999px">20%-</span></button>
+        <button onClick="{{ setYearly }}" style="position:relative;width:140px;height:48px;border:none;background:none;border-radius:999px;font-family:Assistant;font-size:16px;font-weight:700;cursor:pointer;color:{{ yColor }};transition:color .3s;display:flex;align-items:center;justify-content:center;gap:8px">שנתי <span style="font-size:11px;font-weight:800;background:#2a1716;color:#fff;border:1px solid #6e2622;padding:2px 7px;border-radius:999px">{{ yPct }}%-</span></button>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:stretch">
@@ -419,11 +422,12 @@ input[type=range]{accent-color:#d93a35;width:100%}
               </div>
             </div>
             <p style="margin:0;font-size:15px;color:#999;line-height:1.5">{{ t.who }}</p>
-            <div style="display:flex;align-items:baseline;gap:6px;margin-top:8px">
-              <b style="font-size:46px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums">₪{{ t.shown }}</b>
-              <span style="font-size:15px;color:#888">/ חודש</span>
-              <s style="font-size:16px;color:#8a8a8a;margin-inline-start:6px">{{ t.strike }}</s>
+            <div style="display:flex;align-items:baseline;gap:6px;margin-top:8px;flex-wrap:wrap">
+              <!-- Every digit in its own box, kerning off: Ploni's pairs pulled some digits onto each other in the long yearly prices. -->
+              <b dir="ltr" style="display:inline-flex;align-items:baseline;font-size:46px;font-weight:900;line-height:1;font-kerning:none;font-variant-numeric:tabular-nums;white-space:nowrap">₪<sc-for list="{{ t.digits }}" as="d" hint-placeholder-count="2"><span style="display:inline-block">{{ d.c }}</span></sc-for><span style="font-size:22px">{{ t.agorot }}</span></b>
+              <span style="font-size:15px;color:#888">{{ t.per }}</span>
             </div>
+            <sc-if value="{{ t.showSave }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;font-size:13px;color:#949494"><s dir="ltr" style="font-size:16px;color:#8a8a8a">{{ t.strike }}</s><span>{{ t.strikeLabel }}</span><span dir="ltr" style="font-size:11px;font-weight:800;background:#2a1716;color:#fff;border:1px solid #6e2622;padding:2px 7px;border-radius:999px">{{ t.pct }}</span></div></sc-if>
             <span style="font-size:13px;color:#949494">{{ t.billNote }}</span>
           </div>
           <div style="padding:22px 28px 28px;display:flex;flex-direction:column;gap:0;flex:1">
@@ -434,6 +438,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
               <div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#2a1716;border:1px solid #5a2220;color:#e2504a;font-size:14px;display:flex;align-items:center;justify-content:center">✂</span><span style="font-size:15px;font-weight:700;color:#ddd"><b dir="ltr" style="color:#fff">{{ t.cuts }}</b> דק' Smart Cuts + חיתוך רגיל</span></div>
               <div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#2a1716;border:1px solid #5a2220;color:#e2504a;font-size:18px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center">+</span><span style="font-size:15px;font-weight:700;color:#ddd"><b style="color:#fff">COFRAMES</b> במתנה בכל רכישה</span></div>
               <sc-if value="{{ t.showSave }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center">₪</span><span style="font-size:15px;font-weight:700;color:#5fd068">חוסכים ₪{{ t.save }} בשנה</span></div></sc-if>
+              <sc-if value="{{ t.showPacks }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center">₪</span><span style="font-size:15px;font-weight:700;color:#5fd068">אותן דקות בחבילות חד פעמיות עולות ₪{{ t.packs }}</span></div></sc-if>
             </div>
           </div>
         </div>
@@ -573,12 +578,18 @@ const AUD_PREVIEW = (() => { try { return new URLSearchParams(W().location.searc
 const WHO_FOR = Object.keys(AUDIENCES).filter(k => AUDIENCES[k].ready || AUD_PREVIEW).map(k => ({ key: k, ...AUDIENCES[k].card }));
 const HERO_VIDEO = /^[\w-]{6,20}$/.test(AUD.heroVideo || '') ? AUD.heroVideo : 'wZPgfeMTX3k';
 // The plans and their prices: site-config.js plans (the same list the store and the cart read).
-const SITE_PLANS = (CFG.plans || []).map(p => ({ name: p.name, who: p.who, m: p.monthly, cap: p.captions, cuts: (n => Number(n).toLocaleString('en-US'))(p.cuts) }));
+const SITE_PLANS = (CFG.plans || []).map(p => ({ name: p.name, who: p.who, m: p.monthly, cap: p.captions, capN: p.captions, cutsN: p.cuts, cuts: (n => Number(n).toLocaleString('en-US'))(p.cuts) }));
 const PLAN_PRICE = Object.fromEntries(SITE_PLANS.map(p => [p.name, p.m]));
 // Yearly = 12 months less 20%, rounded down to the agora: exactly what COEDIT Cloud charges
 // (cloud/app/billing/plans.py Plan.price_agorot). Amounts in agorot; ils() shows agorot only when there are any.
 const yearAg = m => { const g = Math.round(m * 100) * 12; return g - Math.floor(g * 20 / 100); };
 const ils = ag => (ag / 100).toLocaleString('he-IL', ag % 100 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {});
+// What a plan's minutes cost as one-time packs (site-config.js creditPacks): the cheapest packs that cover its
+// caption minutes plus the cheapest that cover its cut minutes. Shown on the monthly cards; calculated, never typed.
+const packCover = (minutes, packs) => { if (!packs.length) return 0; const best = [0]; for (let m = 1; m <= minutes; m++) best[m] = Math.min(...packs.map(([size, price]) => best[Math.max(0, m - size)] + price)); return best[minutes]; };
+const PACK_COST = Object.fromEntries(SITE_PLANS.map(p => [p.name, packCover(p.capN, (CFG.creditPacks || {}).cz || []) + packCover(p.cutsN, (CFG.creditPacks || {}).cuts || [])]));
+// The yearly discount in whole percent, from 12 monthly payments and the yearly charge (rounded down, never promises more).
+const yearPct = m => Math.floor((m * 1200 - yearAg(m)) / (m * 1200) * 100 + 1e-6);
 
 const REC_PLAN = SITE_PLANS.some(p => p.name === AUD.recommendedPlan) ? AUD.recommendedPlan
   : ((CFG.plans || []).find(p => p.recommended) || {}).name || 'PRO';
@@ -731,7 +742,8 @@ class Component extends DCLogic {
     if (!reduce) this._tl = w.setInterval(() => { if (document.hidden || Date.now() < (this._tlHold || 0)) return; this.setState(st => ({ tlAfter: !st.tlAfter })); }, 3600);
     this._car = w.setInterval(() => { const n = SHOWCASE_VIDEOS.length; if (!n || this._carHover || this._vidOn || document.hidden) return; this.setState(st => ({ slide: ((st.slide ?? 0) + 1) % n })); }, 8000);
   }
-  animPrices(yearly) { const w = W(), f = yearly ? 0.8 : 1, base = PLAN_PRICE, from = this.state.anim || (yearly ? base : Object.fromEntries(Object.entries(base).map(([n, m]) => [n, Math.round(m * 0.8)]))), t0 = w.performance.now(); w.cancelAnimationFrame(this._raf); const step = now => { const k = Math.min(1, (now - t0) / 600), e = 1 - Math.pow(1 - k, 3); const next = {}; for (const n in base) next[n] = Math.round(from[n] + (Math.round(base[n] * f) - from[n]) * e); this.setState({ anim: k < 1 ? next : null }); if (k < 1) this._raf = w.requestAnimationFrame(step); }; this._raf = w.requestAnimationFrame(step); }
+  // The big price counts between a month's price and the yearly charge (agorot; whole shekels while it moves).
+  animPrices(yearly) { const w = W(), ag = (n, y) => y ? yearAg(PLAN_PRICE[n]) : Math.round(PLAN_PRICE[n] * 100), names = Object.keys(PLAN_PRICE), from = this.state.anim || Object.fromEntries(names.map(n => [n, ag(n, !yearly)])), t0 = w.performance.now(); w.cancelAnimationFrame(this._raf); const step = now => { const k = Math.min(1, (now - t0) / 600), e = 1 - Math.pow(1 - k, 3); const next = {}; for (const n of names) next[n] = Math.round(from[n] + (ag(n, yearly) - from[n]) * e); this.setState({ anim: k < 1 ? next : null }); if (k < 1) this._raf = w.requestAnimationFrame(step); }; this._raf = w.requestAnimationFrame(step); }
   componentWillUnmount() { const w = W(); if (this._esc) w.removeEventListener('keydown', this._esc); if (this._hash) w.removeEventListener('hashchange', this._hash); w.removeEventListener('scroll', this._on); document.removeEventListener('scroll', this._on, { capture: true }); w.removeEventListener('resize', this._on); (this._t || []).forEach(t => w.clearTimeout(t)); w.clearInterval(this._car); w.clearInterval(this._tl); w.clearInterval(this._cz); w.cancelAnimationFrame(this._raf); }
   renderVals() {
     const OFFER_LINE = offerLine();
@@ -787,9 +799,11 @@ class Component extends DCLogic {
     const recNote = total > 1000 ? 'יותר מ1,000 דקות בחודש? HACKER + חבילת קרדיטים.' : 'לפי דקות חומר גלם לחיתוך בחודש. הערכה: 10 דקות עבודה לסרטון עם COEDIT.';
     const hours = Math.max(0, s.videos * (s.manual - 10) / 60);
     const base = SITE_PLANS;
-    const tiers = base.map((t, i) => ({ ...t, isNoob: t.name === 'NOOB', rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#pay?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), shown: s.anim ? s.anim[t.name] : (s.yearly ? ils(Math.round(yearAg(t.m) / 12)) : t.m), delay: (0.1 + i * 0.05) + 's', match: false, showSave: s.yearly, save: ils(Math.round(t.m * 100) * 12 - yearAg(t.m)),
-      price: s.yearly ? ils(Math.round(yearAg(t.m) / 12)) : t.m, strike: s.yearly ? '₪' + t.m : '',
-      billNote: s.yearly ? 'מחויב שנתית · ₪' + ils(yearAg(t.m)) + ' לשנה' : 'מחויב חודשית',
+    const tiers = base.map((t, i) => ({ ...t, isNoob: t.name === 'NOOB', rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#pay?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), ...(() => { const now = s.yearly ? yearAg(t.m) : Math.round(t.m * 100), ag = s.anim ? s.anim[t.name] : now; return { digits: [...Math.floor(ag / 100).toLocaleString('en-US')].map(c => ({ c })), agorot: !s.anim && now % 100 ? '.' + String(now % 100).padStart(2, '0') : '' }; })(), delay: (0.1 + i * 0.05) + 's', match: false, showSave: s.yearly, save: ils(Math.round(t.m * 100) * 12 - yearAg(t.m)),
+      // Yearly: the big number is the yearly charge; crossed out beside it, 12 monthly payments.
+      per: s.yearly ? '/ שנה' : '/ חודש', strike: '₪' + ils(Math.round(t.m * 100) * 12), strikeLabel: '12 חודשים במנוי חודשי', pct: '-' + yearPct(t.m) + '%',
+      showPacks: !s.yearly && PACK_COST[t.name] > t.m, packs: ils(PACK_COST[t.name] * 100),
+      billNote: s.yearly ? 'מחויב שנתית · ₪' + ils(Math.round(yearAg(t.m) / 12)) + ' לחודש' : 'מחויב חודשית',
       bg: t.name === REC_PLAN ? '#1f1414' : '#1a1a1a', bd: t.name === REC_PLAN ? '#8a2c28' : '#2a2a2a', sh: t.name === REC_PLAN ? '0 0 60px rgba(217,58,53,.18)' : 'none',
       btnBg: t.name === REC_PLAN ? 'linear-gradient(180deg,#e2504a,#c42e2a)' : '#232323', btnBd: t.name === REC_PLAN ? '#c42e2a' : '#333', btnSh: t.name === REC_PLAN ? '0 0 24px rgba(220,60,55,.4)' : 'none' }));
     // Credits belong to ONE usage category (Terms §8); the chosen category goes to the store with the pack.
@@ -865,6 +879,7 @@ class Component extends DCLogic {
       dragStart: e => { this._dx = e.clientX; }, dragCancel: () => { this._dx = null; },
       dragEnd: e => { if (this._dx == null) return; const d = e.clientX - this._dx; this._dx = null; if (Math.abs(d) > 40) { this._vidOn = false; this.setState({ slide: (cur + (d < 0 ? 1 : -1) + N) % N }); } },
       tiers, packs, faqs,
+      yPct: (() => { const a = SITE_PLANS.map(p => yearPct(p.m)); return a.every(x => x === a[0]) ? a[0] : Math.min(...a); })(),
       sugg,
       hasOffer: !!OFFER_LINE, offerText: OFFER_LINE, offerShort: OFFER_LINE ? (OFFER.short || '').replace('{deadline}', offerDeadline()) : '', offerSentence: OFFER_LINE ? OFFER_LINE + '.' : '', offerCardTitle: OFFER_LINE || 'COFRAMES',
       trialOpen: !!s.trialOpen, emailMode: true,
