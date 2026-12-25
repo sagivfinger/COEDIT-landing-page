@@ -84,9 +84,9 @@ T('text-wrap:pretty">{{ heroSub }}</p>',
   'text-wrap:pretty">לוחצים על כפתור, והוא חותך את השתיקות ואת הטייקים הכפולים ושם כתוביות בעברית וזומים על הטיימליין שלכם בדווינצ\'י.</p>', 'the subheadline');
 {
   const h = page.indexOf('<header'), end = page.indexOf('</header>');
-  const a = page.indexOf('>נסו בחינם עכשיו!</a>', h);
+  const a = page.indexOf('>נסו בחינם עכשיו</a>', h);
   if (a < 0 || a > end) throw new Error('index.html changed: the hero button');
-  page = page.slice(0, a) + '>התחילו בחינם</a>' + page.slice(a + '>נסו בחינם עכשיו!</a>'.length);
+  page = page.slice(0, a) + '>התחילו בחינם</a>' + page.slice(a + '>נסו בחינם עכשיו</a>'.length);
   // The hero checkmark stays the main page's: the Premiere Pro, After Effects and DaVinci logos
   // (owner, 2026-11-17: "like in the actual site"). It must still be there, logos only.
   if (!page.slice(h).includes('תואם Premiere Pro, After Effects וDaVinci Resolve</span>'))
