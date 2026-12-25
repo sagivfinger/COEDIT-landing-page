@@ -58,13 +58,6 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <!-- The raw page template (the x-dc element and its template tags) is never shown, even without JavaScript; support.js
      adds the same rule when it loads. #static-fallback below is the plain-HTML copy of the page for bots and
      browsers without JavaScript: with JavaScript it is removed at once and the live page renders instead. -->
-<style>/* The minute packs slider (#credits). touch-action lets the page scroll under a finger that moves up or down. */
-.cm-range{-webkit-appearance:none;appearance:none;height:44px;margin:0;padding:0;background:transparent;cursor:pointer;touch-action:pan-y}
-.cm-range::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#3a3a3a}
-.cm-range::-moz-range-track{height:6px;border-radius:3px;background:#3a3a3a}
-.cm-range::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border-radius:50%;border:3px solid #fff;background:linear-gradient(180deg,#e2504a,#c42e2a);box-shadow:0 0 16px rgba(217,58,53,.55)}
-.cm-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:linear-gradient(180deg,#e2504a,#c42e2a);box-shadow:0 0 16px rgba(217,58,53,.55)}
-.cm-range:focus-visible{outline:2px solid #ff8a83;outline-offset:2px;border-radius:8px}</style>
 <style>x-dc{display:none!important}html.js #static-fallback{display:none!important}
 #static-fallback{max-width:900px;margin:0 auto;padding:24px;background:#121212;color:#ececec;font-family:Assistant,Arial,sans-serif;line-height:1.6}
 #static-fallback img{max-width:100%;height:auto}</style>
@@ -200,14 +193,21 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <p>₪ חוסכים ₪807 בחודש בחבילות זה היה עולה ₪1,156</p>
 <p>חבילות דקות</p>
 <h3>לא רוצים מנוי? קונים רק דקות.</h3>
-<p>חבילה חד פעמית, בלי מנוי ובלי חידוש. מתאימה למי שעורך מדי פעם, וגם למנויים שנגמרו להם הדקות באמצע החודש. כל דקה בחבילה היא דקה אחת של חומר.</p>
-<p>דקות בשביל מה?</p>
-<p>כל דקה בחבילה שווה לדקה אחת של אודיו שעובד, ונספרת רק בסוג שבחרתם. הדקות שתקנו ישמשו לכתוביות ולזומים בלבד.</p>
-<p>כמה דקות?</p>
+<p>חבילה חד פעמית, בלי מנוי ובלי חידוש. מתאימה למי שעורך מדי פעם, וגם למנויים שנגמרו להם הדקות באמצע החודש.</p>
+<p><b>30</b> דקות</p>
+<p>בערך 10 סרטונים של 3 דקות</p>
+<p><b>₪59</b> ₪1.97 לדקה</p>
+<p><a href="store.dc.html#pay?pack=30&amp;cat=cz">לתשלום</a></p>
 <p><b>100</b> דקות</p>
 <p>בערך 33 סרטונים של 3 דקות</p>
 <p><b>₪169</b> ₪1.69 לדקה</p>
 <p><a href="store.dc.html#pay?pack=100&amp;cat=cz">לתשלום</a></p>
+<p><b>250</b> דקות</p>
+<p>הכי משתלם</p>
+<p>בערך 83 סרטונים של 3 דקות</p>
+<p><b>₪349</b> ₪1.40 לדקה</p>
+<p><a href="store.dc.html#pay?pack=250&amp;cat=cz">לתשלום</a></p>
+<p>דקה בחבילה היא דקה אחת של אודיו שעובד, ומשמשת לכתוביות ולזומים בלבד.</p>
 <p>בלי התחייבות, מבטלים את החידוש מתי שרוצים אפשר לבקש החזר תוך 14 יום מהרכישה מפתח רישיון ומדריך התקנה נשלחים במייל</p>
 כל המחירים כוללים מע&quot;מ · <p>תנאי ביטול והחזרים</p></section>
 <section><p>איך זה עובד</p>
@@ -449,41 +449,44 @@ input[type=range]{accent-color:#d93a35;width:100%}
       </sc-for>
     </div>
     <!-- Minute packs: always on the page, right under the plans (owner, 2026-12-20: nothing told visitors they exist). -->
-    <div id="credits" style="scroll-margin-top:90px;display:flex;flex-direction:column;gap:20px;margin-top:18px;padding:clamp(20px,3vw,32px);border-radius:16px;background:#171717;border:1px solid #2a2a2a">
-      <div style="display:flex;flex-direction:column;gap:8px">
+    <div id="credits" style="scroll-margin-top:90px;display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:44px">
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center">
         <span style="font-family:Assistant,sans-serif;font-size:12px;letter-spacing:.3em;color:#ee6a64">חבילות דקות</span>
-        <h3 style="margin:0;font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.2">לא רוצים מנוי? <span style="color:#e2504a">קונים רק דקות.</span></h3>
-        <span style="font-size:16px;color:#aaa;line-height:1.6;max-width:720px">חבילה חד פעמית, בלי מנוי ובלי חידוש. מתאימה למי שעורך מדי פעם, וגם למנויים שנגמרו להם הדקות באמצע החודש. כל דקה בחבילה היא דקה אחת של חומר.</span>
+        <h3 style="margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.2">לא רוצים מנוי? <span style="color:#e2504a">קונים רק דקות.</span></h3>
+        <span style="font-size:17px;color:#bbb;line-height:1.6;max-width:640px;text-wrap:balance">חבילה חד פעמית, בלי מנוי ובלי חידוש. מתאימה למי שעורך מדי פעם, וגם למנויים שנגמרו להם הדקות באמצע החודש.</span>
       </div>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <span id="home-credit-cat-label" style="font-size:14px;font-weight:700;color:#ddd">דקות בשביל מה?</span>
-        <div role="radiogroup" aria-labelledby="home-credit-cat-label" style="display:flex;align-self:flex-start;flex-wrap:wrap;padding:4px;gap:4px;border-radius:999px;background:#141414;border:1px solid #2e2e2e">
-          <button type="button" role="radio" aria-checked="{{ czOn }}" data-credit-cat="cz" onClick="{{ setCz }}" style="border:none;cursor:pointer;font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;color:{{ czC }};background:{{ czBg }}">כתוביות וזומים</button>
-          <button type="button" role="radio" aria-checked="{{ cutsOn }}" data-credit-cat="cuts" onClick="{{ setCuts }}" style="border:none;cursor:pointer;font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;color:{{ cutsC }};background:{{ cutsBg }}">חיתוכים</button>
-        </div>
-        <span data-credit-cat-note style="font-size:14px;color:#888;line-height:1.6">{{ catNote }}</span>
+      <div role="radiogroup" aria-label="דקות בשביל מה?" style="display:flex;padding:4px;gap:4px;border-radius:999px;background:#1b1b1b;border:1px solid #2e2e2e">
+        <button type="button" role="radio" aria-checked="{{ czOn }}" data-credit-cat="cz" onClick="{{ setCz }}" style="border:none;cursor:pointer;font-size:15px;font-weight:700;padding:13px 20px;border-radius:999px;color:{{ czC }};background:{{ czBg }};transition:color .3s">כתוביות וזומים</button>
+        <button type="button" role="radio" aria-checked="{{ cutsOn }}" data-credit-cat="cuts" onClick="{{ setCuts }}" style="border:none;cursor:pointer;font-size:15px;font-weight:700;padding:13px 20px;border-radius:999px;color:{{ cutsC }};background:{{ cutsBg }};transition:color .3s">חיתוכים</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <span id="home-pack-size-label" style="font-size:14px;font-weight:700;color:#ddd">כמה דקות?</span>
-        <div role="radiogroup" aria-labelledby="home-pack-size-label" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px">
+      <!-- The packs sit in the same carousel as the customers' videos: the middle card is the chosen pack.
+           Right to left: a bigger pack is one step to the left. It never moves by itself. -->
+      <div data-pack-carousel role="group" aria-roledescription="קרוסלה" aria-label="חבילות דקות" onKeyDown="{{ packKey }}" style="position:relative;width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:22px">
+        <div onPointerDown="{{ packDragStart }}" onPointerUp="{{ packDragEnd }}" onPointerLeave="{{ packDragCancel }}" style="position:relative;width:100%;height:{{ packH }};perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none">
           <sc-for list="{{ packs }}" as="p" hint-placeholder-count="3">
-            <button type="button" role="radio" aria-checked="{{ p.on }}" aria-label="{{ p.aria }}" data-pack="{{ p.key }}" onClick="{{ p.pick }}" style="position:relative;cursor:pointer;min-height:58px;padding:10px 6px;border-radius:12px;font-size:22px;font-weight:900;line-height:1;color:{{ p.c }};background:{{ p.bg }};border:1px solid {{ p.bd }};transition:background .2s ease,border-color .2s ease,color .2s ease"><span dir="ltr">{{ p.n }}</span><sc-if value="{{ p.best }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:800;background:#d93a35;color:#fff;padding:3px 8px;border-radius:5px">הכי משתלם</span></sc-if></button>
+            <div data-pack-card="{{ p.key }}" data-on="{{ p.on }}" onClick="{{ p.pick }}" style="position:absolute;top:{{ packTop }};left:50%;width:280px;height:252px;margin-left:-140px;box-sizing:border-box;border-radius:16px;overflow:hidden;padding:24px;display:flex;flex-direction:column;text-align:right;background:{{ p.cbg }};border:1px solid {{ p.cbd }};transform:{{ p.tf }};z-index:{{ p.z }};transition:transform .45s cubic-bezier(.22,.8,.3,1),border-color .3s,background .3s;box-shadow:0 30px 70px rgba(0,0,0,.6)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px">
+                <div style="display:flex;align-items:baseline;gap:8px"><b dir="ltr" style="font-size:46px;font-weight:900;line-height:1;font-kerning:none">{{ p.shownN }}</b><span style="font-size:17px;font-weight:700;color:#ddd">דקות</span></div>
+                <sc-if value="{{ p.best }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:700;background:#d93a35;color:#fff;padding:4px 10px;border-radius:999px;white-space:nowrap">הכי משתלם</span></sc-if>
+              </div>
+              <p style="margin:10px 0 0;font-size:15px;color:#999;line-height:1.5">{{ p.example }}</p>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-top:auto"><b dir="ltr" style="font-size:30px;font-weight:900;line-height:1">₪{{ p.shownPrice }}</b><span style="font-size:14px;color:#949494">₪{{ p.per }} לדקה</span></div>
+              <a href="{{ p.cartHref }}" onClick="{{ p.click }}" tabindex="{{ p.tab }}" draggable="false" onDragStart="{{ stopDrag }}" style="display:block;margin-top:16px;text-align:center;font-weight:800;font-size:19px;padding:14px;border-radius:12px;color:#fff;pointer-events:{{ p.pe }};background:{{ p.btnBg }};border:1px solid {{ p.btnBd }};box-shadow:{{ p.btnSh }};transition:background .3s,box-shadow .3s">לתשלום</a>
+              <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,{{ p.shL }}),transparent 60%,rgba(0,0,0,{{ p.shR }}));pointer-events:none;transition:background .5s"></div>
+            </div>
           </sc-for>
         </div>
-        <!-- The slider has one stop per real pack: only packs on the price list can be bought. Right to left, like the buttons above it. -->
-        <input type="range" class="cm-range" dir="rtl" min="0" max="{{ packMax }}" step="1" value="{{ packIdx }}" onChange="{{ setPackIdx }}" aria-label="כמה דקות בחבילה" aria-valuetext="{{ sel.aria }}" style="width:calc(66.67% + 32px);align-self:center">
-      </div>
-      <div data-pack-result style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;border-radius:12px;padding:22px;background:#1f1414;border:1px solid #8a2c28">
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <div style="display:flex;align-items:baseline;gap:8px"><b dir="ltr" style="font-size:46px;font-weight:900;line-height:1;font-kerning:none">{{ sel.n }}</b><span style="font-size:17px;font-weight:700;color:#ddd">דקות</span></div>
-          <span style="font-size:14px;color:#aaa">{{ sel.example }}</span>
+        <div style="display:flex;align-items:center;gap:18px">
+          <button type="button" data-pack-prev onClick="{{ packPrev }}" aria-label="חבילה קטנה יותר" style="width:44px;height:44px;border-radius:50%;background:#1d1d1d;border:1px solid #333;color:#eee;font-size:18px;cursor:pointer" style-hover="border-color:#d93a35">›</button>
+          <div style="display:flex;gap:8px;align-items:center">
+            <sc-for list="{{ packs }}" as="d" hint-placeholder-count="3">
+              <button type="button" data-pack-dot="{{ d.key }}" onClick="{{ d.pick }}" aria-label="{{ d.aria }}" aria-current="{{ d.on }}" style="width:{{ d.dotW }};height:8px;border-radius:999px;border:none;padding:0;cursor:pointer;background:{{ d.dotBg }};transition:width .3s,background .3s"></button>
+            </sc-for>
+          </div>
+          <button type="button" data-pack-next onClick="{{ packNext }}" aria-label="חבילה גדולה יותר" style="width:44px;height:44px;border-radius:50%;background:#1d1d1d;border:1px solid #333;color:#eee;font-size:18px;cursor:pointer" style-hover="border-color:#d93a35">‹</button>
         </div>
-        <div style="display:flex;flex-direction:column;gap:2px;align-items:flex-end">
-          <b dir="ltr" style="font-size:30px;line-height:1.1">₪{{ sel.price }}</b>
-          <span style="font-size:13px;color:#949494">₪{{ sel.per }} לדקה</span>
-        </div>
-        <a href="{{ sel.cartHref }}" onClick="{{ sel.click }}" style="flex:1 1 100%;text-align:center;font-weight:800;font-size:18px;padding:15px;border-radius:12px;color:#fff;background:linear-gradient(180deg,#e2504a,#c42e2a);border:1px solid #c42e2a;box-shadow:0 0 24px rgba(220,60,55,.4)">לתשלום</a>
       </div>
+      <span data-credit-cat-note style="text-align:center;font-size:14px;color:#949494;line-height:1.6;text-wrap:balance">{{ catNote }}</span>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:15px;font-weight:600;color:#ccc">
       <span style="display:flex;align-items:center;gap:8px"><i style="width:22px;height:22px;border-radius:50%;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:12px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center"><svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg></i>בלי התחייבות, מבטלים את החידוש מתי שרוצים</span>
@@ -757,6 +760,8 @@ class Component extends DCLogic {
     if (!reduce) this._tl = w.setInterval(() => { if (document.hidden || Date.now() < (this._tlHold || 0)) return; this.setState(st => ({ tlAfter: !st.tlAfter })); }, 3600);
     this._car = w.setInterval(() => { const n = SHOWCASE_VIDEOS.length; if (!n || this._carHover || this._vidOn || document.hidden) return; this.setState(st => ({ slide: ((st.slide ?? 0) + 1) % n })); }, 8000);
   }
+  // The pack cards count from one kind's packs to the other's when the kind is switched (a third of a second).
+  animPacks(cat) { const w = W(), P = CFG.creditPacks || {}, to = P[cat] || [], from = this.state.packAnim || P[cat === 'cz' ? 'cuts' : 'cz'] || [], t0 = w.performance.now(); if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) return; w.cancelAnimationFrame(this._praf); const step = now => { const k = Math.min(1, (now - t0) / 350), e = 1 - Math.pow(1 - k, 3); this.setState({ packAnim: k < 1 ? to.map(([n, p], i) => { const f = from[i] || [n, p]; return [Math.round(f[0] + (n - f[0]) * e), Math.round(f[1] + (p - f[1]) * e)]; }) : null }); if (k < 1) this._praf = w.requestAnimationFrame(step); }; this._praf = w.requestAnimationFrame(step); }
   // The big price counts between a month's price and the yearly charge (agorot; whole shekels while it moves).
   animPrices(yearly) { const w = W(), ag = (n, y) => y ? yearAg(PLAN_PRICE[n]) : Math.round(PLAN_PRICE[n] * 100), names = Object.keys(PLAN_PRICE), from = this.state.anim || Object.fromEntries(names.map(n => [n, ag(n, !yearly)])), t0 = w.performance.now(); w.cancelAnimationFrame(this._raf); const step = now => { const k = Math.min(1, (now - t0) / 600), e = 1 - Math.pow(1 - k, 3); const next = {}; for (const n of names) next[n] = Math.round(from[n] + (ag(n, yearly) - from[n]) * e); this.setState({ anim: k < 1 ? next : null }); if (k < 1) this._raf = w.requestAnimationFrame(step); }; this._raf = w.requestAnimationFrame(step); }
   componentWillUnmount() { const w = W(); if (this._esc) w.removeEventListener('keydown', this._esc); if (this._hash) w.removeEventListener('hashchange', this._hash); w.removeEventListener('scroll', this._on); document.removeEventListener('scroll', this._on, { capture: true }); w.removeEventListener('resize', this._on); (this._t || []).forEach(t => w.clearTimeout(t)); w.clearInterval(this._car); w.clearInterval(this._tl); w.clearInterval(this._cz); w.cancelAnimationFrame(this._raf); }
@@ -829,8 +834,13 @@ class Component extends DCLogic {
     // One pack is selected (state.packIdx: a tap on a size or the slider) and the one button buys it.
     const catPacks = ((CFG.creditPacks || {})[cat] || []);
     const pIdx = Math.min(Math.max(0, catPacks.length - 1), Math.max(0, s.packIdx ?? 1));
-    const packs = catPacks.map(([n, p], i) => ({ key: n + ':' + cat, n: n.toLocaleString('en-US'), aria: n + ' דקות, ₪' + p, on: i === pIdx ? 'true' : 'false', pick: () => this.setState({ packIdx: i }), best: i === catPacks.length - 1, c: i === pIdx ? '#fff' : '#aaa', bg: i === pIdx ? '#1f1414' : '#1a1a1a', bd: i === pIdx ? '#d93a35' : '#2a2a2a' }));
-    const sel = (([n, p]) => ({ n: n.toLocaleString('en-US'), price: p, per: (Math.round(p / (n || 1) * 100 + 1e-9) / 100).toFixed(2), example: 'בערך ' + Math.floor(n / 3) + ' סרטונים של 3 דקות', aria: n + ' דקות, ₪' + p, cartHref: 'store.dc.html#pay?pack=' + n + '&cat=' + cat, click: () => this.track('cta_click', { cta: 'pack', pack: n + ':' + cat }) }))(catPacks[pIdx] || [0, 0]);
+    const NP = catPacks.length, mob = s.vw < 640, packGo = i => this.setState({ packIdx: ((i % NP) + NP) % NP });
+    const packs = catPacks.map(([n, p], i) => { let off = i - pIdx; if (off > NP / 2) off -= NP; if (off < -NP / 2) off += NP; const ab = Math.abs(off), sg = Math.sign(off), on = off === 0, best = i === NP - 1, shown = (s.packAnim && s.packAnim[i]) || [n, p];
+      return { key: n + ':' + cat, shownN: shown[0].toLocaleString('en-US'), shownPrice: shown[1].toLocaleString('en-US'), per: (Math.round(p / (n || 1) * 100 + 1e-9) / 100).toFixed(2), example: 'בערך ' + Math.floor(n / 3) + ' סרטונים של 3 דקות', aria: n + ' דקות, ₪' + p, on: on ? 'true' : 'false', best,
+        pick: () => { if (!on && !this._pmoved) packGo(i); }, cartHref: 'store.dc.html#pay?pack=' + n + '&cat=' + cat, click: e => { if (!on || this._pmoved) { e.preventDefault(); return; } this.track('cta_click', { cta: 'pack', pack: n + ':' + cat }); }, tab: on ? 0 : -1, pe: on ? 'auto' : 'none',
+        // the same places as the video carousel's slides, mirrored: a bigger pack is to the left
+        tf: 'translateX(' + (-off * (mob ? 120 : 230)) + 'px) translateZ(' + (-ab * (mob ? 160 : 120)) + 'px) rotateY(' + (sg * Math.min(ab, 1) * 40) + 'deg) scale(' + (mob ? 0.86 : 1) + ')', z: 10 - ab, shL: off < 0 ? Math.min(.7, ab * .45) : 0, shR: off > 0 ? Math.min(.7, ab * .45) : 0,
+        cbg: on ? '#1f1414' : '#1a1a1a', cbd: on ? '#8a2c28' : '#2a2a2a', btnBg: on ? 'linear-gradient(180deg,#e2504a,#c42e2a)' : '#232323', btnBd: on ? '#c42e2a' : '#333', btnSh: on ? '0 0 24px rgba(220,60,55,.4)' : 'none', dotW: on ? '26px' : '8px', dotBg: on ? '#d93a35' : '#3a3a3a' }; });
     const faqData = [
       ['זה מתאים גם למי שרק מתחיל לערוך?', 'כן. בפעם הראשונה לא צריך לשנות שום הגדרה: פותחים את הפאנל ומאשרים. מסלול NOOB נועד בדיוק לזה.'],
       ['COEDIT חותך משהו בלי שאראה?', 'לא. לפני כל שינוי תראו תצוגה מקדימה, ציר זמן עם החיתוכים או תמליל עם המילים שסומנו. אפשר לבטל סימון, לשנות הגדרות, ולאשר רק כשזה נראה לכם נכון.'],
@@ -897,7 +907,12 @@ class Component extends DCLogic {
       dragStart: e => { this._dx = e.clientX; }, dragCancel: () => { this._dx = null; },
       dragEnd: e => { if (this._dx == null) return; const d = e.clientX - this._dx; this._dx = null; if (Math.abs(d) > 40) { this._vidOn = false; this.setState({ slide: (cur + (d < 0 ? 1 : -1) + N) % N }); } },
       tiers, packs, faqs,
-      sel, packIdx: pIdx, packMax: Math.max(0, catPacks.length - 1), setPackIdx: e => this.setState({ packIdx: +e.target.value }),
+      stopDrag: e => e.preventDefault(), packH: mob ? '220px' : '262px', packTop: mob ? '-16px' : '0',
+      packNext: () => packGo(pIdx + 1), packPrev: () => packGo(pIdx - 1),
+      packKey: e => { if (e.key === 'ArrowLeft') { e.preventDefault(); packGo(pIdx + 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); packGo(pIdx - 1); } },
+      // a swipe moves one pack; the tap that ends a swipe opens nothing
+      packDragStart: e => { this._pdx = e.clientX; this._pmoved = false; }, packDragCancel: () => { this._pdx = null; },
+      packDragEnd: e => { if (this._pdx == null) return; const d = e.clientX - this._pdx; this._pdx = null; if (Math.abs(d) > 40) { this._pmoved = true; W().setTimeout(() => { this._pmoved = false; }, 60); packGo(pIdx + (d > 0 ? 1 : -1)); } },
       yPct: (() => { const a = SITE_PLANS.map(p => yearPct(p.m)); return a.every(x => x === a[0]) ? a[0] : Math.min(...a); })(),
       hasOffer: !!OFFER_LINE, offerText: OFFER_LINE, offerShort: OFFER_LINE ? (OFFER.short || '').replace('{deadline}', offerDeadline()) : '', offerSentence: OFFER_LINE ? OFFER_LINE + '.' : '', offerCardTitle: OFFER_LINE || 'COFRAMES',
       trialOpen: !!s.trialOpen, emailMode: true,
@@ -915,10 +930,10 @@ class Component extends DCLogic {
       hasInstallVideo: !!INSTALL_VIDEO.src, installVideoSrc: INSTALL_VIDEO.src, installVideoPoster: INSTALL_VIDEO.poster,
       setMonthly: () => { if (s.yearly) { this.setState({ yearly: false }); this.animPrices(false); } }, setYearly: () => { if (!s.yearly) { this.setState({ yearly: true }); this.animPrices(true); } },
       isSubs: s.tab === 'subs', isCredits: s.tab === 'credits',
-      setCz: () => this.setState({ packCat: 'cz' }), setCuts: () => this.setState({ packCat: 'cuts' }),
+      setCz: () => { if (cat !== 'cz') { this.animPacks('cz'); this.setState({ packCat: 'cz' }); } }, setCuts: () => { if (cat !== 'cuts') { this.animPacks('cuts'); this.setState({ packCat: 'cuts' }); } },
       czOn: cat === 'cz' ? 'true' : 'false', cutsOn: cat === 'cuts' ? 'true' : 'false',
       czC: cat === 'cz' ? '#fff' : '#888', czBg: cat === 'cz' ? 'linear-gradient(180deg,#e2504a,#c42e2a)' : 'transparent', cutsC: cat === 'cuts' ? '#fff' : '#888', cutsBg: cat === 'cuts' ? 'linear-gradient(180deg,#e2504a,#c42e2a)' : 'transparent',
-      catNote: 'כל דקה בחבילה שווה לדקה אחת של אודיו שעובד, ונספרת רק בסוג שבחרתם. הדקות שתקנו ישמשו ' + CAT_ONLY[cat] + '.', tabSubs: () => this.setState({ tab: 'subs' }), tabCredits: () => this.setState({ tab: 'credits' }), tsColor: s.tab === 'subs' ? '#fff' : '#949494', tsLine: s.tab === 'subs' ? '#d93a35' : 'transparent', tcColor: s.tab === 'credits' ? '#fff' : '#949494', tcLine: s.tab === 'credits' ? '#d93a35' : 'transparent',
+      catNote: 'דקה בחבילה היא דקה אחת של אודיו שעובד, ומשמשת ' + CAT_ONLY[cat] + '.', tabSubs: () => this.setState({ tab: 'subs' }), tabCredits: () => this.setState({ tab: 'credits' }), tsColor: s.tab === 'subs' ? '#fff' : '#949494', tsLine: s.tab === 'subs' ? '#d93a35' : 'transparent', tcColor: s.tab === 'credits' ? '#fff' : '#949494', tcLine: s.tab === 'credits' ? '#d93a35' : 'transparent',
       mColor: s.yearly ? '#888' : '#fff', mBg: mm.bg, mBd: mm.bd, yColor: s.yearly ? '#fff' : '#888', yBg: ym.bg, yBd: ym.bd
     };
   }
