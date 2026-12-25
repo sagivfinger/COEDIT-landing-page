@@ -181,7 +181,6 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <p><b>₪99</b> / חודש</p>
 <p>מחויב חודשית</p>
 <p><a href="store.dc.html#pay?plan=NOOB&amp;yearly=0">בחירת NOOB ולתשלום</a></p>
-<p><a href="store.dc.html#pay?plan=NOOB&amp;yearly=0&amp;pack=30&amp;cat=cz">הבחירה למתחילים: NOOB + 30 דקות נוספות, ₪158 בחודש הראשון</a></p>
 <p>Aa <b>30</b> דק' כתוביות וזומים</p>
 <p>✂ <b>90</b> דק' Smart Cuts + חיתוך רגיל</p>
 <p>+ <b>COFRAMES</b> במתנה בכל רכישה</p>
@@ -438,7 +437,6 @@ input[type=range]{accent-color:#d93a35;width:100%}
           </div>
           <div style="padding:22px 28px 28px;display:flex;flex-direction:column;gap:0;flex:1">
             <a href="{{ t.cartHref }}" onClick="{{ t.click }}" style="display:block;text-align:center;font-weight:800;font-size:19px;padding:16px;border-radius:12px;color:#fff;background:{{ t.btnBg }};border:1px solid {{ t.btnBd }};box-shadow:{{ t.btnSh }}">בחירת {{ t.name }} ולתשלום</a>
-            <sc-if value="{{ t.isNoob }}" hint-placeholder-val="{{ false }}"><a href="{{ sugg.href }}" onClick="{{ sugg.click }}" style="display:block;text-align:center;margin-top:10px;padding:11px 12px;border-radius:10px;border:1px dashed #5a2220;background:#1f1414;color:#ddd;font-size:14px;font-weight:700;line-height:1.5;transition:border-color .2s ease" style-hover="border-color:#d93a35;color:#fff"><span style="color:#ff6b64">הבחירה למתחילים:</span> NOOB + {{ sugg.packN }} דקות נוספות, ₪{{ sugg.total }} בחודש הראשון</a></sc-if>
             <div style="display:flex;flex-direction:column;gap:12px;padding:22px 0">
               <div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#2a1716;border:1px solid #5a2220;color:#e2504a;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center">Aa</span><span style="font-size:15px;font-weight:700;color:#ddd"><b dir="ltr" style="color:#fff">{{ t.cap }}</b> דק' כתוביות וזומים</span></div>
               <div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#2a1716;border:1px solid #5a2220;color:#e2504a;font-size:14px;display:flex;align-items:center;justify-content:center">✂</span><span style="font-size:15px;font-weight:700;color:#ddd"><b dir="ltr" style="color:#fff">{{ t.cuts }}</b> דק' Smart Cuts + חיתוך רגיל</span></div>
@@ -833,8 +831,6 @@ class Component extends DCLogic {
     const pIdx = Math.min(Math.max(0, catPacks.length - 1), Math.max(0, s.packIdx ?? 1));
     const packs = catPacks.map(([n, p], i) => ({ key: n + ':' + cat, n: n.toLocaleString('en-US'), aria: n + ' דקות, ₪' + p, on: i === pIdx ? 'true' : 'false', pick: () => this.setState({ packIdx: i }), best: i === catPacks.length - 1, c: i === pIdx ? '#fff' : '#aaa', bg: i === pIdx ? '#1f1414' : '#1a1a1a', bd: i === pIdx ? '#d93a35' : '#2a2a2a' }));
     const sel = (([n, p]) => ({ n: n.toLocaleString('en-US'), price: p, per: (Math.round(p / (n || 1) * 100 + 1e-9) / 100).toFixed(2), example: 'בערך ' + Math.floor(n / 3) + ' סרטונים של 3 דקות', aria: n + ' דקות, ₪' + p, cartHref: 'store.dc.html#pay?pack=' + n + '&cat=' + cat, click: () => this.track('cta_click', { cta: 'pack', pack: n + ':' + cat }) }))(catPacks[pIdx] || [0, 0]);
-    const sgP = SITE_PLANS.find(t => t.name === 'NOOB') || SITE_PLANS[0], sgK = ((CFG.creditPacks || {}).cz || [])[0] || [0, 0];
-    const sugg = { cap: sgP.cap, cuts: sgP.cuts, plan: sgP.m, packN: sgK[0], pack: sgK[1], total: sgP.m + sgK[1], href: 'store.dc.html#pay?plan=' + sgP.name + '&yearly=0&pack=' + sgK[0] + '&cat=cz', click: () => this.track('cta_click', { cta: 'starter_cart' }) };
     const faqData = [
       ['זה מתאים גם למי שרק מתחיל לערוך?', 'כן. בפעם הראשונה לא צריך לשנות שום הגדרה: פותחים את הפאנל ומאשרים. מסלול NOOB נועד בדיוק לזה.'],
       ['COEDIT חותך משהו בלי שאראה?', 'לא. לפני כל שינוי תראו תצוגה מקדימה, ציר זמן עם החיתוכים או תמליל עם המילים שסומנו. אפשר לבטל סימון, לשנות הגדרות, ולאשר רק כשזה נראה לכם נכון.'],
@@ -903,7 +899,6 @@ class Component extends DCLogic {
       tiers, packs, faqs,
       sel, packIdx: pIdx, packMax: Math.max(0, catPacks.length - 1), setPackIdx: e => this.setState({ packIdx: +e.target.value }),
       yPct: (() => { const a = SITE_PLANS.map(p => yearPct(p.m)); return a.every(x => x === a[0]) ? a[0] : Math.min(...a); })(),
-      sugg,
       hasOffer: !!OFFER_LINE, offerText: OFFER_LINE, offerShort: OFFER_LINE ? (OFFER.short || '').replace('{deadline}', offerDeadline()) : '', offerSentence: OFFER_LINE ? OFFER_LINE + '.' : '', offerCardTitle: OFFER_LINE || 'COFRAMES',
       trialOpen: !!s.trialOpen, emailMode: true,
       trialSentOk: s.trialSend === 'sent', showGuide: () => this.showGuide(), openTrial: () => this.openTrial('hero'), ctaPlans: () => this.track('cta_click', { cta: 'plans' }), ctaPartners: () => this.track('cta_click', { cta: 'partners' }), ctaTrial: e => { e.preventDefault(); const t = e.currentTarget, sec = t && t.closest && t.closest('section,header'); this.openTrial(sec ? (sec.id || (sec.tagName === 'HEADER' ? 'hero' : 'section')) : 'bar'); }, closeTrial: () => this.closeTrial(),
