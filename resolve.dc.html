@@ -425,9 +425,9 @@ input[type=range]{accent-color:#d93a35;width:100%}
       </div>
       <sc-if value="{{ trialFormShown }}" hint-placeholder-val="{{ true }}">
         <form onSubmit="{{ submitTrialEmail }}" novalidate style="display:flex;flex-wrap:wrap;gap:8px">
-          <input id="trial-email" type="email" name="email" required autocomplete="email" inputmode="email" dir="ltr" placeholder="you@example.com" aria-label="כתובת מייל" style="flex:1 1 220px;min-width:0;font:inherit;font-size:16px;color:#fff;background:#0f0f0f;border:1.5px solid #333;border-radius:9px;padding:13px 14px;outline:none" style-focus="border-color:#e2504a">
-          <button type="submit" disabled="{{ trialSending }}" style="flex:none;font-family:Assistant;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:16px;padding:13px 24px;border:none;border-radius:9px;box-shadow:0 0 24px rgba(220,60,55,.35)">{{ trialSubmitLabel }}</button>
-          <label style="flex:1 1 100%;display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#aaa;line-height:1.6;cursor:pointer;margin-top:2px"><input id="trial-offers" type="checkbox" defaultChecked="{{ true }}" style="margin:2px 0 0;flex:none"><span>שלחו לי גם הטבות ועדכונים מCOEDIT. אפשר להסיר בכל רגע.</span></label>
+          <input id="trial-email" type="email" name="email" required autocomplete="email" inputmode="email" dir="ltr" placeholder="you@example.com" aria-label="כתובת מייל" style="flex:1 1 100%;min-width:0;font:inherit;font-size:16px;color:#fff;background:#0f0f0f;border:1.5px solid #333;border-radius:9px;padding:13px 14px;outline:none" style-focus="border-color:#e2504a">
+          <label style="flex:1 1 100%;display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#aaa;line-height:1.6;cursor:pointer;margin:2px 0 4px;padding:4px 0"><input id="trial-offers" type="checkbox" defaultChecked="{{ true }}" style="margin:2px 0 0;flex:none;width:18px;height:18px;accent-color:#e2504a"><span>שלחו לי גם הטבות ועדכונים מCOEDIT. אפשר להסיר בכל רגע.</span></label>
+          <button type="submit" disabled="{{ trialSending }}" style="flex:1 1 100%;font-family:Assistant;cursor:pointer;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:16px;padding:13px 24px;border:none;border-radius:9px;box-shadow:0 0 24px rgba(220,60,55,.35)">{{ trialSubmitLabel }}</button>
         </form>
       </sc-if>
       <sc-if value="{{ trialMsgShown }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:15px;line-height:1.6;color:{{ trialMsgColor }}">{{ trialMsg }}</span></sc-if>
@@ -564,7 +564,7 @@ class Component extends DCLogic {
     const refToken = (W().COEDIT_REF || {}).token || null;
     const utm = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (attr[k]) utm[k] = attr[k]; });
     fetch(TRIAL_SIGNUP_API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, source, audience: attr.for || null, utm, offer_token: offerToken, ref_token: refToken, marketing: !!(document.getElementById('trial-offers') || {}).checked, page: 'resolve' }) })
+      body: JSON.stringify({ email, source, audience: attr.for || null, utm, offer_token: offerToken, ref_token: refToken, marketing_preticked: true, marketing: !!(document.getElementById('trial-offers') || {}).checked, page: 'resolve' }) })
       .then(r => r.json().catch(() => ({})).then(j => {
         if (r.ok && TRIAL_MSG[j.status]) return done(j.status);
         const err = j && j.detail && j.detail.error;
