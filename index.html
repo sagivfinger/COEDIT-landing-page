@@ -174,6 +174,7 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <p>₪99 19% הנחה</p>
 <p><b>₪80</b> / חודש</p>
 <p>מחויב חודשית</p>
+<p>במקום ₪137 בחבילות</p>
 <p><a href="store.dc.html#pay?plan=NOOB&amp;yearly=0">בחירת NOOB ולתשלום</a></p>
 <p>Aa <b>30</b> דק' כתוביות וזומים</p>
 <p>✂ <b>90</b> דק' Smart Cuts + חיתוך רגיל</p>
@@ -182,12 +183,14 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <p>לעורכים שעובדים על זה כל יום</p>
 <p>₪179 10% הנחה</p>
 <p><b>₪160</b> / חודש</p>
+<p>במקום ₪356 בחבילות</p>
 <p><a href="store.dc.html#pay?plan=PRO&amp;yearly=0">בחירת PRO ולתשלום</a></p>
 <p>Aa <b>90</b> דק' כתוביות וזומים</p>
 <p>✂ <b>300</b> דק' Smart Cuts + חיתוך רגיל</p>
 <p>לאולפנים ועורכים בנפח גבוה</p>
 <p>₪349 9% הנחה</p>
 <p><b>₪315</b> / חודש</p>
+<p>במקום ₪1,156 בחבילות</p>
 <p><a href="store.dc.html#pay?plan=HACKER&amp;yearly=0">בחירת HACKER ולתשלום</a></p>
 <p>Aa <b>500</b> דק' כתוביות וזומים</p>
 <p>✂ <b>1,000</b> דק' Smart Cuts + חיתוך רגיל</p>
@@ -435,6 +438,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
             </div>
             <sc-if value="{{ t.showSave }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:13px;color:#949494;margin-top:2px"><s dir="ltr" style="font-size:20px;font-weight:700;color:#b5b5b5;text-decoration-color:#e2504a;text-decoration-thickness:2px">{{ t.strike }}</s><span style="font-size:16px;font-weight:800;white-space:nowrap;background:#d93a35;color:#fff;padding:3px 11px;border-radius:999px">{{ t.pct }}</span><span>{{ t.strikeLabel }}</span></div></sc-if>
             <span style="font-size:13px;color:#949494">{{ t.billNote }}</span>
+            <sc-if value="{{ t.showInstead }}" hint-placeholder-val="{{ false }}"><span data-instead style="font-size:14px;font-weight:700;color:#cfcfcf">{{ t.instead }}</span></sc-if>
           </div>
           <div style="padding:22px 28px 28px;display:flex;flex-direction:column;gap:0;flex:1">
             <a href="{{ t.cartHref }}" onClick="{{ t.click }}" style="display:block;text-align:center;font-weight:800;font-size:19px;padding:16px;border-radius:12px;color:#fff;background:{{ t.btnBg }};border:1px solid {{ t.btnBd }};box-shadow:{{ t.btnSh }}">בחירת {{ t.name }} ולתשלום</a>
@@ -820,9 +824,10 @@ class Component extends DCLogic {
     const recNote = total > 1000 ? 'יותר מ1,000 דקות בחודש? HACKER + חבילת קרדיטים.' : 'לפי דקות חומר גלם לחיתוך בחודש. הערכה: 10 דקות עבודה לסרטון עם COEDIT.';
     const hours = Math.max(0, s.videos * (s.manual - 10) / 60);
     const base = SITE_PLANS;
-    const tiers = base.map((t, i) => ({ ...t, isNoob: t.name === 'NOOB', rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#pay?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), ...(() => { const now = s.yearly ? yearAg(t.m) : Math.round(t.m * 100), ag = s.anim ? s.anim[t.name] : now; return { priceText: '₪' + ils(now), digits: [...Math.floor(ag / 100).toLocaleString('en-US')].map(c => ({ c })), agorot: !s.anim && now % 100 ? '.' + String(now % 100).padStart(2, '0') : '' }; })(), delay: (0.1 + i * 0.05) + 's', match: false, showSave: s.yearly, save: ils(Math.round(t.m * 100) * 12 - yearAg(t.m)),
+    const tiers = base.map((t, i) => ({ ...t, isNoob: t.name === 'NOOB', rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#pay?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), ...(() => { const now = s.yearly ? yearAg(t.m) : Math.round(t.m * 100), ag = s.anim ? s.anim[t.name] : now; return { priceText: '₪' + ils(now), digits: [...Math.floor(ag / 100).toLocaleString('en-US')].map(c => ({ c })), agorot: !s.anim && now % 100 ? '.' + String(now % 100).padStart(2, '0') : '' }; })(), delay: (0.1 + i * 0.05) + 's', match: false, showSave: s.yearly, save: ils(Math.round((t.was || t.m) * 100) * 12 - yearAg(t.m)),
       // Yearly: the big number is the yearly charge; crossed out beside it, 12 monthly payments.
-      per: s.yearly ? '/ שנה' : '/ חודש', strike: '₪' + ils(Math.round(t.m * 100) * 12), strikeLabel: '12 חודשים במנוי חודשי', pct: yearPct(t.m) + '% הנחה',
+      per: s.yearly ? '/ שנה' : '/ חודש', strike: '₪' + ils(Math.round((t.was || t.m) * 100) * 12), strikeLabel: t.was ? '12 חודשים במחיר הקודם' : '12 חודשים במנוי חודשי', pct: (t.was ? Math.floor((t.was * 1200 - yearAg(t.m)) / (t.was * 1200) * 100 + 1e-6) : yearPct(t.m)) + '% הנחה',
+      showInstead: !s.yearly && PACK_COST[t.name] > t.m, instead: 'במקום ₪' + ils(PACK_COST[t.name] * 100) + ' בחבילות',
       showWas: !s.yearly && t.was > 0, wasText: '₪' + ils(Math.round(t.was * 100)), wasPct: Math.floor((t.was - t.m) / t.was * 100 + 1e-6) + '% הנחה',
       showPacks: !s.yearly && PACK_COST[t.name] > t.m && !!PRICING_TEXT.monthlySave, hasPackLine: !!PRICING_TEXT.monthlyPacks,
       packSave: (PRICING_TEXT.monthlySave || '').replace('{save}', ils(Math.round((PACK_COST[t.name] - t.m) * 100))).replace('{packs}', ils(PACK_COST[t.name] * 100)), packLine: (PRICING_TEXT.monthlyPacks || '').replace('{packs}', ils(PACK_COST[t.name] * 100)).replace('{save}', ils(Math.round((PACK_COST[t.name] - t.m) * 100))),
