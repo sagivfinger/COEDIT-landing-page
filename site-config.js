@@ -41,9 +41,9 @@ window.COEDIT_CONFIG = {
     bar: 'מחירי השקה וCOFRAMES מתנה',
     // The same on narrow screens (SiteNav falls back to 'COFRAMES במתנה' without it).
     barShort: 'מחירי השקה וCOFRAMES מתנה',
-    // false = the bar shows no countdown. It comes back by itself while priceRise is on, counting
+    // false = the bar shows no countdown. true = each visitor's own COFRAMES countdown, as before.
     // to that one day. (A countdown that restarts must not sit beside the words "מחירי השקה".)
-    clock: false,
+    clock: true,
     // The visitor's window, in hours (the Cloud's COEDIT_COFRAMES_OFFER_HOURS decides what is granted).
     personalHours: 72,
     // When a visitor's hours end, a new period of the same length starts for them, on their own clock
