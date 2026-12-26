@@ -41,6 +41,9 @@ window.COEDIT_CONFIG = {
     bar: 'מחירי השקה וCOFRAMES מתנה',
     // The same on narrow screens (SiteNav falls back to 'COFRAMES במתנה' without it).
     barShort: 'מחירי השקה וCOFRAMES מתנה',
+    // false = the bar shows no countdown. It comes back by itself while priceRise is on, counting
+    // to that one day. (A countdown that restarts must not sit beside the words "מחירי השקה".)
+    clock: false,
     // The visitor's window, in hours (the Cloud's COEDIT_COFRAMES_OFFER_HOURS decides what is granted).
     personalHours: 72,
     // When a visitor's hours end, a new period of the same length starts for them, on their own clock
@@ -99,6 +102,7 @@ window.COEDIT_CONFIG = {
   // ⚠ The Cloud's plans (cloud/app/billing/plans.py) must change at the same moment.
   // null = no planned rise.
   priceRise: {
+    on: false,                          // ✏️ true once the day is chosen AND the Cloud changes at the same moment
     at: '2026-12-30T00:00:00+02:00',    // the first moment of the new prices
     until: '29.12 בחצות',               // how the last moment of the current prices is written
     from: '30.12',                      // how the first day of the new prices is written
@@ -112,6 +116,8 @@ window.COEDIT_CONFIG = {
   pricingText: {
     monthlySave:  '',   // off: the row is hidden. To show it again: 'חוסכים ₪{save} בחודש'
     monthlyPacks: 'בחבילות זה היה עולה ₪{packs}',
+    // The plain line under the monthly price: "במקום ₪356 בחבילות". false hides it.
+    monthlyInstead: false,
   },
 
   // ── Credit packs: [credits, price in ₪ incl. VAT], per category, smallest first ────────────
@@ -171,10 +177,10 @@ window.COEDIT_CONFIG = {
 // Once the day has come, the coming prices ARE the plan prices, on every page that reads this file.
 (function () {
   var c = window.COEDIT_CONFIG, r = c && c.priceRise, t = r && Date.parse(r.at);
-  if (!r || !t || !r.plans) { if (c) c.priceRise = null; return; }
+  if (!r || !r.on || !t || !r.plans) { if (c) c.priceRise = null; return; }
   // While a rise is planned, the top bar counts to that one moment for everyone (site-offer.js),
   // and once it has passed the gift and the bar are gone with the launch prices.
-  if (Date.now() < t) { r.atMs = t; if (c.offer) c.offer.until = t; return; }
+  if (Date.now() < t) { r.atMs = t; if (c.offer) { c.offer.until = t; c.offer.clock = true; } return; }
   if (c.offer) c.offer.ended = true;
   (c.plans || []).forEach(function (p) { if (r.plans[p.name]) { p.monthly = r.plans[p.name]; delete p.was; } });
   c.priceRise = null;

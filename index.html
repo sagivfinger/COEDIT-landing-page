@@ -171,26 +171,23 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <section><h2>2 פלאגינים במחיר של סרטון אחד</h2>
 <p>מנוי עם דקות שמתחדשות כל חודש, או <a href="#credits">חבילת דקות חד פעמית בלי מנוי</a> .</p>
 <p>למי שרק מתחיל</p>
-<p>₪150 אחרי ההשקה 46% הנחת השקה</p>
+<p>₪99 19% הנחה</p>
 <p><b>₪80</b> / חודש</p>
 <p>מחויב חודשית</p>
-<p>במקום ₪137 בחבילות</p>
 <p><a href="store.dc.html#pay?plan=NOOB&amp;yearly=0">בחירת NOOB ולתשלום</a></p>
 <p>Aa <b>30</b> דק' כתוביות וזומים</p>
 <p>✂ <b>90</b> דק' Smart Cuts + חיתוך רגיל</p>
 <p>+ <b>COFRAMES</b> במתנה בכל רכישה</p>
 <p>מומלץ</p>
 <p>לעורכים שעובדים על זה כל יום</p>
-<p>₪250 אחרי ההשקה 36% הנחת השקה</p>
+<p>₪179 10% הנחה</p>
 <p><b>₪160</b> / חודש</p>
-<p>במקום ₪356 בחבילות</p>
 <p><a href="store.dc.html#pay?plan=PRO&amp;yearly=0">בחירת PRO ולתשלום</a></p>
 <p>Aa <b>90</b> דק' כתוביות וזומים</p>
 <p>✂ <b>300</b> דק' Smart Cuts + חיתוך רגיל</p>
 <p>לאולפנים ועורכים בנפח גבוה</p>
-<p>₪430 אחרי ההשקה 26% הנחת השקה</p>
+<p>₪349 9% הנחה</p>
 <p><b>₪315</b> / חודש</p>
-<p>במקום ₪1,156 בחבילות</p>
 <p><a href="store.dc.html#pay?plan=HACKER&amp;yearly=0">בחירת HACKER ולתשלום</a></p>
 <p>Aa <b>500</b> דק' כתוביות וזומים</p>
 <p>✂ <b>1,000</b> דק' Smart Cuts + חיתוך רגיל</p>
@@ -447,7 +444,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
               <div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#2a1716;border:1px solid #5a2220;color:#e2504a;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center">Aa</span><span style="font-size:15px;font-weight:700;color:#ddd"><b dir="ltr" style="color:#fff">{{ t.cap }}</b> דק' כתוביות וזומים</span></div>
               <div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#2a1716;border:1px solid #5a2220;color:#e2504a;font-size:14px;display:flex;align-items:center;justify-content:center">✂</span><span style="font-size:15px;font-weight:700;color:#ddd"><b dir="ltr" style="color:#fff">{{ t.cuts }}</b> דק' Smart Cuts + חיתוך רגיל</span></div>
               <div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#2a1716;border:1px solid #5a2220;color:#e2504a;font-size:18px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center">+</span><span style="font-size:15px;font-weight:700;color:#ddd"><b style="color:#fff">COFRAMES</b> במתנה בכל רכישה</span></div>
-              <sc-if value="{{ t.showSave }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center">₪</span><span style="font-size:15px;font-weight:700;color:#5fd068">חוסכים ₪{{ t.save }} בשנה</span></div></sc-if>
+              <sc-if value="{{ t.showGreen }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center">₪</span><span style="font-size:15px;font-weight:700;color:#5fd068">חוסכים ₪{{ t.save }} בשנה</span></div></sc-if>
               <sc-if value="{{ t.showPacks }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:12px"><span style="width:30px;height:30px;flex:none;border-radius:7px;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center">₪</span><span style="display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:700;color:#5fd068">{{ t.packSave }}</span><sc-if value="{{ t.hasPackLine }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;font-weight:600;color:#5fd068;opacity:.75">{{ t.packLine }}</span></sc-if></span></div></sc-if>
             </div>
           </div>
@@ -834,7 +831,7 @@ class Component extends DCLogic {
       // Yearly: the big number is the yearly charge; crossed out beside it, 12 monthly payments.
       per: s.yearly ? '/ שנה' : '/ חודש', strike: '₪' + ils(Math.round((t.was || t.m) * 100) * 12), strikeLabel: t.was ? '12 חודשים במחיר הקודם' : '12 חודשים במנוי חודשי', pct: (t.was ? Math.floor((t.was * 1200 - yearAg(t.m)) / (t.was * 1200) * 100 + 1e-6) : yearPct(t.m)) + '% הנחה',
       showNext: !!(RISE && t.next), nextPct: t.next ? Math.floor((t.next - t.m) / t.next * 100 + 1e-6) + '% הנחת השקה' : '', nextText: RISE && t.next ? '₪' + ils(s.yearly ? yearAg(t.next) : Math.round(t.next * 100)) : '',
-      showInstead: !s.yearly && PACK_COST[t.name] > t.m, instead: 'במקום ₪' + ils(PACK_COST[t.name] * 100) + ' בחבילות',
+      showInstead: !s.yearly && PACK_COST[t.name] > t.m && PRICING_TEXT.monthlyInstead !== false, showGreen: s.yearly && !t.was && !(RISE && t.next), instead: 'במקום ₪' + ils(PACK_COST[t.name] * 100) + ' בחבילות',
       showWas: !s.yearly && t.was > 0, wasText: '₪' + ils(Math.round(t.was * 100)), wasPct: Math.floor((t.was - t.m) / t.was * 100 + 1e-6) + '% הנחה',
       showPacks: !s.yearly && PACK_COST[t.name] > t.m && !!PRICING_TEXT.monthlySave, hasPackLine: !!PRICING_TEXT.monthlyPacks,
       packSave: (PRICING_TEXT.monthlySave || '').replace('{save}', ils(Math.round((PACK_COST[t.name] - t.m) * 100))).replace('{packs}', ils(PACK_COST[t.name] * 100)), packLine: (PRICING_TEXT.monthlyPacks || '').replace('{packs}', ils(PACK_COST[t.name] * 100)).replace('{save}', ils(Math.round((PACK_COST[t.name] - t.m) * 100))),
