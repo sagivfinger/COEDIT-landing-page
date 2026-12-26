@@ -546,10 +546,8 @@ input[type=range]{accent-color:#d93a35;width:100%}
 
     <sc-if value="{{ emailMode }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:8px;padding-left:40px">
-        <span style="font-size:13px;font-weight:800;color:#e2504a;letter-spacing:.02em">ניסיון חינם · בלי כרטיס אשראי</span>
         <h2 id="trial-title" style="margin:0;font-size:clamp(26px,3.6vw,34px);font-weight:900;line-height:1.15">נסו את COEDIT בחינם</h2>
-        <p style="margin:0;font-size:16px;color:#aaa;line-height:1.6">השאירו מייל ונשלח לכם מפתח ניסיון ומדריך התקנה. מקבלים 5 דקות כתוביות וזומים ו10 דקות חיתוכים.</p>
-        <p style="margin:0;font-size:14px;font-weight:700;color:#ddd;line-height:1.6">שימו לב: COEDIT מותקן על מחשב ולא על טלפון. בDaVinci Resolve הוא עובד כרגע רק בWindows.</p>
+        <p style="margin:0;font-size:16px;color:#aaa;line-height:1.6">נשלח לכם למייל מפתח ניסיון ומדריך התקנה. בלי כרטיס אשראי.</p>
       </div>
       <sc-if value="{{ trialFormShown }}" hint-placeholder-val="{{ true }}">
         <form onSubmit="{{ submitTrialEmail }}" novalidate style="display:flex;flex-wrap:wrap;gap:8px">
@@ -559,7 +557,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
         </form>
       </sc-if>
       <sc-if value="{{ trialMsgShown }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:15px;line-height:1.6;color:{{ trialMsgColor }}">{{ trialMsg }}</span></sc-if>
-      <span style="font-size:12px;color:#949494;line-height:1.6">המייל משמש לשליחת המפתח ומדריך ההתקנה. <a href="privacy/" style="color:#888;text-decoration:underline">מדיניות פרטיות</a></span>
+      <span style="font-size:13px;color:#949494;line-height:1.6">COEDIT מותקן על מחשב, לא על טלפון. בDaVinci Resolve כרגע רק בWindows. <a href="privacy/" style="color:#888;text-decoration:underline;white-space:nowrap">מדיניות פרטיות</a></span>
     </sc-if>
   </div>
 </div>
