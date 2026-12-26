@@ -90,6 +90,19 @@ window.COEDIT_CONFIG = {
     { name: 'HACKER', who: 'לאולפנים ועורכים בנפח גבוה',   monthly: 315, was: 349, captions: 500, cuts: 1000 },
   ],
 
+  // ── The day the plan prices go up ────────────────────────────────────────────────────────
+  // ONE moment for every visitor (Israel time), never per visitor and never restarting. Until then
+  // the pages show the prices above, a countdown, and the coming price on each card. From that
+  // moment every page shows the coming prices as the plan prices, with nothing crossed out.
+  // ⚠ The Cloud's plans (cloud/app/billing/plans.py) must change at the same moment.
+  // null = no planned rise.
+  priceRise: {
+    at: '2026-12-30T00:00:00+02:00',    // the first moment of the new prices
+    until: '29.12 בחצות',               // how the last moment of the current prices is written
+    from: '30.12',                      // how the first day of the new prices is written
+    plans: { NOOB: 150, PRO: 250, HACKER: 430 },   // ✏️ the coming monthly prices
+  },
+
   // ── Wording on the plan cards (home page, monthly view) ──────────────────────────────────
   // ✏️ The row that compares a plan with buying the same minutes as one-time packs. The amounts are
   // calculated: {save} = the packs' price less the plan's monthly price, {packs} = the packs' price.
@@ -153,3 +166,11 @@ window.COEDIT_CONFIG = {
     title: 'COEDIT בנוי לסוג התוכן שלכם',
   },
 };
+// Once the day has come, the coming prices ARE the plan prices, on every page that reads this file.
+(function () {
+  var c = window.COEDIT_CONFIG, r = c && c.priceRise, t = r && Date.parse(r.at);
+  if (!r || !t || !r.plans) { if (c) c.priceRise = null; return; }
+  if (Date.now() < t) { r.atMs = t; return; }
+  (c.plans || []).forEach(function (p) { if (r.plans[p.name]) { p.monthly = r.plans[p.name]; delete p.was; } });
+  c.priceRise = null;
+})();
