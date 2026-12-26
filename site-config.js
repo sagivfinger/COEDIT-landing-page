@@ -93,7 +93,7 @@ window.COEDIT_CONFIG = {
   // calculated: {save} = the packs' price less the plan's monthly price, {packs} = the packs' price.
   // '' hides a line.
   pricingText: {
-    monthlySave:  'חוסכים ₪{save} בחודש',
+    monthlySave:  '',   // off: the row is hidden. To show it again: 'חוסכים ₪{save} בחודש'
     monthlyPacks: 'בחבילות זה היה עולה ₪{packs}',
   },
 
