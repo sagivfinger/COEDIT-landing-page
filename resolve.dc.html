@@ -163,7 +163,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
       <h1 style="margin:0;font-size:clamp(38px,4.7vw,64px);font-weight:900;line-height:1.02;letter-spacing:-.02em">{{ h1a }}<sc-if value="{{ hasH1b }}" hint-placeholder-val="{{ false }}"><br><span style="color:#e2504a">{{ h1b }}</span></sc-if></h1>
       <!-- The short line under the headline (the default page; an audience page has its own red second line instead). -->
       <sc-if value="{{ hasHeroLine }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:clamp(18px,1.7vw,22px);font-weight:700;line-height:1.4;color:#ff6b64;max-width:520px;text-wrap:balance">{{ heroLine }}</p></sc-if>
-      <p style="margin:0;font-size:19px;line-height:1.6;color:#bbb;max-width:520px;text-wrap:pretty">לוחצים על כפתור, והוא חותך את השתיקות ואת הטייקים הכפולים ושם כתוביות בעברית וזומים על הטיימליין שלכם בדווינצ'י.</p>
+      <p style="margin:0;font-size:19px;line-height:1.6;color:#bbb;max-width:520px;text-wrap:pretty">לוחצים על כפתור, והוא חותך את השתיקות ואת הטייקים הכפולים ושם כתוביות מעוצבות בעברית וזומים על הטיימליין שלכם בדווינצ'י.</p>
       <!-- The Hebrew captions line: site-config.js heroCaptionsLine. -->
       <sc-if value="{{ hasCapLine }}" hint-placeholder-val="{{ true }}"><div style="display:inline-flex;align-items:center;gap:10px;align-self:flex-start;max-width:100%;background:#1f1414;border:1px solid #5a2220;border-radius:999px;padding:6px 8px 6px 16px;font-size:15px;line-height:1.35;font-weight:700;color:#fff"><span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 9px;border-radius:999px;background:#d93a35;font-size:12px;font-weight:800">עב</span>{{ capLine }}</div></sc-if>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
@@ -796,7 +796,7 @@ class Component extends DCLogic {
       // Hero (site-config.js + the ?for= audience)
       h1a: (AUD.h1 && AUD.h1[0]) || 'יש לכם חומר גלם שאין לכם כוח לערוך?', h1b: (AUD.h1 && AUD.h1[1]) || '', hasH1b: !!(AUD.h1 && AUD.h1[1]),
       heroLine: 'הפלאגין עובד בפרימייר באפטר אפקטס ובדווינצ\'י', hasHeroLine: !(AUD.h1 && AUD.h1[0]),
-      heroSub: AUD.sub || 'COEDIT מוחק לכם את השתיקות והטייקים הגרועים בלחיצה אחת ואתם ממשיכים משם. יש בו גם כתוביות בעברית וזומים עם סאונד.',
+      heroSub: AUD.sub || 'COEDIT מוחק לכם את השתיקות והטייקים הגרועים בלחיצה אחת ואתם ממשיכים משם. יש בו גם כתוביות מעוצבות בעברית וזומים עם סאונד.',
       hasCapLine: !!CFG.heroCaptionsLine, capLine: CFG.heroCaptionsLine || '',
       heroVideoOn: !!s.heroVideoOn, heroPlayShown: !s.heroVideoOn && W().innerWidth < 700, heroCursor: s.heroVideoOn ? 'default' : 'pointer', heroVideoPlay: () => { if (!s.heroVideoOn) this.setState({ heroVideoOn: true }); },
       heroPosterBg: 'center/cover no-repeat url(' + (AUD.heroVideo && HERO_VIDEO === AUD.heroVideo ? 'https://i.ytimg.com/vi/' + HERO_VIDEO + '/hqdefault.jpg' : '') + ')',

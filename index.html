@@ -147,7 +147,7 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <header><p><a href="#reviews">עורכי וידאו ממליצים על COEDIT</a></p>
 <h1>יש לכם חומר גלם שאין לכם כוח לערוך?</h1>
 <p>הפלאגין עובד בפרימייר באפטר אפקטס ובדווינצ'י</p>
-<p>COEDIT מוחק לכם את השתיקות והטייקים הגרועים בלחיצה אחת ואתם ממשיכים משם. יש בו גם כתוביות בעברית וזומים עם סאונד.</p>
+<p>COEDIT מוחק לכם את השתיקות והטייקים הגרועים בלחיצה אחת ואתם ממשיכים משם. יש בו גם כתוביות מעוצבות בעברית וזומים עם סאונד.</p>
 <p><a href="#trial">נסו בחינם עכשיו</a></p>
 <p>תואם Premiere Pro, After Effects וDaVinci Resolve</p>
 <p>ניסיון חינם בלי כרטיס אשראי</p></header>
@@ -896,7 +896,7 @@ class Component extends DCLogic {
       // Hero (site-config.js + the ?for= audience)
       h1a: (AUD.h1 && AUD.h1[0]) || 'יש לכם חומר גלם שאין לכם כוח לערוך?', h1b: (AUD.h1 && AUD.h1[1]) || '', hasH1b: !!(AUD.h1 && AUD.h1[1]),
       heroLine: 'הפלאגין עובד בפרימייר באפטר אפקטס ובדווינצ\'י', hasHeroLine: !(AUD.h1 && AUD.h1[0]),
-      heroSub: AUD.sub || 'COEDIT מוחק לכם את השתיקות והטייקים הגרועים בלחיצה אחת ואתם ממשיכים משם. יש בו גם כתוביות בעברית וזומים עם סאונד.',
+      heroSub: AUD.sub || 'COEDIT מוחק לכם את השתיקות והטייקים הגרועים בלחיצה אחת ואתם ממשיכים משם. יש בו גם כתוביות מעוצבות בעברית וזומים עם סאונד.',
       hasCapLine: !!CFG.heroCaptionsLine, capLine: CFG.heroCaptionsLine || '',
       heroVideoOn: !!s.heroVideoOn, heroPlayShown: !s.heroVideoOn && W().innerWidth < 700, heroCursor: s.heroVideoOn ? 'default' : 'pointer', heroVideoPlay: () => { if (!s.heroVideoOn) this.setState({ heroVideoOn: true }); },
       heroPosterBg: 'center/cover no-repeat url(' + (AUD.heroVideo && HERO_VIDEO === AUD.heroVideo ? 'https://i.ytimg.com/vi/' + HERO_VIDEO + '/hqdefault.jpg' : 'assets/hero-poster.jpg') + ')',
