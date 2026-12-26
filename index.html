@@ -171,7 +171,8 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <section><h2>2 פלאגינים במחיר של סרטון אחד</h2>
 <p>מנוי עם דקות שמתחדשות כל חודש, או <a href="#credits">חבילת דקות חד פעמית בלי מנוי</a> .</p>
 <p>למי שרק מתחיל</p>
-<p><b>₪99</b> / חודש</p>
+<p>₪99 19% הנחה</p>
+<p><b>₪80</b> / חודש</p>
 <p>מחויב חודשית</p>
 <p><a href="store.dc.html#pay?plan=NOOB&amp;yearly=0">בחירת NOOB ולתשלום</a></p>
 <p>Aa <b>30</b> דק' כתוביות וזומים</p>
@@ -179,12 +180,14 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <p>+ <b>COFRAMES</b> במתנה בכל רכישה</p>
 <p>מומלץ</p>
 <p>לעורכים שעובדים על זה כל יום</p>
-<p><b>₪179</b> / חודש</p>
+<p>₪179 10% הנחה</p>
+<p><b>₪160</b> / חודש</p>
 <p><a href="store.dc.html#pay?plan=PRO&amp;yearly=0">בחירת PRO ולתשלום</a></p>
 <p>Aa <b>90</b> דק' כתוביות וזומים</p>
 <p>✂ <b>300</b> דק' Smart Cuts + חיתוך רגיל</p>
 <p>לאולפנים ועורכים בנפח גבוה</p>
-<p><b>₪349</b> / חודש</p>
+<p>₪349 9% הנחה</p>
+<p><b>₪315</b> / חודש</p>
 <p><a href="store.dc.html#pay?plan=HACKER&amp;yearly=0">בחירת HACKER ולתשלום</a></p>
 <p>Aa <b>500</b> דק' כתוביות וזומים</p>
 <p>✂ <b>1,000</b> דק' Smart Cuts + חיתוך רגיל</p>
@@ -423,6 +426,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
               </div>
             </div>
             <p style="margin:0;font-size:15px;color:#999;line-height:1.5">{{ t.who }}</p>
+            <sc-if value="{{ t.showWas }}" hint-placeholder-val="{{ false }}"><div data-was style="display:flex;align-items:center;gap:10px;margin-top:10px;margin-bottom:-6px"><s dir="ltr" style="font-size:20px;font-weight:700;color:#b5b5b5;text-decoration-color:#e2504a;text-decoration-thickness:2px">{{ t.wasText }}</s><span style="font-size:14px;font-weight:800;white-space:nowrap;background:#d93a35;color:#fff;padding:2px 10px;border-radius:999px">{{ t.wasPct }}</span></div></sc-if>
             <div style="display:flex;align-items:baseline;gap:6px;margin-top:8px;flex-wrap:wrap">
               <!-- Every digit in its own box, kerning off: Ploni's pairs pulled some digits onto each other in the long yearly prices.
                    The boxes are for the eye; the whole price is one piece of text for screen readers and the static copy. -->
@@ -593,7 +597,7 @@ const AUD_PREVIEW = (() => { try { return new URLSearchParams(W().location.searc
 const WHO_FOR = Object.keys(AUDIENCES).filter(k => AUDIENCES[k].ready || AUD_PREVIEW).map(k => ({ key: k, ...AUDIENCES[k].card }));
 const HERO_VIDEO = /^[\w-]{6,20}$/.test(AUD.heroVideo || '') ? AUD.heroVideo : 'wZPgfeMTX3k';
 // The plans and their prices: site-config.js plans (the same list the store and the cart read).
-const SITE_PLANS = (CFG.plans || []).map(p => ({ name: p.name, who: p.who, m: p.monthly, cap: p.captions, capN: p.captions, cutsN: p.cuts, cuts: (n => Number(n).toLocaleString('en-US'))(p.cuts) }));
+const SITE_PLANS = (CFG.plans || []).map(p => ({ name: p.name, who: p.who, m: p.monthly, was: p.was > p.monthly ? p.was : 0, cap: p.captions, capN: p.captions, cutsN: p.cuts, cuts: (n => Number(n).toLocaleString('en-US'))(p.cuts) }));
 const PLAN_PRICE = Object.fromEntries(SITE_PLANS.map(p => [p.name, p.m]));
 // Yearly = 12 months less 20%, rounded down to the agora: exactly what COEDIT Cloud charges
 // (cloud/app/billing/plans.py Plan.price_agorot). Amounts in agorot; ils() shows agorot only when there are any.
@@ -819,6 +823,7 @@ class Component extends DCLogic {
     const tiers = base.map((t, i) => ({ ...t, isNoob: t.name === 'NOOB', rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#pay?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), ...(() => { const now = s.yearly ? yearAg(t.m) : Math.round(t.m * 100), ag = s.anim ? s.anim[t.name] : now; return { priceText: '₪' + ils(now), digits: [...Math.floor(ag / 100).toLocaleString('en-US')].map(c => ({ c })), agorot: !s.anim && now % 100 ? '.' + String(now % 100).padStart(2, '0') : '' }; })(), delay: (0.1 + i * 0.05) + 's', match: false, showSave: s.yearly, save: ils(Math.round(t.m * 100) * 12 - yearAg(t.m)),
       // Yearly: the big number is the yearly charge; crossed out beside it, 12 monthly payments.
       per: s.yearly ? '/ שנה' : '/ חודש', strike: '₪' + ils(Math.round(t.m * 100) * 12), strikeLabel: '12 חודשים במנוי חודשי', pct: yearPct(t.m) + '% הנחה',
+      showWas: !s.yearly && t.was > 0, wasText: '₪' + ils(Math.round(t.was * 100)), wasPct: Math.floor((t.was - t.m) / t.was * 100 + 1e-6) + '% הנחה',
       showPacks: !s.yearly && PACK_COST[t.name] > t.m && !!PRICING_TEXT.monthlySave, hasPackLine: !!PRICING_TEXT.monthlyPacks,
       packSave: (PRICING_TEXT.monthlySave || '').replace('{save}', ils(Math.round((PACK_COST[t.name] - t.m) * 100))).replace('{packs}', ils(PACK_COST[t.name] * 100)), packLine: (PRICING_TEXT.monthlyPacks || '').replace('{packs}', ils(PACK_COST[t.name] * 100)).replace('{save}', ils(Math.round((PACK_COST[t.name] - t.m) * 100))),
       billNote: s.yearly ? 'מחויב שנתית · ₪' + ils(Math.round(yearAg(t.m) / 12)) + ' לחודש' : 'מחויב חודשית',

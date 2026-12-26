@@ -82,10 +82,12 @@ window.COEDIT_CONFIG = {
   // ── Subscription plans: monthly price in ₪ incl. VAT, minutes per month ────────────────────
   // ⚠ MUST MATCH the Cloud's plans (cloud/app/billing/plans.py PLANS). Yearly = 20% off, computed
   // by the pages. Read by the main page, the Resolve page, the store and the cart drawer.
+  // was = the monthly price charged until this change; the home page shows it crossed out above the
+  // new price with the percentage off. Remove 'was' to stop showing it.
   plans: [
-    { name: 'NOOB',   who: 'למי שרק מתחיל',              monthly: 99,  captions: 30,  cuts: 90 },
-    { name: 'PRO',    who: 'לעורכים שעובדים על זה כל יום', monthly: 179, captions: 90,  cuts: 300, recommended: true },
-    { name: 'HACKER', who: 'לאולפנים ועורכים בנפח גבוה',   monthly: 349, captions: 500, cuts: 1000 },
+    { name: 'NOOB',   who: 'למי שרק מתחיל',              monthly: 80,  was: 99,  captions: 30,  cuts: 90 },
+    { name: 'PRO',    who: 'לעורכים שעובדים על זה כל יום', monthly: 160, was: 179, captions: 90,  cuts: 300, recommended: true },
+    { name: 'HACKER', who: 'לאולפנים ועורכים בנפח גבוה',   monthly: 315, was: 349, captions: 500, cuts: 1000 },
   ],
 
   // ── Wording on the plan cards (home page, monthly view) ──────────────────────────────────
