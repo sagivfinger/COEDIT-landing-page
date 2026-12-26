@@ -171,7 +171,7 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <section><h2>2 פלאגינים במחיר של סרטון אחד</h2>
 <p>מנוי עם דקות שמתחדשות כל חודש, או <a href="#credits">חבילת דקות חד פעמית בלי מנוי</a> .</p>
 <p>למי שרק מתחיל</p>
-<p>₪99 19% הנחה</p>
+<p>₪150 46% הנחה</p>
 <p><b>₪80</b> / חודש</p>
 <p>מחויב חודשית</p>
 <p><a href="store.dc.html#pay?plan=NOOB&amp;yearly=0">בחירת NOOB ולתשלום</a></p>
@@ -180,13 +180,13 @@ html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 <p>+ <b>COFRAMES</b> במתנה בכל רכישה</p>
 <p>מומלץ</p>
 <p>לעורכים שעובדים על זה כל יום</p>
-<p>₪179 10% הנחה</p>
+<p>₪250 36% הנחה</p>
 <p><b>₪160</b> / חודש</p>
 <p><a href="store.dc.html#pay?plan=PRO&amp;yearly=0">בחירת PRO ולתשלום</a></p>
 <p>Aa <b>90</b> דק' כתוביות וזומים</p>
 <p>✂ <b>300</b> דק' Smart Cuts + חיתוך רגיל</p>
 <p>לאולפנים ועורכים בנפח גבוה</p>
-<p>₪349 9% הנחה</p>
+<p>₪430 26% הנחה</p>
 <p><b>₪315</b> / חודש</p>
 <p><a href="store.dc.html#pay?plan=HACKER&amp;yearly=0">בחירת HACKER ולתשלום</a></p>
 <p>Aa <b>500</b> דק' כתוביות וזומים</p>
@@ -426,7 +426,7 @@ input[type=range]{accent-color:#d93a35;width:100%}
               </div>
             </div>
             <p style="margin:0;font-size:15px;color:#999;line-height:1.5">{{ t.who }}</p>
-            <sc-if value="{{ t.showNext }}" hint-placeholder-val="{{ false }}"><div data-next-price style="display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:10px;margin-bottom:-6px"><span dir="ltr" style="font-size:20px;font-weight:700;color:#b5b5b5">{{ t.nextText }}</span><span style="font-size:13px;font-weight:600;color:#949494;white-space:nowrap;margin-inline-start:-4px">אחרי ההשקה</span><span style="font-size:16px;font-weight:800;white-space:nowrap;background:#d93a35;color:#fff;padding:3px 12px;border-radius:999px">{{ t.nextPct }}</span></div></sc-if>
+            <sc-if value="{{ t.showNext }}" hint-placeholder-val="{{ false }}"><div data-next-price style="display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:10px;margin-bottom:-6px"><s dir="ltr" style="font-size:20px;font-weight:700;color:#b5b5b5;text-decoration-color:#e2504a;text-decoration-thickness:2px">{{ t.nextText }}</s><span style="font-size:16px;font-weight:800;white-space:nowrap;background:#d93a35;color:#fff;padding:3px 12px;border-radius:999px">{{ t.nextPct }}</span></div></sc-if>
             <sc-if value="{{ t.showWas }}" hint-placeholder-val="{{ false }}"><div data-was style="display:flex;align-items:center;gap:10px;margin-top:10px;margin-bottom:-6px"><s dir="ltr" style="font-size:20px;font-weight:700;color:#b5b5b5;text-decoration-color:#e2504a;text-decoration-thickness:2px">{{ t.wasText }}</s><span style="font-size:14px;font-weight:800;white-space:nowrap;background:#d93a35;color:#fff;padding:2px 10px;border-radius:999px">{{ t.wasPct }}</span></div></sc-if>
             <div style="display:flex;align-items:baseline;gap:6px;margin-top:8px;flex-wrap:wrap">
               <!-- Every digit in its own box, kerning off: Ploni's pairs pulled some digits onto each other in the long yearly prices.
@@ -599,7 +599,7 @@ const AUD_PREVIEW = (() => { try { return new URLSearchParams(W().location.searc
 const WHO_FOR = Object.keys(AUDIENCES).filter(k => AUDIENCES[k].ready || AUD_PREVIEW).map(k => ({ key: k, ...AUDIENCES[k].card }));
 const HERO_VIDEO = /^[\w-]{6,20}$/.test(AUD.heroVideo || '') ? AUD.heroVideo : 'wZPgfeMTX3k';
 // The plans and their prices: site-config.js plans (the same list the store and the cart read).
-const SITE_PLANS = (CFG.plans || []).map(p => ({ name: p.name, who: p.who, m: p.monthly, was: p.was > p.monthly && !CFG.priceRise ? p.was : 0, next: (CFG.priceRise && CFG.priceRise.plans[p.name]) || 0, cap: p.captions, capN: p.captions, cutsN: p.cuts, cuts: (n => Number(n).toLocaleString('en-US'))(p.cuts) }));
+const SITE_PLANS = (CFG.plans || []).map(p => ({ name: p.name, who: p.who, m: p.monthly, next: (CFG.priceRise && CFG.priceRise.plans[p.name]) || (p.after > p.monthly ? p.after : 0), was: p.was > p.monthly && !(CFG.priceRise && CFG.priceRise.plans[p.name]) && !(p.after > p.monthly) ? p.was : 0, cap: p.captions, capN: p.captions, cutsN: p.cuts, cuts: (n => Number(n).toLocaleString('en-US'))(p.cuts) }));
 // The day the prices go up (site-config.js priceRise): one moment for everyone.
 const RISE = CFG.priceRise || null;
 const riseClock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), p = n => String(n).padStart(2, '0'); return p(Math.floor(s / 3600)) + ':' + p(Math.floor(s % 3600 / 60)) + ':' + p(s % 60); };
@@ -827,11 +827,11 @@ class Component extends DCLogic {
     const recNote = total > 1000 ? 'יותר מ1,000 דקות בחודש? HACKER + חבילת קרדיטים.' : 'לפי דקות חומר גלם לחיתוך בחודש. הערכה: 10 דקות עבודה לסרטון עם COEDIT.';
     const hours = Math.max(0, s.videos * (s.manual - 10) / 60);
     const base = SITE_PLANS;
-    const tiers = base.map((t, i) => ({ ...t, isNoob: t.name === 'NOOB', rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#pay?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), ...(() => { const now = s.yearly ? yearAg(t.m) : Math.round(t.m * 100), ag = s.anim ? s.anim[t.name] : now; return { priceText: '₪' + ils(now), digits: [...Math.floor(ag / 100).toLocaleString('en-US')].map(c => ({ c })), agorot: !s.anim && now % 100 ? '.' + String(now % 100).padStart(2, '0') : '' }; })(), delay: (0.1 + i * 0.05) + 's', match: false, showSave: s.yearly && !(RISE && t.next), save: ils(Math.round((t.was || t.m) * 100) * 12 - yearAg(t.m)),
+    const tiers = base.map((t, i) => ({ ...t, isNoob: t.name === 'NOOB', rec: t.name === REC_PLAN, click: () => this.track('cta_click', { cta: 'plan', plan: t.name, yearly: s.yearly ? 'yes' : 'no' }), cartHref: 'store.dc.html#pay?plan=' + t.name + '&yearly=' + (s.yearly ? 1 : 0), ...(() => { const now = s.yearly ? yearAg(t.m) : Math.round(t.m * 100), ag = s.anim ? s.anim[t.name] : now; return { priceText: '₪' + ils(now), digits: [...Math.floor(ag / 100).toLocaleString('en-US')].map(c => ({ c })), agorot: !s.anim && now % 100 ? '.' + String(now % 100).padStart(2, '0') : '' }; })(), delay: (0.1 + i * 0.05) + 's', match: false, showSave: s.yearly && !t.next, save: ils(Math.round((t.was || t.m) * 100) * 12 - yearAg(t.m)),
       // Yearly: the big number is the yearly charge; crossed out beside it, 12 monthly payments.
       per: s.yearly ? '/ שנה' : '/ חודש', strike: '₪' + ils(Math.round((t.was || t.m) * 100) * 12), strikeLabel: t.was ? '12 חודשים במחיר הקודם' : '12 חודשים במנוי חודשי', pct: (t.was ? Math.floor((t.was * 1200 - yearAg(t.m)) / (t.was * 1200) * 100 + 1e-6) : yearPct(t.m)) + '% הנחה',
-      showNext: !!(RISE && t.next), nextPct: t.next ? Math.floor((t.next - t.m) / t.next * 100 + 1e-6) + '% הנחת השקה' : '', nextText: RISE && t.next ? '₪' + ils(s.yearly ? yearAg(t.next) : Math.round(t.next * 100)) : '',
-      showInstead: !s.yearly && PACK_COST[t.name] > t.m && PRICING_TEXT.monthlyInstead !== false, showGreen: s.yearly && !t.was && !(RISE && t.next), instead: 'במקום ₪' + ils(PACK_COST[t.name] * 100) + ' בחבילות',
+      showNext: !!t.next, nextPct: t.next ? Math.floor((t.next - t.m) / t.next * 100 + 1e-6) + '% הנחה' : '', nextText: t.next ? '₪' + ils(s.yearly ? yearAg(t.next) : Math.round(t.next * 100)) : '',
+      showInstead: !s.yearly && PACK_COST[t.name] > t.m && PRICING_TEXT.monthlyInstead !== false, showGreen: s.yearly && !t.was && !t.next, instead: 'במקום ₪' + ils(PACK_COST[t.name] * 100) + ' בחבילות',
       showWas: !s.yearly && t.was > 0, wasText: '₪' + ils(Math.round(t.was * 100)), wasPct: Math.floor((t.was - t.m) / t.was * 100 + 1e-6) + '% הנחה',
       showPacks: !s.yearly && PACK_COST[t.name] > t.m && !!PRICING_TEXT.monthlySave, hasPackLine: !!PRICING_TEXT.monthlyPacks,
       packSave: (PRICING_TEXT.monthlySave || '').replace('{save}', ils(Math.round((PACK_COST[t.name] - t.m) * 100))).replace('{packs}', ils(PACK_COST[t.name] * 100)), packLine: (PRICING_TEXT.monthlyPacks || '').replace('{packs}', ils(PACK_COST[t.name] * 100)).replace('{save}', ils(Math.round((PACK_COST[t.name] - t.m) * 100))),

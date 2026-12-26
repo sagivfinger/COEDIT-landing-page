@@ -89,10 +89,13 @@ window.COEDIT_CONFIG = {
   // by the pages. Read by the main page, the Resolve page, the store and the cart drawer.
   // was = the monthly price charged until this change; the home page shows it crossed out above the
   // new price with the percentage off. Remove 'was' to stop showing it.
+  // after = the price once the launch is over. While it is set, the home page shows it crossed out
+  // above the launch price with the percentage off, in place of 'was'. ⚠ Only true if the price
+  // really becomes this after the launch. Remove 'after' to go back to showing 'was'.
   plans: [
-    { name: 'NOOB',   who: 'למי שרק מתחיל',              monthly: 80,  was: 99,  captions: 30,  cuts: 90 },
-    { name: 'PRO',    who: 'לעורכים שעובדים על זה כל יום', monthly: 160, was: 179, captions: 90,  cuts: 300, recommended: true },
-    { name: 'HACKER', who: 'לאולפנים ועורכים בנפח גבוה',   monthly: 315, was: 349, captions: 500, cuts: 1000 },
+    { name: 'NOOB',   who: 'למי שרק מתחיל',              monthly: 80,  was: 99,  after: 150, captions: 30,  cuts: 90 },
+    { name: 'PRO',    who: 'לעורכים שעובדים על זה כל יום', monthly: 160, was: 179, after: 250, captions: 90,  cuts: 300, recommended: true },
+    { name: 'HACKER', who: 'לאולפנים ועורכים בנפח גבוה',   monthly: 315, was: 349, after: 430, captions: 500, cuts: 1000 },
   ],
 
   // ── The day the plan prices go up ────────────────────────────────────────────────────────
@@ -182,6 +185,6 @@ window.COEDIT_CONFIG = {
   // and once it has passed the gift and the bar are gone with the launch prices.
   if (Date.now() < t) { r.atMs = t; if (c.offer) { c.offer.until = t; c.offer.clock = true; } return; }
   if (c.offer) c.offer.ended = true;
-  (c.plans || []).forEach(function (p) { if (r.plans[p.name]) { p.monthly = r.plans[p.name]; delete p.was; } });
+  (c.plans || []).forEach(function (p) { if (r.plans[p.name]) { p.monthly = r.plans[p.name]; delete p.was; delete p.after; } });
   c.priceRise = null;
 })();
