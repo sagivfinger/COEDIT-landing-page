@@ -161,7 +161,7 @@ class Component extends DCLogic {
       // On a page with its own pricing and trial (the Resolve page), the nav's buttons stay on that page.
       navTrialHref: ON_OWN_PAGE ? '#trial' : '/#trial', navPricingHref: ON_OWN_PAGE ? '#pricing' : '/#pricing',
       offerOn: left > 0 && SHOW_OFFER, offerClock: offerClock(Math.max(0, left)),
-      offerText: (s.vw || 1024) >= 520 ? (OFFER.bar || 'COFRAMES במתנה') + (OFFER.anchorPrice ? ' (שווה ₪' + OFFER.anchorPrice + ')' : '') : 'COFRAMES במתנה',
+      offerText: (s.vw || 1024) >= 520 ? (OFFER.bar || 'COFRAMES במתנה') + (OFFER.anchorPrice ? ' (שווה ₪' + OFFER.anchorPrice + ')' : '') : (OFFER.barShort || 'COFRAMES במתנה'),
       wide: (s.vw || 1024) >= 520, loginPad: (s.vw || 1024) >= 520 ? '14px' : '0', loginBd: (s.vw || 1024) >= 520 ? 'transparent' : '#333', loggedIn: c.loggedIn, loggedOut: !c.loggedIn, initials, avatarRing: s.menu ? '#fff' : '#121212',
       toggleMenu: () => this.setState(st => ({ menu: !st.menu })), closeMenu: () => this.setState({ menu: false }),
       menuVis: s.menu ? 'visible' : 'hidden', menuO: s.menu ? 1 : 0, menuY: s.menu ? '0px' : '20px', menuPE: s.menu ? 'auto' : 'none',

@@ -38,7 +38,9 @@ window.COEDIT_CONFIG = {
     // The short form (cart line, small labels).
     short: 'מתנה',
     // The countdown bar at the top: "🎁 <bar> · נשארו לכם 71:59:12".
-    bar: 'COFRAMES במתנה עם כל מנוי',
+    bar: 'מחירי השקה וCOFRAMES מתנה',
+    // The same on narrow screens (SiteNav falls back to 'COFRAMES במתנה' without it).
+    barShort: 'מחירי השקה וCOFRAMES מתנה',
     // The visitor's window, in hours (the Cloud's COEDIT_COFRAMES_OFFER_HOURS decides what is granted).
     personalHours: 72,
     // When a visitor's hours end, a new period of the same length starts for them, on their own clock
@@ -92,7 +94,7 @@ window.COEDIT_CONFIG = {
 
   // ── The day the plan prices go up ────────────────────────────────────────────────────────
   // ONE moment for every visitor (Israel time), never per visitor and never restarting. Until then
-  // the pages show the prices above, a countdown, and the coming price on each card. From that
+  // the pages show the prices above and the coming price on each card, and the top bar counts to it. From that
   // moment every page shows the coming prices as the plan prices, with nothing crossed out.
   // ⚠ The Cloud's plans (cloud/app/billing/plans.py) must change at the same moment.
   // null = no planned rise.
@@ -170,7 +172,10 @@ window.COEDIT_CONFIG = {
 (function () {
   var c = window.COEDIT_CONFIG, r = c && c.priceRise, t = r && Date.parse(r.at);
   if (!r || !t || !r.plans) { if (c) c.priceRise = null; return; }
-  if (Date.now() < t) { r.atMs = t; return; }
+  // While a rise is planned, the top bar counts to that one moment for everyone (site-offer.js),
+  // and once it has passed the gift and the bar are gone with the launch prices.
+  if (Date.now() < t) { r.atMs = t; if (c.offer) c.offer.until = t; return; }
+  if (c.offer) c.offer.ended = true;
   (c.plans || []).forEach(function (p) { if (r.plans[p.name]) { p.monthly = r.plans[p.name]; delete p.was; } });
   c.priceRise = null;
 })();

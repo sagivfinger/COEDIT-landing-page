@@ -22,13 +22,16 @@
   // Repeating (site-config offer.repeat, unless the Cloud says otherwise): once the visitor's period
   // ends, the next one of the same length starts, so the countdown always shows the current period.
   var LEN = hours * 3600e3;
-  function repeating(o) { return cfg.repeat !== false && o.repeat !== false; }
+  // site-config priceRise: ONE end for everyone. cfg.until is that moment; cfg.ended says it has passed.
+  function repeating(o) { return !cfg.until && !cfg.ended && cfg.repeat !== false && o.repeat !== false; }
   function roll(o) {
     var now = Date.now();
     if (repeating(o) && o.deadline && now >= o.deadline) o.deadline += (Math.floor((now - o.deadline) / LEN) + 1) * LEN;
     return o;
   }
   function publish(o) {
+    if (cfg.until) o.deadline = cfg.until;
+    if (cfg.ended) o.enabled = false;
     roll(o);
     var now = Date.now();
     o.repeat = repeating(o);
