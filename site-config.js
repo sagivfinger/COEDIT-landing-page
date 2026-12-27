@@ -92,10 +92,11 @@ window.COEDIT_CONFIG = {
   // after = the price once the launch is over. While it is set, the home page shows it crossed out
   // above the launch price with the percentage off, in place of 'was'. ⚠ Only true if the price
   // really becomes this after the launch. Remove 'after' to go back to showing 'was'.
+  // No 'after' now: the crossed-out prices are the original ones, charged until 2026-12-26 (owner, 2026-12-27).
   plans: [
-    { name: 'NOOB',   who: 'למי שרק מתחיל',              monthly: 80,  was: 99,  after: 150, captions: 30,  cuts: 90 },
-    { name: 'PRO',    who: 'לעורכים שעובדים על זה כל יום', monthly: 160, was: 179, after: 250, captions: 90,  cuts: 300, recommended: true },
-    { name: 'HACKER', who: 'לאולפנים ועורכים בנפח גבוה',   monthly: 315, was: 349, after: 430, captions: 500, cuts: 1000 },
+    { name: 'NOOB',   who: 'למי שרק מתחיל',              monthly: 80,  was: 99, captions: 30,  cuts: 90 },
+    { name: 'PRO',    who: 'לעורכים שעובדים על זה כל יום', monthly: 160, was: 179, captions: 90,  cuts: 300, recommended: true },
+    { name: 'HACKER', who: 'לאולפנים ועורכים בנפח גבוה',   monthly: 315, was: 349, captions: 500, cuts: 1000 },
   ],
 
   // ── The day the plan prices go up ────────────────────────────────────────────────────────
