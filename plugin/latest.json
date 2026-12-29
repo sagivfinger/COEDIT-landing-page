@@ -1,7 +1,7 @@
 {
-  "version": "0.1.15",
-  "url": "https://getcoedit.com/download/COEDIT-v0.1.15.zxp",
-  "sha256": "196754e6ddb1eea276f598ddf026a1abed5b36697ee40e0d4bc5e029651dbb06",
-  "bytes": 19463051,
-  "notes": "ניסוח חדש לכל הטקסטים בפאנל: קצר, ברור ובגובה העיניים"
+  "version": "0.1.16",
+  "url": "https://getcoedit.com/download/COEDIT-v0.1.16.zxp",
+  "sha256": "7725f4b8ba7fedf89b0f77f8f5382897c1b3ea503327a3d6ebc1180bd2efc028",
+  "bytes": 19463961,
+  "notes": "תיקון: גודל הכתוביות מתאים את עצמו לרוחב הסרטון, גם בסרטונים לאורך"
 }
