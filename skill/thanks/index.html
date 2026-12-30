@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ההורדה של COEDIT</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="../../assets/favicon-96.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@600;700;800&display=swap">
+<style>
+@font-face{font-family:Ploni;src:url(../../assets/fonts/PloniBlack.otf) format('opentype');font-weight:800 900;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:radial-gradient(ellipse 70% 420px at 50% 0,rgba(217,58,53,.22),transparent),#121212;color:#ececec;font:600 17px/1.6 Assistant,Arial,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:22px}
+.home{align-self:center;margin-bottom:20px}.home img{height:32px;width:auto;display:block}
+h1,h2,.btn{font-family:Ploni,Assistant,sans-serif;font-weight:900}
+h1{margin:0;font-size:clamp(32px,7vw,46px);line-height:1.12;text-align:center;text-wrap:balance}
+h2{margin:18px 0 0;font-size:24px}
+p{margin:0;color:#b4b4b4}
+#text{text-align:center}
+a{color:#ff6b64}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:12px 16px;white-space:nowrap;border:0;border-radius:9px;background:linear-gradient(180deg,#d8433d,#b92a26);color:#fff;font-size:19px;text-decoration:none;cursor:pointer;box-shadow:0 0 34px rgba(220,60,55,.35)}
+.line{min-height:48px;border:1px solid #555;border-radius:9px;background:none;color:#fff;font:700 16px Assistant,Arial,sans-serif;padding:8px 18px;cursor:pointer}
+#ready{display:flex;flex-direction:column;gap:14px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:18px}
+li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px}
+li::before{content:counter(s);font:900 30px/1 Ploni,Assistant;color:#e2504a}
+li>div{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+code{display:block;width:100%;background:#0c0c0c;border:1px solid #333;border-radius:9px;padding:13px 16px;color:#fff;font:700 17px/1.5 Assistant,Arial,sans-serif}
+:focus-visible{outline:3px solid #ff6b64;outline-offset:3px}
+.note{border:1px solid #ffd166;color:#ffd166;border-radius:6px;padding:4px 10px;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="/" aria-label="COEDIT, לדף הבית"><img src="../../assets/logo.png" alt="COEDIT"></a>
+  <p class="note" id="sample" hidden>תצוגה מקדימה: כך ייראה הדף אחרי תשלום</p>
+  <h1 id="title" role="status">מאשרים את התשלום</h1>
+  <p id="text">זה לוקח כמה שניות. אל תסגרו את הדף.</p>
+  <div id="ready" hidden>
+    <a class="btn" id="get" download>הורדת COEDIT</a>
+    <button class="line" type="button" id="link">העתקת הקישור, לפתיחה במחשב</button>
+    <h2>איך מתקינים</h2>
+    <ol>
+      <li><div><p>מורידים את הקובץ במחשב ומחלצים אותו לתיקיית ההורדות.</p></div></li>
+      <li><div><p>פותחים את Claude Code במחשב וכותבים:</p><code id="say">תתקין את CoEdit מהתיקייה CoEdit בתיקיית ההורדות שלי</code><button class="line" type="button" data-copy="say">העתקה</button></div></li>
+      <li><div><p>מאשרים כשהוא שואל. בפעם הראשונה יורדים קבצים, אז זה יכול לקחת זמן.</p></div></li>
+      <li><div><p>מעכשיו כותבים:</p><code id="open">תפתח את CoEdit</code><button class="line" type="button" data-copy="open">העתקה</button></div></li>
+    </ol>
+    <p>אין לכם עדיין Claude Code? <a href="https://claude.com/claude-code">מורידים אותו כאן</a>. הוא בא עם מנוי Claude בתשלום, לא עם החשבון החינמי.</p>
+  </div>
+  <p>משהו לא עבד? כתבו לי: <a href="mailto:coedit@getcoedit.com" dir="ltr">coedit@getcoedit.com</a></p>
+</main>
+<script src="../skill-config.js"></script>
+<script>
+{
+  const C = window.SKILL_PAGE, $ = id => document.getElementById(id), KEY = 'coedit-skill-checkout';
+  const show = (title, text) => { $('title').textContent = title; $('text').textContent = text; };
+  const store = { get() { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } },
+    set(v) { try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch {} } };
+
+  // ?checkout=…&t=… comes back from Invoice4U. It leaves the address bar before anything else loads,
+  // so it never reaches analytics; this tab keeps it, so a reload still works.
+  const q = new URLSearchParams(location.search);
+  let ck = q.get('checkout') && q.get('t') ? { id: q.get('checkout'), t: q.get('t') } : store.get();
+  if (q.get('checkout')) { store.set(ck); history.replaceState(null, '', location.pathname); }
+
+  function ready(url, emailed) {
+    // The ad kept with the discount (skill/welcome.js), for a purchase that came through the email.
+    if (ck) try { ck.ad = ck.ad || (JSON.parse(localStorage.getItem('coedit-code')) || {}).ad; store.set(ck); } catch {}
+    if (ck) try { localStorage.setItem('coedit-bought', '1'); localStorage.removeItem('coedit-code'); } catch {}
+    show('COEDIT שלכם', emailed ? 'שילמתם פעם אחת והוא שלכם לכל החיים. הקישור נשלח גם למייל.' : 'שמרו את הקישור. המייל עוד לא יצא, ואפשר להוריד מכאן.');
+    if (url) { $('get').href = url; $('link').dataset.url = url; }
+    $('ready').hidden = false;
+  }
+  // Only after the Cloud confirmed the payment, once per purchase, and only with the visitor's cookie consent.
+  function analytics(amount) {
+    ['site-attribution.js', 'meta-pixel.js', 'site-analytics.js'].forEach((f, i) => {
+      const s = document.createElement('script'); s.src = '../../' + f; s.async = false;
+      if (i === 2) s.onload = () => { if (!ck.sent) { ck.sent = true; store.set(ck); window.plausible('checkout_paid', { props: Object.assign({ plan: 'editor', product: 'editor', value: amount, currency: 'ILS' }, window.COEDIT_ATTR_PROPS, ck.ad, window.COEDIT_AD_PROPS) }); if (window.coeditMetaPurchase) window.coeditMetaPurchase(amount); } };
+      document.body.append(s);
+    });
+  }
+  async function poll(n) {
+    let r, j = {};
+    try {
+      r = await fetch(C.apiUrl + '/store/checkout/' + encodeURIComponent(ck.id) + '?t=' + encodeURIComponent(ck.t));
+      j = await r.json();
+    } catch { r = null; }
+    if (r && r.status === 404 || j.status === 'failed') return show('לא מצאנו תשלום', 'אם שילמתם, כתבו לי ואבדוק.');
+    if (j.status === 'needs_attention' || j.status === 'paid' && !j.download_url && n > 5)
+      return show('התשלום בבדיקה', 'כתבו לי ואשלח לכם את הקובץ. לא צריך לשלם שוב.');
+    if (j.status === 'paid' && /^https:\/\//.test(j.download_url || '')) { ready(j.download_url, j.email_sent); if (!C.preview && C.measure) analytics(j.amount_agorot / 100 || C.price); return; }
+    if (n >= 40) return show('זה לוקח יותר מהרגיל', 'אם שילמתם, הקישור יגיע במייל. לא צריך לשלם שוב.');
+    setTimeout(() => poll(n + 1), 3000);
+  }
+
+  const copy = async (b, text) => {
+    const was = b.textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = 'הועתק'; } catch { b.textContent = 'לא הצליח, העתיקו ידנית'; }
+    setTimeout(() => b.textContent = was, 2000);
+  };
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b, $(b.dataset.copy).textContent)));
+  $('link').addEventListener('click', e => { if (e.currentTarget.dataset.url) copy(e.currentTarget, e.currentTarget.dataset.url); });
+
+  if (ck && C.apiUrl) poll(0);
+  else if (C.preview) { $('sample').hidden = false; ready('', true); }
+  else show('לא מצאנו תשלום', 'אם שילמתם, פתחו את הקישור מהמייל או כתבו לי.');
+}
+</script>
+</body>
+</html>
