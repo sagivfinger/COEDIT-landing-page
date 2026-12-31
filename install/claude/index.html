@@ -37,6 +37,7 @@ h1{margin:0;font-size:clamp(24px,5.5vw,30px);font-weight:900;text-align:center}
 .say{background:#0c0c0c;border:1px solid #333;border-radius:9px;padding:12px 14px!important;margin:10px 0!important;color:#fff!important;font-weight:700}
 .help{color:var(--dim);font-size:14px;line-height:1.7;text-align:center;margin:0}
 main>a{align-self:center}
+.gif{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 20px}
 </style>
 <script src="/site-motion.js"></script>
 <link rel="stylesheet" href="/site-fonts.css">
@@ -47,9 +48,10 @@ main>a{align-self:center}
   <h1>התקנת COEDIT עם Claude</h1>
   <p class="sub">למחשבי <bdi>Windows 10</bdi> ו<bdi>11</bdi>, עם מנוי Claude בתשלום</p>
   <div class="card">
-    <div class="step"><span class="num">1</span><div><b>מתקינים את Claude Code</b><p>כבר יש לכם? עוברים לשלב 2. Claude Code בא עם מנוי Claude בתשלום, לא עם החשבון החינמי.</p><a class="btn ghost" href="https://claude.com/claude-code" target="_blank" rel="noopener">להורדת Claude Code ↗</a></div></div>
-    <div class="step"><span class="num">2</span><div><b>מורידים את COEDIT</b><p>הקישור האישי שלכם נמצא במייל הרכישה. מורידים במחשב, לא בטלפון, ומחלצים את הקובץ לתיקיית ההורדות.</p></div></div>
-    <div class="step"><span class="num">3</span><div><b>מתקינים</b><p>פותחים את Claude Code וכותבים לו:</p><p class="say">תתקין את CoEdit מהתיקייה CoEdit בתיקיית ההורדות שלי</p><p>מאשרים כשהוא שואל. בהתקנה יורדים בערך 2GB, פעם אחת, וצריך בערך 5GB פנויים.</p></div></div>
+    <img class="gif" src="/assets/videos/install-claude.gif" width="640" height="360" alt="ההתקנה של COEDIT, מהקובץ שהורדתם ועד החלון שנפתח">
+    <div class="step"><span class="num">1</span><div><b>מתקינים את Claude במחשב</b><p>מתחברים עם מנוי Claude בתשלום, לא עם החשבון החינמי. כבר יש לכם? עוברים לשלב 2.</p><a class="btn ghost" href="https://claude.com/download" target="_blank" rel="noopener">להורדת Claude ↗</a></div></div>
+    <div class="step"><span class="num">2</span><div><b>מורידים את COEDIT</b><p>הקישור האישי שלכם נמצא במייל הרכישה. מורידים במחשב, לא בטלפון. לוחצים על הקובץ בלחצן הימני ובוחרים <bdi>Extract All</bdi>.</p></div></div>
+    <div class="step"><span class="num">3</span><div><b>מתקינים</b><p>פותחים את Claude. לוחצים <bdi>Code</bdi>, אחר כך <bdi>Local</bdi> ואז <bdi>Open folder</bdi>, ובוחרים את התיקייה <bdi>CoEdit</bdi> שחולצה. אחר כך כותבים לו:</p><p class="say">תתקין את CoEdit לפי INSTALL.md שבתיקייה הזאת</p><p>מאשרים כשהוא שואל. זה יכול לקחת עד חצי שעה, ובסוף COEDIT נפתח. בהתקנה יורדים בערך 2GB, פעם אחת, וצריך בערך 5GB פנויים.</p></div></div>
     <div class="step"><span class="num">4</span><div><b>פותחים ומתחילים לערוך</b><p>מעכשיו כותבים:</p><p class="say">תפתח את CoEdit</p><p>בפעם הראשונה החלון בודק שClaude מחובר. אם לא, לוחצים על כפתור החיבור ונכנסים לחשבון שלכם.</p></div></div>
   </div>
   <p class="help">איבדתם את הקישור? כתבו לי מהכתובת שאיתה קניתם ואשלח אותו שוב. הקישור עובד גם במחשב חדש.</p>

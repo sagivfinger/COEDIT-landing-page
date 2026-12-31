@@ -38,6 +38,7 @@ nav.top{position:relative;z-index:40;background:rgba(18,18,18,.88);border-bottom
 .left{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#2a1716;border:1px solid #5a2220;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:700;color:#ffb4ae}
 [data-until]{white-space:nowrap}
 .need{font-size:15px;color:var(--soft);line-height:1.55}
+.soon{margin:0 0 18px;padding:14px 18px;border:1px solid #5a2220;border-radius:12px;background:#1f1413;font-size:17px;line-height:1.5;font-weight:700}.soon[hidden]{display:none}
 .msg{font-size:15px;line-height:1.5;color:#ffb84d;font-weight:700}.msg:empty{display:none}
 .nm{font:900 28px/1.1 Ploni,Assistant,sans-serif;letter-spacing:.04em}
 .get{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;font-size:16px;font-weight:700;color:#ddd}.get li{display:flex;gap:12px;align-items:center}
@@ -55,6 +56,7 @@ label.f{font-size:15px;font-weight:700;color:#ddd;margin-bottom:-6px}label.f spa
 input[type=email],input[type=text]{width:100%;min-width:0;font:600 16px Assistant,Arial,sans-serif;color:#fff;background:#0f0f0f;border:1.5px solid #3a3a3a;border-radius:10px;padding:13px 14px;min-height:52px}
 input::placeholder{color:#8c8c8c}input[type=email]:focus,input[type=text]:focus{border-color:var(--red);outline:3px solid rgba(226,80,74,.45);outline-offset:0}
 .ltr{direction:ltr;text-align:left}
+.nr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;margin-top:8px;font-size:14px;line-height:1.55;color:var(--soft)}.nr[hidden]{display:none}.nr label{display:flex;align-items:center;gap:9px;min-height:36px;color:#ddd;cursor:pointer}.nr input{width:20px;height:20px;margin:0;accent-color:var(--red)}
 .tm{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--soft);line-height:1.55;cursor:pointer;padding:6px 0}.tm input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--red)}.tm a,.note a{color:#ddd;text-decoration:underline;text-underline-offset:2px}
 .cp{display:flex;gap:8px}.cp button{flex:none;padding:0 18px;border-radius:9px;border:1.5px solid #3a3a3a;background:#1d1d1d;color:#fff;font:800 15px Assistant,Arial,sans-serif;cursor:pointer}
 .note{font-size:14px;color:var(--dim);line-height:1.65}

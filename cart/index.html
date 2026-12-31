@@ -16,6 +16,10 @@ try { var q = new URLSearchParams(location.search), c = q.get('code'); if (c) { 
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/skill/shop.css">
 <script src="/skill/skill-config.js"></script>
+<script src="/site-attribution.js"></script>
+<script src="/meta-pixel.js"></script>
+<!-- PostHog (project CoEdit, US Cloud), only after cookie consent. -->
+<script src="/site-analytics.js"></script>
 <script src="/site-motion.js" data-reveal="off"></script>
 </head>
 <body>
@@ -23,9 +27,10 @@ try { var q = new URLSearchParams(location.search), c = q.get('code'); if (c) { 
 <nav class="top" aria-label="ראשי"><div class="wrap nw"><a class="logo" href="/" aria-label="COEDIT, לדף הבית"><img src="/assets/logo.png" alt="COEDIT" width="103" height="30"></a><div class="nl"><a href="/">חזרה לאתר</a></div></div></nav>
 <main class="page">
 <h1>הסל שלכם</h1>
+<p class="soon" data-soon hidden>המכירה עוד לא נפתחה לכולם. אם דף התשלום לא נפתח לכם, לא חויבתם.</p>
 <div class="two">
   <section class="card rec" aria-label="מה קונים">
-    <div class="row"><span class="nm" dir="ltr">COEDIT</span><b class="big" data-price>₪150</b></div>
+    <div class="row"><span class="nm" dir="ltr">COEDIT</span><b class="big" data-price>₪250</b></div>
     <p class="sub">תשלום אחד, לכל החיים</p>
     <div class="hr"></div>
     <ul class="get"><li><i aria-hidden="true">✂</i>מוחק שתיקות וטייקים גרועים</li><li><i aria-hidden="true">Aa</i>שם כתוביות בעברית</li><li><i aria-hidden="true">+</i>מוסיף זומים, גרפיקות וסאונדים</li><li><i aria-hidden="true">✓</i>מייצא סרטון שמוכן להעלאה</li></ul>
@@ -33,18 +38,19 @@ try { var q = new URLSearchParams(location.search), c = q.get('code'); if (c) { 
   </section>
   <form id="pay" class="card" novalidate>
     <div class="row off" data-off-row hidden><span>הנחה <bdi data-code></bdi><button class="offx" type="button" data-off-x aria-label="הסרת ההנחה">×</button></span><b data-off></b></div>
-    <div class="row"><span>סה״כ <span class="sub">כולל מע״מ</span></span><b class="big" data-total>₪150</b></div>
+    <div class="row"><span>סה״כ <span class="sub">כולל מע״מ</span></span><b class="big" data-total>₪250</b></div>
     <div class="left" data-left hidden><span>ההנחה שלכם נגמרת <b data-until></b></span><span class="clock" data-clock></span></div>
     <div class="hr"></div>
     <label class="f" for="pay-email">מייל <span>לשם נשלחים ההורדה והחשבונית</span></label>
     <input class="ltr" id="pay-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+    <div class="nr" data-reminder hidden><span>אם לא תסיימו לקנות, נשלח לכם תזכורות והצעה במייל.</span> <label><input name="noremind" type="checkbox">בלי תזכורת</label></div>
     <label class="f" for="pay-name">שם לחשבונית <span>(לא חובה)</span></label>
     <input id="pay-name" name="name" type="text" autocomplete="name" maxlength="80">
     <button class="lk" type="button" id="cp-open">יש לכם קוד הנחה?</button>
     <div id="cp" class="cp" hidden><input class="ltr" name="coupon" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" aria-label="קוד הנחה"><button type="button" id="cp-go">הפעלה</button></div>
     <label class="tm"><input name="terms" type="checkbox"><span>קראתי ואני מסכים/ה ל<a href="/terms/#he-26" target="_blank">תנאי הרכישה</a>, ל<a href="/terms/" target="_blank">תנאי השימוש</a> ול<a href="/privacy/" target="_blank">מדיניות הפרטיות</a></span></label>
     <p class="msg" role="status"></p>
-    <button class="go full" id="pay-go" type="submit">לתשלום מאובטח · ₪150</button>
+    <button class="go full" id="pay-go" type="submit">לתשלום מאובטח · ₪250</button>
     <p class="note">משלמים בדף המאובטח של Invoice4U. פרטי הכרטיס לא מגיעים אלינו. חשבונית מס קבלה נשלחת במייל.</p>
   </form>
 </div>

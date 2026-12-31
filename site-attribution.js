@@ -23,6 +23,10 @@
   var props = {}, map = { audience: 'for', campaign: 'utm_campaign', campaign_source: 'utm_source' };
   for (var p in map) if (saved[map[p]]) props[p] = saved[map[p]];
   window.COEDIT_ATTR_PROPS = props;
+  // The ad behind this visit, for discount_email and purchase_completed. Anything with an @ is left out,
+  // so a badly built link can't put an email address in the statistics.
+  window.COEDIT_AD_PROPS = {};
+  ['utm_term', 'utm_content'].forEach(function (k) { if (saved[k] && saved[k].indexOf('@') < 0) window.COEDIT_AD_PROPS[k] = saved[k]; });
 })();
 
 // The partner (creator) who sent this visitor: getcoedit.com/ref/<slug> (404.html turns it into

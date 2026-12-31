@@ -24,7 +24,7 @@ window.COEDIT_CONFIG = {
     // The real reviewers' photos (assets/reviews, the same people as the reviews strip).
     showReviewerFaces: true,
     // Shown next to the photos when there's no user count. Must stay true without a number.
-    facesText: 'עורכי וידאו ממליצים על COEDIT',
+    facesText: 'עורכי וידאו ממליצים על הפלאגין של COEDIT',
   },
 
   // ── The COFRAMES gift: each visitor's own 72 hours (site-offer.js) ───────────────────────
@@ -34,16 +34,19 @@ window.COEDIT_CONFIG = {
   // the site; the one switch that ends it everywhere is COEDIT_COFRAMES_OFFER=0 in COEDIT Cloud.
   offer: {
     // The full sentence (hero, "למה COEDIT", COFRAMES section, pricing, FAQ).
-    text: 'COFRAMES במתנה עם כל מנוי',
+    // Off with the new product (one payment, no gift): COFRAMES works only in Premiere Pro and After Effects.
+    // The plugin site's texts: branch backup/plugin-site-2026-12-29 in coedit-extras.
+    text: '',
     // The short form (cart line, small labels).
     short: 'מתנה',
     // The countdown bar at the top: "🎁 <bar> · נשארו לכם 71:59:12".
-    bar: 'מחירי השקה וCOFRAMES מתנה',
+    // While text is '' the bar shows this line, with no gift and no countdown.
+    bar: 'משלמים ₪250 פעם אחת, וCOEDIT שלכם לכל החיים',
     // The same on narrow screens (SiteNav falls back to 'COFRAMES במתנה' without it).
-    barShort: 'מחירי השקה וCOFRAMES מתנה',
+    barShort: '₪250 פעם אחת, לכל החיים',
     // false = the bar shows no countdown. true = each visitor's own COFRAMES countdown, as before.
     // to that one day. (A countdown that restarts must not sit beside the words "מחירי השקה".)
-    clock: true,
+    clock: false,
     // The visitor's window, in hours (the Cloud's COEDIT_COFRAMES_OFFER_HOURS decides what is granted).
     personalHours: 72,
     // When a visitor's hours end, a new period of the same length starts for them, on their own clock
@@ -93,6 +96,9 @@ window.COEDIT_CONFIG = {
   // above the launch price with the percentage off, in place of 'was'. ⚠ Only true if the price
   // really becomes this after the launch. Remove 'after' to go back to showing 'was'.
   // No 'after' now: the crossed-out prices are the original ones, charged until 2026-12-26 (owner, 2026-12-27).
+  // sellPlans false: the plugin's store sells no subscriptions. Running subscriptions, the account, downloads and minutes for people who already have the plugin stay.
+  // In the Cloud the same is COEDIT_CHECKOUT_PLANS=0 (renewals have their own switch).
+  sellPlans: false,
   plans: [
     { name: 'NOOB',   who: 'למי שרק מתחיל',              monthly: 80,  was: 99, captions: 30,  cuts: 90 },
     { name: 'PRO',    who: 'לעורכים שעובדים על זה כל יום', monthly: 160, was: 179, captions: 90,  cuts: 300, recommended: true },

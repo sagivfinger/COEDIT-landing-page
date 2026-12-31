@@ -69,7 +69,7 @@
       .then(function (r) { return r.json().then(function (j) {
         if (r.ok) { keep({ code: v, total: j.total_agorot / 100, email: code && code.email, ad: code && code.ad, ends: j.ends_at || undefined }); return; }
         var e = (j.detail || {}).error || '';
-        if (/coupon/.test(e)) { keep(null); say(e === 'coupon_expired' ? 'late' : 'badcode'); } else say('codeerror');
+        if (/coupon/.test(e)) { keep(null); say(e === 'coupon_expired' ? 'late' : 'badcode'); } else say(/_unavailable$/.test(e) ? 'closed' : 'codeerror');
       }); }).catch(function () { say('codeerror'); });
   }
 
@@ -92,6 +92,22 @@
     var src = ''; try { src = sessionStorage.getItem(FROM) || ''; sessionStorage.removeItem(FROM); } catch (e) {}
     track('cart_viewed', src ? { source: src } : {});
     if (code && code.email) form.email.value = code.email;
+    // The reminder (OCEDIT, cloud/app/skill_reminders.py): the line under the field says it, a tick refuses it. An address is
+    // passed on only after someone typed it here; one that was replaced or refused is taken back.
+    var told = null, valid = function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s.]+$/.test(v); };
+    var remind = function () { return !!S.reminders && !form.noremind.checked; };
+    function left() {
+      var v = form.email.value.trim(), post = function (m, r) {
+        fetch(S.apiUrl + '/store/cart', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: m, remind: r }) }).catch(function () {});
+      };
+      if (!live || !S.reminders) return;
+      if (told && told !== v) { post(told, false); told = null; }
+      if (valid(v) && remind()) { if (told !== v) { told = v; post(v, true); } }
+      else if (told) { post(told, false); told = null; }
+    }
+    all('[data-soon]').forEach(function (e) { e.hidden = S.open !== false; });
+    all('[data-reminder]').forEach(function (e) { e.hidden = !S.reminders; });
+    form.email.addEventListener('change', left); form.noremind.addEventListener('change', left);
     $('cp-open').addEventListener('click', function () { $('cp').hidden = false; $('cp-open').hidden = true; form.coupon.focus(); });
     $('cp-go').addEventListener('click', function () { apply(form.coupon.value); });
     form.coupon.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); apply(form.coupon.value); } });
@@ -99,7 +115,7 @@
       e.preventDefault();
       var go = $('pay-go'), email = form.email.value.trim();
       if (go.disabled) return;
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s.]+$/.test(email)) { say('invalid_email'); form.email.focus(); return; }
+      if (!valid(email)) { say('invalid_email'); form.email.focus(); return; }
       if (!form.terms.checked) { say('terms'); form.terms.focus(); return; }
       if (!live) { say(S.preview ? 'preview' : 'closed'); return; }
       say(''); go.disabled = true; go.textContent = 'פותחים את דף התשלום…';
@@ -107,7 +123,7 @@
       var fail = function (k) { go.disabled = false; draw(); say(k); };
       fetch(S.apiUrl + '/store/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         // A code typed but not applied still counts: the Cloud checks it.
-        body: JSON.stringify({ email: email, name: form.name.value.trim() || undefined, product: 'skill', coupon: (code && code.code) || form.coupon.value.trim() || undefined }) })
+        body: JSON.stringify({ email: email, name: form.name.value.trim() || undefined, product: 'skill', coupon: (code && code.code) || form.coupon.value.trim() || undefined, remind: remind() }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
           if (r.ok && /^https:\/\//.test(j.payment_url || '')) { location.href = j.payment_url; return; }
           var err = (j.detail || {}).error || '';

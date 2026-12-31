@@ -158,7 +158,8 @@ input,textarea,select,button{font-family:Assistant,sans-serif}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px;align-items:start;max-width:1000px;margin:0 auto">
   <div style="display:flex;flex-direction:column;gap:20px">
     <h1 style="margin:0;font-size:clamp(28px,4vw,40px);font-weight:900">הסל שלכם</h1>
-    <section style="background:#161616;border:1px solid #262626;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
+    <p style="margin:-8px 0 0;font-size:15px;line-height:1.6;color:#999">הדף הזה למי שכבר יש לו את הפלאגין לPremiere Pro, After Effects וDaVinci Resolve. מנויים חדשים לפלאגין כבר לא נמכרים. מחפשים את COEDIT החדש? <a href="/#pricing" style="font-weight:700">הוא כאן</a></p>
+    <sc-if value="{{ sellPlans }}" hint-placeholder-val="{{ false }}"><section style="background:#161616;border:1px solid #262626;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
         <b style="font-size:17px">מסלול</b>
         <div style="display:flex;padding:4px;gap:4px;border-radius:999px;background:#0f0f0f;border:1px solid #2a2a2a">
@@ -176,7 +177,7 @@ input,textarea,select,button{font-family:Assistant,sans-serif}
           <b style="font-size:18px;white-space:nowrap">₪{{ p.price }}<span style="font-size:12px;font-weight:400;color:#888"> לחודש</span></b>
         </button>
       </sc-for>
-    </section>
+    </section></sc-if>
     <button type="button" onClick="{{ mOpen }}" style="background:#161616;border:1px solid #262626;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;text-align:right;cursor:pointer;color:#fff">
       <span aria-hidden="true" style="width:38px;height:38px;flex:none;border-radius:10px;background:#1f1414;border:1px solid #5a2220;color:#e2504a;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center">+</span>
       <span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:16px">הוספת דקות</b><span style="font-size:13px;color:#999">{{ mRowNote }}</span></span>
@@ -185,7 +186,7 @@ input,textarea,select,button{font-family:Assistant,sans-serif}
   </div>
   <aside style="background:#161616;border:1px solid #262626;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;position:sticky;top:90px">
     <b style="font-size:17px">סיכום</b>
-    <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#888">הסל ריק. בחרו מסלול או הוסיפו דקות.</span></sc-if>
+    <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#888">{{ emptyText }}</span></sc-if>
     <div style="display:flex;flex-direction:column;gap:12px">
       <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
@@ -195,7 +196,7 @@ input,textarea,select,button{font-family:Assistant,sans-serif}
       </sc-for>
     </div>
     <div style="height:1px;background:#262626"></div>
-    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;font-weight:700">סה״כ <span style="font-size:12px;font-weight:400;color:#888">כולל מע״מ</span></span><b style="font-size:28px;font-weight:900">₪{{ total }}</b></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;font-weight:700">סה״כ <span style="font-size:14px;font-weight:400;color:#999">כולל מע״מ</span></span><b style="font-size:28px;font-weight:900">₪{{ total }}</b></div>
     <a href="#pay" onClick="{{ nav.pay }}" aria-disabled="{{ payOff }}" style="display:block;text-align:center;font-family:Assistant;background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;border:none;border-radius:10px;font-size:17px;padding:14px;box-shadow:0 0 26px rgba(220,60,55,.35);opacity:{{ payOpacity }};pointer-events:{{ goPayPE }}">להמשך לתשלום</a>
   </aside>
 </div>
@@ -240,7 +241,7 @@ input,textarea,select,button{font-family:Assistant,sans-serif}
       </div>
     </sc-for>
     <div style="height:1px;background:#262626;margin:2px 0"></div>
-    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;font-weight:700">סה״כ לתשלום <span style="font-size:12px;font-weight:400;color:#888">כולל מע״מ</span></span><b style="font-size:30px;font-weight:900">₪{{ total }}</b></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;font-weight:700">סה״כ לתשלום <span style="font-size:14px;font-weight:400;color:#999">כולל מע״מ</span></span><b style="font-size:30px;font-weight:900">₪{{ total }}</b></div>
   </div>
     <!-- PAYMENT (COEDIT Cloud POST /store/checkout → Invoice4U's hosted payment page). The Cloud prices
          the cart itself; this page only says what is in it. No card details are ever typed here. -->
@@ -294,7 +295,7 @@ input,textarea,select,button{font-family:Assistant,sans-serif}
   <p style="margin:0;font-size:17px;color:#aaa;line-height:1.7">אנחנו משלימים את הקמת מערכת התשלומים. בינתיים לא ניתן לבצע הזמנה או תשלום דרך האתר, ולא נגבה מכם דבר. הבחירה שלכם נשמרת בסל בדפדפן הזה.</p>
   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
     <a href="#cart" onClick="{{ nav.cart }}" style="background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:17px;padding:14px 30px;border-radius:9px;box-shadow:0 0 26px rgba(220,60,55,.4);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 36px rgba(220,60,55,.6)">חזרה לסל</a>
-    <a href="/#pricing" style="background:#1d1d1d;border:1px solid #333;color:#ddd;font-weight:700;font-size:17px;padding:14px 26px;border-radius:9px;transition:border-color .2s ease,transform .2s ease" style-hover="border-color:#d93a35;transform:translateY(-2px)">למסלולים</a>
+    <a href="/#pricing" style="background:#1d1d1d;border:1px solid #333;color:#ddd;font-weight:700;font-size:17px;padding:14px 26px;border-radius:9px;transition:border-color .2s ease,transform .2s ease" style-hover="border-color:#d93a35;transform:translateY(-2px)">לCOEDIT החדש</a>
   </div>
 </div>
 </sc-if>
@@ -307,7 +308,7 @@ input,textarea,select,button{font-family:Assistant,sans-serif}
   <div style="display:flex;flex-direction:column;gap:10px;text-align:center;align-items:center">
     <span style="width:68px;height:68px;border-radius:50%;background:#1f1414;border:1px solid #5a2220;color:#e2504a;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(217,58,53,.2)"><svg width="30" height="30" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2L20 3M17 6l3 3M14.5 8.5l2 2"></path></svg></span>
     <h1 style="margin:0;font-size:clamp(30px,4.5vw,42px);font-weight:900;line-height:1.1">התחברות לחשבון</h1>
-    <p style="margin:0;font-size:16px;color:#aaa;line-height:1.7">התחברו עם מפתח הרישיון שלכם, אותו מפתח שמדביקים בפאנל של COEDIT.</p>
+    <p style="margin:0;font-size:16px;color:#aaa;line-height:1.7">ללקוחות הפלאגין: התחברו עם מפתח הרישיון שלכם, אותו מפתח שמדביקים בפאנל של COEDIT.</p>
   </div>
   <form onSubmit="{{ submitLogin }}" novalidate style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:clamp(18px,5vw,26px);display:flex;flex-direction:column;gap:12px">
     <label for="acct-key" style="font-size:15px;font-weight:700;color:#ddd">מפתח רישיון</label>
@@ -316,12 +317,12 @@ input,textarea,select,button{font-family:Assistant,sans-serif}
     <sc-if value="{{ loginMsgShown }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:15px;line-height:1.6;color:{{ loginMsgColor }}">{{ loginMsg }}</span></sc-if>
   </form>
   <div style="background:#161616;border:1px solid #262626;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
-    <button type="button" onClick="{{ toggleHelp }}" aria-expanded="{{ helpExpanded }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#ddd">איפה המפתח שלי?<span aria-hidden="true" style="color:#e2504a;font-size:18px">{{ helpSign }}</span></button>
+    <button type="button" onClick="{{ toggleHelp }}" aria-expanded="{{ helpExpanded }}" style="all:unset;cursor:pointer;min-height:40px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#ddd">איפה המפתח שלי?<span aria-hidden="true" style="color:#e2504a;font-size:18px">{{ helpSign }}</span></button>
     <sc-if value="{{ helpOpen }}" hint-placeholder-val="{{ false }}">
       <p style="margin:0;font-size:14px;color:#aaa;line-height:1.7">המפתח נשלח אליכם במייל כשנרשמתם לניסיון או כשרכשתם מנוי, בנושא "הנה המפתח שלכם". הוא מתחיל ב<span dir="ltr">COEDIT-</span>. לא מוצאים אותו? כתבו לנו מהכתובת שנרשמתם איתה אל <a href="mailto:{{ contact }}" dir="ltr" style="overflow-wrap:anywhere">{{ contact }}</a> ונשלח לכם אותו שוב.</p>
     </sc-if>
   </div>
-  <p style="margin:0;text-align:center;font-size:15px;color:#999">עוד אין לכם מפתח? <a href="/#trial" style="font-weight:700">התחילו ניסיון חינם</a></p>
+  <p style="margin:0;text-align:center;font-size:15px;color:#999">קניתם את COEDIT החדש? אין בו מפתח. הקישור להורדה נמצא במייל הרכישה.</p>
 </div>
 </sc-if>
 
@@ -360,7 +361,7 @@ input,textarea,select,button{font-family:Assistant,sans-serif}
       </sc-if>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <sc-if value="{{ hasManage }}" hint-placeholder-val="{{ false }}"><a href="{{ manageUrl }}" target="_blank" rel="noopener" style="background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:9px">ניהול התשלום והמנוי</a></sc-if>
-        <a href="/#pricing" style="background:{{ upBg }};border:1px solid {{ upBd }};color:#fff;font-weight:{{ upW }};font-size:15px;padding:11px 20px;border-radius:9px">{{ upLabel }}</a>
+        <a href="{{ upHref }}" style="background:{{ upBg }};border:1px solid {{ upBd }};color:#fff;font-weight:{{ upW }};font-size:15px;padding:11px 20px;border-radius:9px">{{ upLabel }}</a>
       </div>
       <!-- Cancelling (COEDIT Cloud POST /account/cancel, /account/cancel/undo). -->
       <sc-if value="{{ cxShowButton }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ cxAsk }}" style="align-self:flex-start;font-family:Assistant;cursor:pointer;background:transparent;border:1px solid #3a3a3a;color:#cfcfcf;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px">ביטול המנוי</button></sc-if>
@@ -462,7 +463,8 @@ input,textarea,select,button{font-family:Assistant,sans-serif}
 <script type="text/x-dc" data-dc-script>
 const W = () => document.defaultView || window;
 // The plans and their prices: site-config.js plans (the same list the home page and the cart read).
-const PLANS = (((W().COEDIT_CONFIG || {}).plans) || []).map(p => ({ name: p.name, m: p.monthly, cap: p.captions, cuts: (n => Number(n).toLocaleString('en-US'))(p.cuts), rec: !!p.recommended }));
+const SELL = (W().COEDIT_CONFIG || {}).sellPlans !== false;
+const PLANS = ((SELL && (W().COEDIT_CONFIG || {}).plans) || []).map(p => ({ name: p.name, m: p.monthly, cap: p.captions, cuts: (n => Number(n).toLocaleString('en-US'))(p.cuts), rec: !!p.recommended }));
 // Each category has its own packs and prices: site-config.js creditPacks, { cz: [[credits, ₪], …], cuts: … }.
 const PACKS = Object.assign({ cz: [], cuts: [] }, (W().COEDIT_CONFIG || {}).creditPacks || {});
 const packOf = (n, cat) => (PACKS[cat] || []).find(x => x[0] === n) || null;
@@ -504,7 +506,7 @@ const PAY_MSG = {
   email: ['הזינו כתובת מייל תקינה. אליה יישלחו המפתח והחשבונית.', '#e8c46a'],
   phone: ['הזינו מספר טלפון נייד תקין, למשל 050-1234567.', '#e8c46a'],
   terms: ['כדי להמשיך, אשרו את תנאי השימוש ואת מדיניות הפרטיות.', '#e8c46a'],
-  empty: ['הסל ריק. בחרו מסלול או חבילת קרדיטים.', '#e8c46a'],
+  empty: [SELL ? 'הסל ריק. בחרו מסלול או חבילת קרדיטים.' : 'הסל ריק. בחרו חבילת דקות.', '#e8c46a'],
   soon: ['רכישות באתר ייפתחו בקרוב. לא חויבתם, והבחירה שלכם נשמרת בסל.', '#e8c46a'],
   plans_soon: ['רכישת מנוי באתר תיפתח בקרוב. חבילות קרדיטים כבר אפשר לקנות.', '#e8c46a'],
   no_account: ['קרדיטים נוספים לחשבון COEDIT קיים. הזינו את המייל שאליו קיבלתם את המפתח, או הוסיפו מסלול לסל.', '#e8c46a'],
@@ -545,11 +547,11 @@ const yearAg = m => { const g = Math.round(m * 100) * 12; return g - Math.floor(
 const ils = ag => (ag / 100).toLocaleString('he-IL', ag % 100 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {});
 const ORDER_STATUS = { paid: ['שולם', '#5fd068'], processing: ['בטיפול', '#e8c46a'], review: ['בבדיקה', '#e8c46a'], ended: ['הסתיים', '#888'] };
 class Component extends DCLogic {
-  state = { view: 'cart', plan: 'PRO', yearly: false, packs: [], loggedIn: false, cat: DEFAULT_CAT };
+  state = { view: 'cart', plan: null, yearly: false, packs: [], loggedIn: false, cat: DEFAULT_CAT };
   componentDidMount() { this._prevSnap = this.state;
     const w = W();
-    try { const s = JSON.parse(w.localStorage.getItem('ocedit-cart') || '{}'); this.setState({ plan: 'plan' in s ? s.plan : 'PRO', yearly: !!s.yearly, packs: cleanPacks(s.packs), loggedIn: !!s.loggedIn }); } catch (e) {}
-    this._cl = () => { try { const c = JSON.parse(w.localStorage.getItem('ocedit-cart') || '{}'); const st = this.state; const cur = JSON.stringify({ plan: st.plan ?? null, yearly: !!st.yearly, packs: st.packs || [], loggedIn: !!st.loggedIn }); const nx = { plan: c.plan ?? null, yearly: !!c.yearly, packs: cleanPacks(c.packs), loggedIn: !!c.loggedIn }; if (cur !== JSON.stringify(nx)) this.setState(nx); } catch (e) {} }; w.addEventListener('ocedit-cart', this._cl);
+    try { const s = JSON.parse(w.localStorage.getItem('ocedit-cart') || '{}'); this.setState({ plan: SELL && 'plan' in s ? s.plan : null, yearly: !!s.yearly, packs: cleanPacks(s.packs), loggedIn: !!s.loggedIn }); } catch (e) {}
+    this._cl = () => { try { const c = JSON.parse(w.localStorage.getItem('ocedit-cart') || '{}'); const st = this.state; const cur = JSON.stringify({ plan: st.plan ?? null, yearly: !!st.yearly, packs: st.packs || [], loggedIn: !!st.loggedIn }); const nx = { plan: SELL ? c.plan ?? null : null, yearly: !!c.yearly, packs: cleanPacks(c.packs), loggedIn: !!c.loggedIn }; if (cur !== JSON.stringify(nx)) this.setState(nx); } catch (e) {} }; w.addEventListener('ocedit-cart', this._cl);
     // Back from Invoice4U: /store/?checkout=…&t=… (kept by store/index.html's redirect).
     try { const q = new URLSearchParams(w.location.search); if (q.get('checkout') && q.get('t')) { this.setState({ ck: { id: q.get('checkout'), t: q.get('t') }, ckState: 'checking' }); w.history.replaceState(null, '', w.location.pathname + '#success'); W().setTimeout(() => this.pollCheckout(0), 0); } } catch (e) {}
     storePage();
@@ -567,7 +569,7 @@ class Component extends DCLogic {
   // account when there is one, and "sign up" is the free trial on the home page.
   guard(view) {
     const w = W(), to = v => { try { w.history.replaceState(null, '', '#' + v); } catch (x) {} return v; };
-    if (view === 'signup') { w.location.href = '/#trial'; return 'login'; }
+    if (view === 'signup') { w.location.href = '/cart/'; return 'login'; }
     if (view === 'account' && !readSession()) return to('login');
     if (view === 'pay' && !this.cnt(this.state)) return to('cart');
     if ((view === 'login' || view === 'reset') && readSession()) return to('account');
@@ -754,10 +756,10 @@ class Component extends DCLogic {
     const period = U && U.period;
     const yearly = PL.billing_period === 'yearly';
     let planName = PL.name, badge = 'פעיל', tone = 'ok', planLine = '';
-    if (kind === 'trial') { planName = 'ניסיון חינם'; badge = trialOver ? 'הניסיון הסתיים' : L.activated ? 'פעיל' : 'מוכן להפעלה'; tone = trialOver ? 'off' : L.activated ? 'ok' : 'wait'; planLine = trialOver ? 'ניצלתם את דקות הניסיון. בחרו מסלול כדי להמשיך לעבוד.' : 'דקות ניסיון חד פעמיות, בלי כרטיס אשראי.'; }
+    if (kind === 'trial') { planName = 'ניסיון חינם'; badge = trialOver ? 'הניסיון הסתיים' : L.activated ? 'פעיל' : 'מוכן להפעלה'; tone = trialOver ? 'off' : L.activated ? 'ok' : 'wait'; planLine = trialOver ? 'ניצלתם את דקות הניסיון. ' + (SELL ? 'בחרו מסלול כדי להמשיך לעבוד.' : 'אפשר להוסיף דקות ולהמשיך לעבוד.') : 'דקות ניסיון חד פעמיות, בלי כרטיס אשראי.'; }
     else if (kind === 'owner') { badge = 'ללא הגבלה'; }
-    else if (kind === 'free') { planName = 'חינם'; badge = 'ללא דקות'; tone = 'off'; planLine = 'למפתח הזה אין דקות כלולות. בחרו מסלול כדי לעבוד עם COEDIT.'; }
-    else if (PL.subscription_ended) { badge = 'המנוי הסתיים'; tone = 'off'; planLine = 'המנוי הסתיים. אפשר לחדש אותו בכל עת.'; }
+    else if (kind === 'free') { planName = 'חינם'; badge = 'ללא דקות'; tone = 'off'; planLine = 'למפתח הזה אין דקות כלולות. ' + (SELL ? 'בחרו מסלול כדי לעבוד עם COEDIT.' : 'אפשר להוסיף דקות.'); }
+    else if (PL.subscription_ended) { badge = 'המנוי הסתיים'; tone = 'off'; planLine = SELL ? 'המנוי הסתיים. אפשר לחדש אותו בכל עת.' : 'המנוי הסתיים. מנויים חדשים לפלאגין כבר לא נמכרים.'; }
     else { planLine = 'מנוי ' + (yearly ? 'שנתי' : 'חודשי') + (kind === 'fixed' ? ' · הקצאה מיוחדת' : '') + (period && period.renews_at ? ' · מתחדש בתאריך ' + date(period.renews_at) : ''); }
     if (!L.activated && kind !== 'trial' && !PL.subscription_ended) { badge = 'מוכן להפעלה'; tone = 'wait'; }
     if (PL.cancel) { badge = 'מסתיים בתאריך ' + date(PL.cancel.effective_at); tone = 'wait'; planLine = 'מנוי ' + (yearly ? 'שנתי' : 'חודשי') + ' · בוטל, לא יתחדש'; }
@@ -796,7 +798,7 @@ class Component extends DCLogic {
       cxConfirm: () => { const el = document.getElementById('cx-reason'); this.acctPost('/cancel', { reason: (el && el.value || '').trim() || null }, j => { if (j.immediate) return this.endedNow(); this.setState({ cx: null }); this.loadAccount(); }); },
       cxUndo: () => this.acctPost('/cancel/undo', {}, () => this.loadAccount()),
       acctMsgShown: !!s.acctMsg, acctMsg: s.acctMsg || '', acctMsgColor: '#ff8a84',
-      upLabel: needsPlan ? 'לבחירת מסלול' : 'שדרוג מסלול', upBg: needsPlan ? 'linear-gradient(180deg,#e2504a,#c42e2a)' : '#1d1d1d', upBd: needsPlan ? 'transparent' : '#333', upW: needsPlan ? '800' : '700',
+      upHref: SELL ? '/#pricing' : '#cart?cat=cz', upLabel: !SELL ? 'הוספת דקות' : needsPlan ? 'לבחירת מסלול' : 'שדרוג מסלול', upBg: needsPlan ? 'linear-gradient(180deg,#e2504a,#c42e2a)' : '#1d1d1d', upBd: needsPlan ? 'transparent' : '#333', upW: needsPlan ? '800' : '700',
       usageTitle: U ? (period && period.kind === 'subscription' ? 'השימוש בתקופה הנוכחית' : 'השימוש שלכם') : 'מה כלול במפתח',
       hasRenew: !!(period && period.renews_at), renewLine: PL.cancel ? 'המנוי מסתיים בתאריך ' + date(PL.cancel.effective_at) : period && period.renews_at ? 'הדקות מתחדשות בתאריך ' + date(period.renews_at) : '',
       usageRows: rows, orders, noOrders: !orders.length,
@@ -833,7 +835,7 @@ class Component extends DCLogic {
     return {
       nav: { cart: e => this.go('cart', e), pay: e => this.go('pay', e) },
       isMinutes: !!s.mOpen, mOpen: () => this.setState({ mOpen: true }), mClose: () => this.setState({ mOpen: false }), mStop: e => e.stopPropagation(),
-      cartEmpty: !this.cnt(s), mRowNote: s.packs.length ? (s.packs.length === 1 ? 'חבילה אחת בסל' : s.packs.length + ' חבילות בסל') : 'חבילות חד פעמיות לכתוביות או לחיתוכים, בלי מנוי',
+      sellPlans: SELL, emptyText: SELL ? 'הסל ריק. בחרו מסלול או הוסיפו דקות.' : 'הסל ריק. אפשר להוסיף דקות.', cartEmpty: !this.cnt(s), mRowNote: s.packs.length ? (s.packs.length === 1 ? 'חבילה אחת בסל' : s.packs.length + ' חבילות בסל') : 'חבילות חד פעמיות לכתוביות או לחיתוכים, בלי מנוי',
       mRowCta: s.packs.length ? 'עריכה' : 'בחירה', mDone: s.packs.length ? 'סיום · ' + (s.packs.length === 1 ? 'חבילה אחת' : s.packs.length + ' חבילות') + ' בסל' : 'סגירה',
       isPay: v === 'pay', goPayPE: this.cnt(s) ? 'auto' : 'none',
       payLines: lines.filter(l => !/^קופון/.test(l.label)).map(l => ({ ...l, removable: false })).concat(lines.filter(l => /^קופון/.test(l.label))),

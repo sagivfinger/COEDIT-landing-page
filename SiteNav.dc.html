@@ -14,13 +14,13 @@
      invisible copy of it holds its place in the page so nothing below jumps up under it. -->
 <div aria-hidden="true" style="visibility:hidden;border-bottom:1px solid transparent">
   <div style="max-width:1200px;margin:0 auto;padding:8px clamp(12px,4vw,24px);display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,14px);flex-wrap:wrap;font-size:clamp(13px,3.4vw,15px);line-height:1.4;text-align:center">
-    <span style="font-weight:800">🎁 {{ offerText }}</span>
+    <span style="font-weight:800">{{ offerText }}</span>
     <span style="display:{{ offerClockShow }};flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;font-weight:700">נשארו לכם<span dir="ltr" style="font-variant-numeric:tabular-nums;border:1px solid transparent;padding:2px 8px;font-weight:800;letter-spacing:.5px">{{ offerClock }}</span></span>
   </div>
 </div>
 <a href="{{ navPricingHref }}" data-launch-offer="1" style="position:fixed;top:0;left:0;right:0;z-index:55;display:block;background:linear-gradient(90deg,#3a1312,#5a1d1b 50%,#3a1312);border-bottom:1px solid #6b2522;color:#fff;text-decoration:none">
   <div style="max-width:1200px;margin:0 auto;padding:8px clamp(12px,4vw,24px);display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,14px);flex-wrap:wrap;font-size:clamp(13px,3.4vw,15px);line-height:1.4;text-align:center">
-    <span style="font-weight:800">🎁 {{ offerText }}</span>
+    <span style="font-weight:800">{{ offerText }}</span>
     <span style="display:{{ offerClockShow }};flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;color:#ffb4ae;font-weight:700">נשארו לכם<span dir="ltr" style="font-variant-numeric:tabular-nums;background:rgba(0,0,0,.35);border:1px solid #7a2a27;border-radius:6px;padding:2px 8px;color:#fff;font-weight:800;letter-spacing:.5px">{{ offerClock }}</span></span>
   </div>
 </a>
@@ -34,9 +34,10 @@
 
         <a href="{{ acctHref }}" aria-label="{{ acctLabel }}" style="display:flex;align-items:center;gap:8px;height:42px;min-width:42px;justify-content:center;padding:0 {{ loginPad }};border-radius:9px;font-size:15px;font-weight:700;color:#ddd;border:1px solid {{ loginBd }};transition:border-color .2s,color .2s" style-hover="border-color:#333;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg><sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span>{{ acctLabel }}</span></sc-if></a>
 
-      <button onClick="{{ openDrawer }}" aria-label="סל" style="position:relative;width:42px;height:42px;border-radius:9px;background:#1d1d1d;border:1px solid #333;color:#eee;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,transform .2s" style-hover="border-color:#d93a35;transform:translateY(-2px)"><svg width="20" height="20" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"></path></svg><sc-if value="{{ hasItems }}" hint-placeholder-val="{{ false }}"><span data-cart-badge="1" style="position:absolute;top:-7px;left:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d93a35;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(217,58,53,.6)">{{ count }}</span></sc-if></button>
+      <!-- The cart holds only the plugin customers' minute packs, so it shows when something is in it. -->
+      <button onClick="{{ openDrawer }}" aria-label="סל" data-cart-btn="1" style="position:relative;width:42px;height:42px;border-radius:9px;background:#1d1d1d;border:1px solid #333;color:#eee;display:{{ cartShow }};align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,transform .2s" style-hover="border-color:#d93a35;transform:translateY(-2px)"><svg width="20" height="20" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"></path></svg><sc-if value="{{ hasItems }}" hint-placeholder-val="{{ false }}"><span data-cart-badge="1" style="position:absolute;top:-7px;left:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d93a35;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(217,58,53,.6)">{{ count }}</span></sc-if></button>
 
-      <a href="{{ navTrialHref }}" style="background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:700;font-size:clamp(14px,3.6vw,15px);height:42px;padding:0 clamp(14px,4vw,20px);white-space:nowrap;border-radius:9px;display:flex;align-items:center;box-shadow:0 0 22px rgba(220,60,55,.35);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 34px rgba(220,60,55,.6)">נסו בחינם</a>
+      <a href="{{ navTrialHref }}" style="background:linear-gradient(180deg,#e2504a,#c42e2a);color:#fff;font-weight:700;font-size:clamp(14px,3.6vw,15px);height:42px;padding:0 clamp(14px,4vw,20px);white-space:nowrap;border-radius:9px;display:flex;align-items:center;box-shadow:0 0 22px rgba(220,60,55,.35);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 34px rgba(220,60,55,.6)">לרכישה</a>
     </div>
   </div>
 </nav>
@@ -115,7 +116,7 @@ const SHOW_OFFER = !ON_OWN_PAGE || !!(((W().COEDIT_CONFIG || {}).resolve || {}).
 const pad2 = n => String(n).padStart(2, '0');
 // Hours only (72:00:00 counts down from three days), never days.
 const offerClock = ms => { const s = Math.floor(ms / 1000); return pad2(Math.floor(s / 3600)) + ':' + pad2(Math.floor(s % 3600 / 60)) + ':' + pad2(s % 60); };
-const norm = c => ({ plan: c.plan ?? null, yearly: !!c.yearly, packs: (Array.isArray(c.packs) ? c.packs : []).filter(k => parsePack(k)), loggedIn: !!c.loggedIn });
+const norm = c => ({ plan: (W().COEDIT_CONFIG || {}).sellPlans === false ? null : c.plan ?? null, yearly: !!c.yearly, packs: (Array.isArray(c.packs) ? c.packs : []).filter(k => parsePack(k)), loggedIn: !!c.loggedIn });
 class Component extends DCLogic {
   state = { cart: norm({}), drawer: false, menu: false, promo: '', promoMsg: '', dragY: 0, dragging: false };
   load() { try { this.setState({ cart: norm(JSON.parse(W().localStorage.getItem('ocedit-cart') || '{}')) }); } catch (e) {} }
@@ -159,14 +160,14 @@ class Component extends DCLogic {
     return {
       acctHref: signedIn ? 'store.dc.html#account' : 'store.dc.html#login', acctLabel: signedIn ? 'החשבון שלי' : 'התחברות',
       // On a page with its own pricing and trial (the Resolve page), the nav's buttons stay on that page.
-      navTrialHref: ON_OWN_PAGE ? '#trial' : '/#trial', navPricingHref: ON_OWN_PAGE ? '#pricing' : '/#pricing',
-      offerOn: left > 0 && SHOW_OFFER, offerClock: offerClock(Math.max(0, left)), offerClockShow: OFFER.clock === false ? 'none' : 'inline-flex',
+      navTrialHref: '/cart/', navPricingHref: ON_OWN_PAGE ? '#pricing' : '/#pricing',
+      offerOn: SHOW_OFFER && (left > 0 || (!OFFER.text && !!OFFER.bar)), offerClock: offerClock(Math.max(0, left)), offerClockShow: OFFER.clock === false ? 'none' : 'inline-flex',
       offerText: (s.vw || 1024) >= 520 ? (OFFER.bar || 'COFRAMES במתנה') + (OFFER.anchorPrice ? ' (שווה ₪' + OFFER.anchorPrice + ')' : '') : (OFFER.barShort || 'COFRAMES במתנה'),
       wide: (s.vw || 1024) >= 520, loginPad: (s.vw || 1024) >= 520 ? '14px' : '0', loginBd: (s.vw || 1024) >= 520 ? 'transparent' : '#333', loggedIn: c.loggedIn, loggedOut: !c.loggedIn, initials, avatarRing: s.menu ? '#fff' : '#121212',
       toggleMenu: () => this.setState(st => ({ menu: !st.menu })), closeMenu: () => this.setState({ menu: false }),
       menuVis: s.menu ? 'visible' : 'hidden', menuO: s.menu ? 1 : 0, menuY: s.menu ? '0px' : '20px', menuPE: s.menu ? 'auto' : 'none',
       logout: () => { this.setState({ menu: false }); this.save({ ...c, loggedIn: false }); const w = W(); if ((w.location.hash || '').startsWith('#account')) w.location.hash = '#login'; },
-      count: n, hasItems: n > 0, isEmpty: n === 0,
+      count: n, cartShow: n > 0 ? 'flex' : 'none', hasItems: n > 0, isEmpty: n === 0,
       openDrawer: () => this.setState({ drawer: true, menu: false }), closeDrawer: () => this.setState({ drawer: false }),
       ovO: open ? 1 : 0, ovPE: open ? 'auto' : 'none',
       sheetY: open ? dy + 'px' : '105%', sheetT: s.dragging ? 'none' : 'transform .5s cubic-bezier(.32,.72,0,1), visibility 0s linear ' + (open ? '0s' : '.5s'), sheetVis: open ? 'visible' : 'hidden',
