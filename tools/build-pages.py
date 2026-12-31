@@ -206,7 +206,7 @@ home = f'''<header class="hero" id="top"><div class="ghost" aria-hidden="true">C
     <div class="cta" id="hero-cta">{BUY.format('hero')}</div>
     <p class="req">צריך מחשב Windows ומנוי Claude בתשלום.</p>
   </div>
-  <!-- The demo is a 1:16 explainer, with clients who agreed to the site only (never ads, emails or social previews): a picture and one play button, no sections. The film loads only after the tap. -->
+  <!-- The demo is a 1:15 film inside the CoEdit window, with clients who agreed to the site only (never ads, emails or social previews): a picture and one play button, no sections. The film loads only after the tap. -->
   <div class="stage" id="demo"><video id="demo-v" playsinline preload="none" poster="/assets/new/demo.jpg" data-src="/assets/new/demo.mp4" data-small="/assets/new/demo-small.mp4" aria-label="הדגמה של COEDIT, מחומר גלם ועד סרטון מוכן"></video><button class="demo-play" id="demo-go" type="button" aria-label="הפעלת סרטון ההדגמה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a.9.9 0 0 0 1.4.75l10.4-6.9a.9.9 0 0 0 0-1.5L9.4 4.35A.9.9 0 0 0 8 5.1z" fill="currentColor"/></svg></button></div>
 </div></header>
 
