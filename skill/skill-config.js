@@ -12,10 +12,10 @@ window.SKILL_PAGE = {
   sale: { on: true, was: 500, text: 'מבצע השנה החדשה: {percent} הנחה על COEDIT', left: 'ההצעה שלכם נגמרת בעוד' },
 
   // false: the cart says that the sale isn't open to everyone yet. Must match the Cloud (COEDIT_SKILL_SALES).
-  open: false,
+  open: true,
 
   // false: the pages of the one-time product send nothing to PostHog or Meta (used for the test purchase).
-  measure: false,
+  measure: true,
 
   apiUrl: 'https://coedit-cloud.fly.dev/api/v1',
 
