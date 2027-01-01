@@ -7,6 +7,10 @@ window.SKILL_PAGE = {
   // The Cloud charges its own price (OCEDIT, cloud/app/billing/plans.py), so the two must match.
   price: 250,
 
+  // The New Year's sale: `price` for 24 hours from a visitor's first visit, then `was` for that visitor. The Cloud counts the
+  // hours and starts and ends the sale (COEDIT_SKILL_SALE, see sale.js). on: false hides it.
+  sale: { on: true, was: 500, text: 'מבצע השנה החדשה: {percent} הנחה על COEDIT', left: 'ההצעה שלכם נגמרת בעוד' },
+
   // false: the cart says that the sale isn't open to everyone yet. Must match the Cloud (COEDIT_SKILL_SALES).
   open: false,
 
@@ -32,8 +36,9 @@ window.SKILL_PAGE = {
 
   // The welcome discount: an email for {percent}% off, for {hours} hours. The Cloud decides both for real
   // (COEDIT_WELCOME_PERCENT, COEDIT_WELCOME_HOURS), so they must match. on: false hides it.
+  // formPrice: the price typed in it. At any other price, and during the sale, skill/welcome.js draws its own.
   // formId: the pop-up built in Omnisend. '' = the same pop-up drawn by skill/welcome.js.
-  welcome: { on: false, percent: 10, hours: 48, formId: '6b342116bf831a919fc56ea1' },
+  welcome: { on: false, percent: 10, hours: 48, formId: '6b342116bf831a919fc56ea1', formPrice: 250 },
 
   // The cart says that a reminder is sent to whoever leaves without buying, with a box to refuse it. Must match the Cloud
   // (COEDIT_SKILL_REMINDERS) and the two reminder flows in Omnisend: all on, or all off.

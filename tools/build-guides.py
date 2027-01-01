@@ -69,13 +69,14 @@ def page(p):
 <link rel="stylesheet" href="/site-fonts.css">
 </head>
 <body>
+<script src="/skill/skill-config.js"></script><script src="/skill/sale.js"></script>
 <main>
   <div class="top"><a href="/" aria-label="COEDIT"><img class="logo" src="/assets/logo.png" alt="COEDIT"></a><a class="p" href="{p['prices']}">מחירים</a></div>
   <div style="display:flex;flex-direction:column;gap:16px">
     <span class="eye">{p['logo']}COEDIT עם <bdi>Claude</bdi></span>
     <h1>{e(p['h1'])}</h1>
     <p class="lead">{p['lead']}</p>
-    <div><a class="btn" href="{p['trial']}">לרכישה עכשיו</a><p class="note">₪250 פעם אחת, כולל מע"מ.</p></div>
+    <div><a class="btn" href="{p['trial']}">לרכישה עכשיו</a><p class="note"><s data-sale="was" style="display:block;width:fit-content"></s><b data-price>₪250</b> פעם אחת, כולל מע"מ.</p></div>
   </div>
   <section>
     <h2>איך מוסיפים כתוביות בעברית {e(p['he'])}</h2>

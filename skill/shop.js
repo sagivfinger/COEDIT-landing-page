@@ -13,16 +13,18 @@
     closed: 'הרכישה עוד לא נפתחה, ולא חויבתם.',
     rate_limited: 'יותר מדי ניסיונות. נסו שוב בעוד שעה או כתבו לי.',
     badcode: 'הקוד לא עובד או שכבר השתמשו בו. אפשר לקנות גם בלי קוד.',
-    late: 'ההנחה נגמרה. המחיר הוא ' + ils(S.price) + ', פעם אחת.',
+    late: function () { return 'ההנחה נגמרה. המחיר הוא ' + ils(S.price) + ', פעם אחת.'; },
+    sale: function () { return 'המחיר השתנה ועכשיו הוא ' + ils(S.price) + '. אם זה בסדר, לחצו שוב.'; },
     error: 'לא הצלחנו לפתוח את דף התשלום, ולא חויבתם. נסו שוב בעוד כמה דקות.',
     codeerror: 'לא הצלחנו לבדוק את הקוד. נסו שוב בעוד כמה דקות.'
   };
+  var note = function () { return window.COEDIT_SALE ? COEDIT_SALE.note() : undefined; }; // this visitor's hours in the sale
   var FROM = 'coedit-cart-from', code = null, bar = all('[data-bar]')[0];
 
   // { code, total, email, ends }: the visitor's own discount. ends (seconds) comes from the Cloud and never restarts here.
   function read() { try { var c = JSON.parse(localStorage.getItem(CODE)); code = c && c.code && c.total > 0 ? c : null; } catch (e) {} }
-  function keep(v) { code = v; try { if (v) localStorage.setItem(CODE, JSON.stringify(v)); else localStorage.removeItem(CODE); } catch (e) {} draw(); }
-  function say(k) { all('.msg').forEach(function (m) { m.textContent = k ? MSG[k] || MSG.error : ''; }); }
+  function keep(v) { code = v; if (v && !v.of) v.of = S.price; try { if (v) localStorage.setItem(CODE, JSON.stringify(v)); else localStorage.removeItem(CODE); } catch (e) {} draw(); }
+  function say(k) { all('.msg').forEach(function (m) { var t = MSG[k] || MSG.error; m.textContent = !k ? '' : typeof t === 'function' ? t() : t; }); }
   function clock(s) { var p = function (n) { return (n < 10 ? '0' : '') + n; }; s = Math.max(0, Math.floor(s)); return p(Math.floor(s / 3600)) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60); }
 
   // The end in words, by the visitor's own clock: "היום ב21:15", "מחר ב21:15", "מחרתיים ב21:15".
@@ -31,17 +33,24 @@
     return (['היום', 'מחר', 'מחרתיים'][n] || 'ה' + d.getDate() + '.' + (d.getMonth() + 1)) + ' ב' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
   }
 
+  // `of`: the price the code was checked at. When the price changed since, the same share of the new one, until the Cloud answers.
+  function cost() { return code.total * S.price / (code.of || S.price); }
   function draw() {
     if (code && code.ends && now() >= code.ends) { code = null; try { localStorage.removeItem(CODE); } catch (e) {} say('late'); }
-    var total = code ? code.total : S.price, timed = !!(code && code.ends);
+    var total = code ? cost() : S.price, timed = !!(code && code.ends);
     all('[data-price]').forEach(function (e) { e.textContent = ils(S.price); });
     all('[data-total]').forEach(function (e) { e.textContent = ils(total); });
     all('[data-was]').forEach(function (e) { e.hidden = !code; });
     all('[data-off-row]').forEach(function (e) { e.hidden = !code; });
-    all('[data-left]').forEach(function (e) { e.hidden = !timed; });
+    // During the sale the visitor's own 24 hours usually end before the code: one clock, and in words what comes after it.
+    var sale = window.COEDIT_SALE ? COEDIT_SALE.left() : 0, then = !!(code && sale && (!code.ends || code.ends * 1000 > sale));
+    all('[data-then]').forEach(function (e) { e.hidden = !then; if (then) e.textContent = ils(total) + ' עד שהטיימר למעלה נגמר. אחר כך ' + ils(S.sale.was * code.total / (code.of || S.price)) + (code.ends ? ' עד ' + until(code.ends) : '') + '.'; });
+    if (code && sale) all('[data-sale=pct]').forEach(function (e) { e.textContent = Math.round((1 - S.price / S.sale.was) * 100) + '% + ' + Math.round((1 - code.total / (code.of || S.price)) * 100) + '% הנחה'; });
+    else if (sale) all('[data-sale=pct]').forEach(function (e) { e.textContent = Math.round((1 - S.price / S.sale.was) * 100) + '% הנחה'; });
+    all('[data-left]').forEach(function (e) { e.hidden = !timed || then; });
     if (timed) all('[data-until]').forEach(function (e) { e.textContent = until(code.ends); });
     if (code) {
-      all('[data-off]').forEach(function (e) { e.textContent = '\u2066-' + ils(S.price - code.total) + '\u2069'; });
+      all('[data-off]').forEach(function (e) { e.textContent = '\u2066-' + ils(S.price - cost()) + '\u2069'; });
       all('[data-code]').forEach(function (e) { e.textContent = code.code; });
     }
     if (bar) {
@@ -65,7 +74,7 @@
       else say('badcode');
       return;
     }
-    fetch(S.apiUrl + '/store/coupon', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: v, product: 'skill' }) })
+    fetch(S.apiUrl + '/store/coupon', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: v, product: 'skill', window: note() }) })
       .then(function (r) { return r.json().then(function (j) {
         if (r.ok) { keep({ code: v, total: j.total_agorot / 100, email: code && code.email, ad: code && code.ad, ends: j.ends_at || undefined }); return; }
         var e = (j.detail || {}).error || '';
@@ -121,20 +130,24 @@
       say(''); go.disabled = true; go.textContent = 'פותחים את דף התשלום…';
       track('checkout_start', { plan: 'editor' });
       var fail = function (k) { go.disabled = false; draw(); say(k); };
+      (window.COEDIT_SALE ? COEDIT_SALE.check() : Promise.resolve(false)).then(function (changed) {
+      if (changed) { fail('sale'); return; }
       fetch(S.apiUrl + '/store/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         // A code typed but not applied still counts: the Cloud checks it.
-        body: JSON.stringify({ email: email, name: form.name.value.trim() || undefined, product: 'skill', coupon: (code && code.code) || form.coupon.value.trim() || undefined, remind: remind() }) })
+        body: JSON.stringify({ email: email, name: form.name.value.trim() || undefined, product: 'skill', coupon: (code && code.code) || form.coupon.value.trim() || undefined, remind: remind(), window: note() }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
           if (r.ok && /^https:\/\//.test(j.payment_url || '')) { location.href = j.payment_url; return; }
           var err = (j.detail || {}).error || '';
           if (/coupon/.test(err)) { keep(null); fail(err === 'coupon_expired' ? 'late' : 'badcode'); return; }
           fail(err === 'invalid_email' || err === 'rate_limited' ? err : /_unavailable$/.test(err) ? 'closed' : 'error');
         }); }).catch(function () { fail('error'); });
+      });
     });
     // Back from the payment page with the browser's back button: the button works again.
     addEventListener('pageshow', function (e) { if (e.persisted) { $('pay-go').disabled = false; read(); draw(); } });
   }
   addEventListener('storage', function (e) { if (e.key === CODE) { read(); draw(); } });
+  addEventListener('coedit-price', function () { draw(); if (code && live && code.of !== S.price) apply(code.code); }); // the sale ended (sale.js)
   draw(); setInterval(tick, 1000);
   // The email's button: /cart/?code=… (the page itself takes the code out of the address).
   var linked = null; try { linked = sessionStorage.getItem(LINK); sessionStorage.removeItem(LINK); } catch (e) {}

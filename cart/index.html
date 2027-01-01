@@ -23,6 +23,7 @@ try { var q = new URLSearchParams(location.search), c = q.get('code'); if (c) { 
 <script src="/site-motion.js" data-reveal="off"></script>
 </head>
 <body>
+<script src="/skill/sale.js"></script>
 <div class="bar" id="bar" hidden><span data-bar></span> <span class="clock" data-clock role="timer"></span></div>
 <nav class="top" aria-label="ראשי"><div class="wrap nw"><a class="logo" href="/" aria-label="COEDIT, לדף הבית"><img src="/assets/logo.png" alt="COEDIT" width="103" height="30"></a><div class="nl"><a href="/">חזרה לאתר</a></div></div></nav>
 <main class="page">
@@ -30,7 +31,7 @@ try { var q = new URLSearchParams(location.search), c = q.get('code'); if (c) { 
 <p class="soon" data-soon hidden>המכירה עוד לא נפתחה לכולם. אם דף התשלום לא נפתח לכם, לא חויבתם.</p>
 <div class="two">
   <section class="card rec" aria-label="מה קונים">
-    <div class="row"><span class="nm" dir="ltr">COEDIT</span><b class="big" data-price>₪250</b></div>
+    <div class="row"><span class="nm" dir="ltr">COEDIT</span><span class="pr"><s data-sale="was"></s><i data-sale="off" style="font-style:normal"></i><b class="big" data-price>₪250</b></span></div>
     <p class="sub">תשלום אחד, לכל החיים</p>
     <div class="hr"></div>
     <ul class="get"><li><i aria-hidden="true">✂</i>מוחק שתיקות וטייקים גרועים</li><li><i aria-hidden="true">Aa</i>שם כתוביות בעברית</li><li><i aria-hidden="true">+</i>מוסיף זומים, גרפיקות וסאונדים</li><li><i aria-hidden="true">✓</i>מייצא סרטון שמוכן להעלאה</li></ul>
@@ -40,7 +41,7 @@ try { var q = new URLSearchParams(location.search), c = q.get('code'); if (c) { 
   <form id="pay" class="card" novalidate>
     <div class="row off" data-off-row hidden><span>הנחה <bdi data-code></bdi><button class="offx" type="button" data-off-x aria-label="הסרת ההנחה">×</button></span><b data-off></b></div>
     <div class="row"><span>סה״כ <span class="sub">כולל מע״מ</span></span><b class="big" data-total>₪250</b></div>
-    <div class="left" data-left hidden><span>ההנחה שלכם נגמרת <b data-until></b></span><span class="clock" data-clock></span></div>
+    <div class="left" data-left hidden><span>ההנחה שלכם נגמרת <b data-until></b></span><span class="clock" data-clock></span></div><p class="then" data-then hidden></p>
     <div class="hr"></div>
     <label class="f" for="pay-email">מייל <span>לשם נשלחים ההורדה והחשבונית</span></label>
     <input class="ltr" id="pay-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">

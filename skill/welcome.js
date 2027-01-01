@@ -11,6 +11,12 @@
   var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
   var track = function (n, p) { try { if (window.plausible) window.plausible(n, { props: Object.assign({ product: 'editor' }, p) }); } catch (e) {} };
   var total = Math.round(S.price * (100 - W.percent)) / 100, cart = function () { return window.COEDIT_CART; };
+  function price() { return '<s>₪' + S.price + '</s> <b>₪' + total + '</b> פעם אחת, לכל החיים'; }
+  // The Cloud answered, or this visitor's 24 hours ended: also in a pop-up that is already open.
+  addEventListener('coedit-price', function () {
+    total = Math.round(S.price * (100 - W.percent)) / 100;
+    var m = box && box.querySelector('.m'), x = box && box.querySelector('.t'); if (m) m.innerHTML = price(); if (x) x.textContent = terms();
+  });
   var MSG = {
     invalid_email: 'משהו לא נכון בכתובת. בדקו ונסו שוב.',
     consent_required: 'כדי שנוכל לשלוח את הקוד צריך לאשר קבלת מיילים.',
@@ -29,7 +35,7 @@
     '#welcome label{display:flex;gap:10px;align-items:flex-start;text-align:right;font-size:14px;line-height:1.45;color:#b4b4b4;cursor:pointer}#welcome label input{flex:none;width:22px;height:22px;margin:0;accent-color:#e2504a}#welcome label a{text-decoration:underline}' +
     '#welcome .go{width:100%;font-size:20px}#welcome .t{margin-top:12px;font-size:14px;color:#999}#welcome .x{position:absolute;top:12px;left:12px;z-index:1;width:44px;height:44px;border-radius:50%;border:1px solid #333;background:#1d1d1d;color:#eee;font-size:16px;cursor:pointer}' +
     '#welcome .er{color:#ffb84d;font-size:15px;font-weight:700}#welcome .er:empty{display:none}' +
-    '#welcome .cd{direction:ltr;border:1px dashed #e2504a;background:#2a1716;border-radius:12px;padding:13px;font:800 25px/1.2 var(--mono);font-variant-numeric:slashed-zero;letter-spacing:.03em;user-select:all;margin:16px 0 12px}#welcome .left{justify-content:center;margin:12px 0 16px}';
+    '#welcome .cd{direction:ltr;border:1px dashed #e2504a;background:#2a1716;border-radius:12px;padding:13px;font:800 25px/1.2 var(--mono);font-variant-numeric:slashed-zero;letter-spacing:.03em;user-select:all;margin:16px 0 12px}#welcome .then{margin:12px 0 16px}#welcome .left{justify-content:center;margin:12px 0 16px}';
 
   // The ad that brought this visitor, kept with the discount so a purchase from the email still counts for it. Only with cookie consent.
   function ad() {
@@ -38,7 +44,7 @@
   // What the Cloud answered: keeps the discount for the cart, or gives back the reason there is none.
   function ask(email, then) {
     if (!live) { var c = cart().code(); then(null, c || { code: 'HI-EXAMPLE', total: total, email: email, ends: Math.floor(Date.now() / 1000) + W.hours * 3600 }, 'preview'); return; }
-    fetch(S.apiUrl + '/store/welcome', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, consent: true }) })
+    fetch(S.apiUrl + '/store/welcome', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, consent: true, window: window.COEDIT_SALE ? COEDIT_SALE.note() : undefined }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
         if (r.ok && j.code) { if (j.status === 'sent') { track('discount_email', window.COEDIT_AD_PROPS); if (window.coeditMetaLead) window.coeditMetaLead('discount_email'); } then(null, { ad: ad(), code: j.code, total: j.total_agorot / 100, email: email, ends: j.ends_at || undefined }, j.status); }
         else then(j.status in MSG ? j.status : (j.detail || {}).error in MSG ? j.detail.error : 'error');
@@ -74,12 +80,16 @@
     });
   }
   function done(c, status) {
-    box.querySelector('.inn').innerHTML = '<h2 style="margin-top:8px">ההנחה כבר בסל שלכם</h2><div class="cd"></div><p class="tx"></p><div class="left" data-left hidden><span>נגמרת <b data-until></b></span><span class="clock" data-clock></span></div><button type="button" class="go"></button>';
+    box.querySelector('.inn').innerHTML = '<h2 style="margin-top:8px">ההנחה כבר בסל שלכם</h2><div class="cd"></div><p class="tx"></p><div class="left" data-left hidden><span>נגמרת <b data-until></b></span><span class="clock" data-clock></span></div><p class="then" data-then hidden></p><button type="button" class="go"></button>';
     box.querySelector('.cd').textContent = c.code;
     box.querySelector('.tx').textContent = status === 'preview' ? 'תצוגה מקדימה: קוד לדוגמה, לא נשלח מייל.' : status === 'already_sent' ? 'הקוד כבר נשלח אליכם למייל.' : 'שלחנו את הקוד גם למייל.';
     var g = box.querySelector('.go'); g.textContent = 'לסל, ₪' + c.total + ' לכל החיים';
     g.onclick = function () { close(); cart().open('welcome'); };
     g.focus();
+  }
+  function terms() {
+    var all = 'הקוד תקף ל' + W.hours + ' שעות מהרגע שמשאירים מייל';
+    return window.COEDIT_SALE && COEDIT_SALE.left() ? '₪' + total + ' עד שהטיימר באתר נגמר. אחר כך הקוד נותן ' + W.percent + '% הנחה מ₪' + S.sale.was + '. ' + all : all.replace('הקוד תקף', 'ההנחה תקפה');
   }
   function draw() {
     if (box) return;
@@ -88,10 +98,10 @@
     box = document.createElement('div'); box.id = 'welcome';
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', W.percent + '% הנחה על COEDIT');
     box.innerHTML = '<div class="wb" tabindex="-1"><button type="button" class="x" aria-label="סגירה">✕</button><div class="inn">' +
-      '<div class="p">' + W.percent + '%</div><h2>הנחה על COEDIT</h2><p class="m"><s>₪' + S.price + '</s> <b>₪' + total + '</b> פעם אחת, לכל החיים</p>' +
+      '<div class="p">' + W.percent + '%</div><h2>הנחה על COEDIT</h2><p class="m">' + price() + '</p>' +
       '<form novalidate><input type="email" name="email" autocomplete="email" inputmode="email" class="ltr" placeholder="you@example.com" aria-label="כתובת מייל">' +
       '<label><input type="checkbox" name="consent"><span>אפשר לשלוח לי את הקוד, טיפים ומבצעים של COEDIT במייל. אפשר להפסיק בכל רגע. <a href="/privacy/#he-15" target="_blank">מדיניות הפרטיות</a></span></label>' +
-      '<p class="er" role="status"></p><button type="submit" class="go">לקבלת ההנחה</button></form><p class="t">ההנחה תקפה ל' + W.hours + ' שעות מהרגע שמשאירים מייל</p></div></div>';
+      '<p class="er" role="status"></p><button type="submit" class="go">לקבלת ההנחה</button></form><p class="t">' + terms() + '</p></div></div>';
     document.body.appendChild(box);
     box.querySelector('.x').onclick = close;
     box.addEventListener('pointerdown', function (e) { if (e.target === box) close(); });
@@ -135,7 +145,8 @@
   }
   function open() {
     if (box || busy) return;
-    if (!W.formId || !live) { draw(); return; }
+    // The Omnisend form has its prices typed in: during the sale, or at another price, the pop-up drawn here shows the right ones.
+    if (!W.formId || !live || (window.COEDIT_SALE && COEDIT_SALE.on) || S.price !== W.formPrice) { draw(); return; }
     busy = true; shown = got = false; dress();
     try { window.omnisend.push(['openForm', W.formId]); } catch (e) {}
     setTimeout(function () { if (!shown && busy) { busy = false; draw(); } }, 3500);

@@ -101,8 +101,9 @@ SOUND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 
 TICK = '<svg class="cm-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg>'
 # Only while a visitor's own discount is running. Without one there is no line at the top.
 BAR = '<div class="bar" id="bar" hidden><span data-bar></span> <span class="clock" data-clock role="timer"></span></div>'
+SALE = '<script src="/skill/sale.js"></script>'  # the sale's line, first in <body>; the settings are in skill-config.js
 OFF = '<div class="row off" data-off-row hidden><span>הנחה <bdi data-code></bdi><button class="offx" type="button" data-off-x aria-label="הסרת ההנחה">×</button></span><b data-off></b></div>'
-LEFT = '<div class="left" data-left hidden><span>ההנחה שלכם נגמרת <b data-until></b></span><span class="clock" data-clock></span></div>'
+LEFT = '<div class="left" data-left hidden><span>ההנחה שלכם נגמרת <b data-until></b></span><span class="clock" data-clock></span></div><p class="then" data-then hidden></p>'
 GET = '<ul class="get">' + ''.join(f'<li><i aria-hidden="true">{i}</i>{x}</li>' for i, x in [('✂', 'מוחק שתיקות וטייקים גרועים'), ('Aa', 'שם כתוביות בעברית'), ('+', 'מוסיף זומים, גרפיקות וסאונדים'), ('✓', 'מייצא סרטון שמוכן להעלאה')]) + '</ul>'
 
 # What people said about the plugin, word for word, as on the plugin's site. The page says it is about the plugin.
@@ -125,7 +126,7 @@ def footer(cls=''):
     return f'''<footer{cls}><div class="wrap fw">{LOGO}<div><a href="/terms/">תנאי שימוש</a><a href="/privacy/">מדיניות פרטיות</a><a href="/info.dc.html#contact">צור קשר</a><a href="/cancel/">ביטול עסקה</a></div>
 <div class="all"><span>מדריכים:</span><a href="/hebrew-captions-premiere-pro/">כתוביות בעברית בלי פרימייר</a><a href="/hebrew-captions-after-effects/">כתוביות בעברית בלי אפטר אפקטס</a><a href="/hebrew-captions-davinci-resolve/">כתוביות בעברית בלי דווינצ'י</a></div></div></footer>'''
 
-def page(title, body, links, first=''):
+def page(title, body, links, first='', top=''):
     return f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -141,7 +142,7 @@ def page(title, body, links, first=''):
 <script src="/site-motion.js" data-reveal="off"></script>
 </head>
 <body>
-{BAR}
+{top}{BAR}
 {nav(links)}
 <main class="page">
 {body}
@@ -162,7 +163,7 @@ cart = f'''<h1>הסל שלכם</h1>
 <p class="soon" data-soon hidden>המכירה עוד לא נפתחה לכולם. אם דף התשלום לא נפתח לכם, לא חויבתם.</p>
 <div class="two">
   <section class="card rec" aria-label="מה קונים">
-    <div class="row"><span class="nm" dir="ltr">COEDIT</span><b class="big" data-price>₪250</b></div>
+    <div class="row"><span class="nm" dir="ltr">COEDIT</span><span class="pr"><s data-sale="was"></s><i data-sale="off" style="font-style:normal"></i><b class="big" data-price>₪250</b></span></div>
     <p class="sub">תשלום אחד, לכל החיים</p>
     <div class="hr"></div>
     {GET}
@@ -229,19 +230,18 @@ home = f'''<header class="hero" id="top"><div class="ghost" aria-hidden="true">C
 <section class="s" id="before-after" style="padding-top:0"><div class="wrap">
   <div class="hd"><h2>אותו סרטון, <em>לפני ואחרי</em></h2></div>
   <!-- One film holds both versions next to each other (720 wide each: the edit, then the original), so they can't drift apart. home.js draws them on the canvas, split at the handle. Without scripts the edit alone plays. -->
-  <div class="ba" id="ba" style="--x:50%"><video id="ba-v" muted loop playsinline preload="none" data-src="/assets/new/before-after.mp4" data-from="7.16" poster="/assets/new/before-after.jpg" aria-label="אותו סרטון לפני העריכה ואחרי העריכה בCOEDIT"></video><canvas width="720" height="1280" aria-hidden="true"></canvas>
+  <div class="ba" id="ba" style="--x:50%"><video id="ba-v" muted loop playsinline preload="none" data-src="/assets/new/before-after.mp4" data-from="7.16" poster="/assets/new/before-after.jpg" aria-label="אותו סרטון, לפני ואחרי"></video><canvas width="720" height="1280" aria-hidden="true"></canvas>
     <span class="tag was">לפני</span><span class="tag now">אחרי</span>
     <div class="cut" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></div>
     <input type="range" id="ba-r" min="0" max="100" value="50" step="1" dir="ltr" aria-label="גוררים כדי לראות לפני ואחרי" aria-valuetext="חצי לפני, חצי אחרי">
     <button class="snd" type="button" data-sound="ba-v">{SOUND}<span>הפעלת סאונד</span></button></div>
-  <p class="note under">בשני הצדדים אותם חיתוכים ואותו פריים. הגרפיקות, הזומים וחלק מהחיתוכים נוספו בשלבים, לא בפרומפט אחד.</p>
 </div></section>
 
 <section class="s" id="pricing"><div class="wrap">
   <div class="hd"><h2>משלמים פעם אחת. COEDIT שלכם <span>לכל החיים</span></h2><p>בלי מנוי לCOEDIT.</p></div>
   <div class="card rec price">
     <h3 class="nm" dir="ltr">COEDIT</h3>
-    <div class="amt"><b data-total>₪250</b><s data-price data-was hidden>₪250</s><span>תשלום אחד</span></div>
+    <div class="amt"><s data-sale="was"></s><b data-total>₪250</b><i data-sale="pct" style="font-style:normal"></i><s data-price data-was hidden>₪250</s><span>תשלום אחד</span></div>
     {LEFT}
     <a class="go full" href="/cart/" data-cart="pricing">לרכישת COEDIT</a>
     {GET}
@@ -282,13 +282,14 @@ index = f'''<!DOCTYPE html>
 <script src="/site-motion.js" data-reveal="off"></script>
 </head>
 <body>
+{SALE}
 {BAR}
 {nav(f'''<a href="#pricing">מחירים</a><a class="buy" href="/cart/" data-cart="nav">לרכישה</a>''')}
 <main>
 {home}
 </main>
 {footer(' class="home"')}
-<div class="sticky" id="sticky"><div><b data-total>₪250</b><span>פעם אחת, לכל החיים</span></div><a class="go" href="/cart/" data-cart="sticky">לרכישה עכשיו</a></div>
+<div class="sticky" id="sticky"><div><b data-total>₪250</b> <s data-sale="was"></s><span>פעם אחת, לכל החיים</span></div><a class="go" href="/cart/" data-cart="sticky">לרכישה עכשיו</a></div>
 <script src="/skill/shop.js"></script>
 <script src="/skill/home.js"></script>
 <script src="/skill/welcome.js"></script>
@@ -315,6 +316,6 @@ contact = '''<script>if (/^#(terms|privacy)$/.test(location.hash)) location.repl
 </div>'''
 info = page('צור קשר', contact, back).replace('<meta name="robots" content="noindex">\n', '<meta name="description" content="צרו קשר עם COEDIT, עריכת סרטונים עם Claude: חיתוך שתיקות וטייקים וכתוביות בעברית.">\n<link rel="canonical" href="https://getcoedit.com/info.dc.html">\n<meta property="og:title" content="צור קשר · COEDIT"><meta property="og:image" content="https://getcoedit.com/assets/og/coedit-claude-og.jpg">\n')
 (ROOT / 'info.dc.html').write_text(info, encoding='utf-8', newline='\n')
-for name, text in (('.', index), ('cancel', page('ביטול עסקה', cancel, back)), ('cart', page('הסל שלכם', cart, back, CODE)), ('checkout', checkout)):
+for name, text in (('.', index), ('cancel', page('ביטול עסקה', cancel, back)), ('cart', page('הסל שלכם', cart, back, CODE, SALE + '\n')), ('checkout', checkout)):
     (ROOT / name).mkdir(exist_ok=True)
     (ROOT / name / 'index.html').write_text(text, encoding='utf-8', newline='\n')

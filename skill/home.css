@@ -48,6 +48,7 @@ section.s{padding:clamp(56px,10vw,110px) 0}
 #pricing h2{font-size:clamp(32px,5vw,60px);line-height:1.2}#pricing h2 span{display:inline-block;border:1px dashed var(--red);background:#2a1716;color:var(--hot);padding:2px 14px;border-radius:12px}
 .price{max-width:460px;margin:0 auto;padding:28px;gap:16px}
 .amt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.amt b{font:900 clamp(56px,9vw,68px)/1 Ploni,Assistant,sans-serif}.amt s{font-size:24px;color:var(--dim)}.amt span{color:var(--dim)}
+.amt s[data-sale]{flex:0 0 100%;width:0;margin-bottom:-4px;font:900 34px/1 Ploni,Assistant,sans-serif}.sticky s[data-sale]{font:900 17px/1 Ploni,Assistant,sans-serif;margin-inline-start:6px}
 .sure{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:32px;font-size:15px;color:#ccc}.sure span{display:flex;align-items:center;gap:8px}.sure i{flex:none;width:22px;height:22px;border-radius:50%;background:#14231a;border:1px solid #2a5a36;color:#5fd068;font-size:14px;display:grid;place-items:center}.sure .cm-tick{color:#5fd068;font-size:12px}
 /* steps */
 #how{background:#151515;border-top:1px solid #1f1f1f}.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:0 0 40px;padding:0;list-style:none;counter-reset:n}
