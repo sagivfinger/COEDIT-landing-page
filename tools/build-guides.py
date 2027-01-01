@@ -18,7 +18,7 @@ def words(app, he, bare):
       faq=[('COEDIT באמת מתמלל עברית?','כן. בניתי את COEDIT קודם כל לעברית, והכתוביות נכתבות מימין לשמאל.'),
            ('אפשר לתקן מילה לפני שמייצאים?','כן. רואים את הכתוביות על הסרטון, מבקשים מClaude לתקן ואז מייצאים.'),
            (f'זה פלאגין ל{app}?',f'לא. COEDIT החדש נפתח בחלון משלו ולא צריך את {app}. מי שכבר יש לו את הפלאגין של COEDIT ממשיך לעבוד עם אותו מפתח.'),
-           ('מה צריך כדי שזה יעבוד?','מחשב Windows ומנוי Claude בתשלום שכולל את Claude Code. גרסת Mac עוד לא זמינה.')])
+           ('מה צריך כדי שזה יעבוד?','מחשב Windows או Mac ומנוי Claude בתשלום שכולל את Claude Code.')])
 PAGES = [
  dict(slug='hebrew-captions-premiere-pro', logo=PR, **words('Premiere Pro', 'בלי פרימייר', 'פרימייר')),
  dict(slug='hebrew-captions-after-effects', logo=AE, **words('After Effects', 'בלי אפטר אפקטס', 'אפטר אפקטס')),

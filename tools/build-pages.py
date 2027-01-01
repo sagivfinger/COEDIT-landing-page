@@ -17,7 +17,7 @@ FAQ = [
     ('זה עובד בעברית?',
      'כן. בניתי את COEDIT קודם כל לעברית, והכתוביות נכתבות מימין לשמאל.'),
     ('מה צריך כדי שזה יעבוד?',
-     'מחשב Windows 10 או 11 עם 5GB פנויים בערך, ומנוי Claude בתשלום שכולל את Claude Code, כמו Pro או Max. החשבון החינמי של Claude לא מספיק. על Claude משלמים לAnthropic, בנפרד.'),
+     'מחשב Windows 10 או 11, או Mac עם macOS 13 ומעלה, Apple או Intel, עם 4GB פנויים בערך, ומנוי Claude בתשלום שכולל את Claude Code, כמו Pro או Max. החשבון החינמי של Claude לא מספיק. על Claude משלמים לAnthropic, בנפרד. בהתקנה יורדים בערך 1.8GB, פעם אחת, וזה יכול לקחת עד חצי שעה.'),
     ('מה זה אומר לכל החיים?',
      'משלמים פעם אחת וCOEDIT שקניתם נשאר שלכם. אין תאריך סיום ואין חיוב נוסף. עדכונים עתידיים לא כלולים. מנוי Claude הוא נפרד, וצריך אותו כל עוד עורכים עם COEDIT.'),
     ('יש מנוי שצריך לבטל?',
@@ -25,7 +25,7 @@ FAQ = [
     ('יש הגבלה על כמות הסרטונים?',
      'COEDIT לא סופר סרטונים או דקות. כל עריכה משתמשת בחלק ממנוי Claude שלכם, ואם הגעתם למגבלה שלו ממשיכים כשהיא מתאפסת.'),
     ('עובד באפל?',
-     'עוד לא. כרגע COEDIT עובד רק בWindows.'),
+     'כן, בMac עם macOS 13 ומעלה, Apple או Intel. הגרסה לMac חדשה ואולי תהיה בה תקלה. משהו לא עובד? כתבו לי ואטפל בזה.'),
     ('הסרטון שלי עולה לאינטרנט?',
      'הווידאו והסאונד נשארים במחשב שלכם. Claude מקבל את הטקסט של מה שנאמר, את מה שכתבתם לו ותמונות מהסרטון. הם עוברים לAnthropic דרך החשבון שלכם.'),
     ('איבדתי את הקישור או שהחלפתי מחשב. מה עושים?',
@@ -85,7 +85,7 @@ HOME_HEAD = '''<title>COEDIT: עריכת סרטונים עם Claude, כתובי�
 html body [class*="omnisend-form-"], html body [class*="omnisend-form-"] *, html body [class*="omnisend-form-"] input::placeholder { font-family: Assistant, Arial, sans-serif !important; }
 html body [class*="omnisend-form-"] button { font-weight: 700 !important; }
 </style>'''
-GRAPH = '''{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://getcoedit.com/#org","name":"COEDIT","url":"https://getcoedit.com/","logo":"https://getcoedit.com/assets/logo.png","sameAs":["https://www.instagram.com/coedit_plugin/"]},{"@type":"WebSite","@id":"https://getcoedit.com/#site","url":"https://getcoedit.com/","name":"COEDIT","inLanguage":"he","publisher":{"@id":"https://getcoedit.com/#org"}},{"@type":"SoftwareApplication","name":"COEDIT","url":"https://getcoedit.com/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Video editing","operatingSystem":"Windows","inLanguage":"he","description":"COEDIT עורך סרטונים דרך Claude במחשב שלכם: חיתוך שתיקות וטייקים וכתוביות בעברית. צריך מנוי Claude בתשלום.","publisher":{"@id":"https://getcoedit.com/#org"},"offers":{"@type":"Offer","price":"250","priceCurrency":"ILS","url":"https://getcoedit.com/#pricing"}}]}'''
+GRAPH = '''{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://getcoedit.com/#org","name":"COEDIT","url":"https://getcoedit.com/","logo":"https://getcoedit.com/assets/logo.png","sameAs":["https://www.instagram.com/coedit_plugin/"]},{"@type":"WebSite","@id":"https://getcoedit.com/#site","url":"https://getcoedit.com/","name":"COEDIT","inLanguage":"he","publisher":{"@id":"https://getcoedit.com/#org"}},{"@type":"SoftwareApplication","name":"COEDIT","url":"https://getcoedit.com/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Video editing","operatingSystem":"Windows, macOS","inLanguage":"he","description":"COEDIT עורך סרטונים דרך Claude במחשב שלכם: חיתוך שתיקות וטייקים וכתוביות בעברית. צריך מנוי Claude בתשלום.","publisher":{"@id":"https://getcoedit.com/#org"},"offers":{"@type":"Offer","price":"250","priceCurrency":"ILS","url":"https://getcoedit.com/#pricing"}}]}'''
 
 FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/assets/fonts/PloniBlack.otf" as="font" type="font/otf" crossorigin>
@@ -166,7 +166,8 @@ cart = f'''<h1>הסל שלכם</h1>
     <p class="sub">תשלום אחד, לכל החיים</p>
     <div class="hr"></div>
     {GET}
-    <p class="need">לפני שקונים: צריך מחשב Windows ומנוי Claude בתשלום.</p>
+    <p class="need">צריך מנוי Claude בתשלום</p>
+    <p class="need">הגרסה לMac חדשה ואולי תהיה בה תקלה. משהו לא עובד? כתבו לי ואטפל בזה: <a class="ltr" style="text-decoration:underline" href="mailto:coedit@getcoedit.com">coedit@getcoedit.com</a></p>
   </section>
   <form id="pay" class="card" novalidate>
     {OFF}
@@ -204,7 +205,7 @@ home = f'''<header class="hero" id="top"><div class="ghost" aria-hidden="true">C
     <h1>לClaude יש עורך וידאו חדש</h1>
     <p class="what">חומר גלם נכנס, סרטון ערוך יוצא. בלי שתיקות, בלי טייקים גרועים ועם כתוביות בעברית.</p>
     <div class="cta" id="hero-cta">{BUY.format('hero')}</div>
-    <p class="req">צריך מחשב Windows ומנוי Claude בתשלום.</p>
+    <p class="req">צריך מחשב Windows או Mac ומנוי Claude בתשלום.</p>
   </div>
   <!-- The demo is a 1:15 film inside the CoEdit window, with clients who agreed to the site only (never ads, emails or social previews): a picture and one play button, no sections. The film loads only after the tap. -->
   <div class="stage" id="demo"><video id="demo-v" playsinline preload="none" poster="/assets/new/demo.jpg" data-src="/assets/new/demo.mp4" data-small="/assets/new/demo-small.mp4" aria-label="הדגמה של COEDIT, מחומר גלם ועד סרטון מוכן"></video><button class="demo-play" id="demo-go" type="button" aria-label="הפעלת סרטון ההדגמה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a.9.9 0 0 0 1.4.75l10.4-6.9a.9.9 0 0 0 0-1.5L9.4 4.35A.9.9 0 0 0 8 5.1z" fill="currentColor"/></svg></button></div>
