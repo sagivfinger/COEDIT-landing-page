@@ -38,7 +38,7 @@ window.SKILL_PAGE = {
   // (COEDIT_WELCOME_PERCENT, COEDIT_WELCOME_HOURS), so they must match. on: false hides it.
   // formPrice: the price typed in it. At any other price, and during the sale, skill/welcome.js draws its own.
   // formId: the pop-up built in Omnisend. '' = the same pop-up drawn by skill/welcome.js.
-  welcome: { on: false, percent: 10, hours: 48, formId: '6b342116bf831a919fc56ea1', formPrice: 250 },
+  welcome: { on: true, percent: 10, hours: 48, formId: '6b342116bf831a919fc56ea1', formPrice: 250 },
 
   // The cart says that a reminder is sent to whoever leaves without buying, with a box to refuse it. Must match the Cloud
   // (COEDIT_SKILL_REMINDERS) and the two reminder flows in Omnisend: all on, or all off.
